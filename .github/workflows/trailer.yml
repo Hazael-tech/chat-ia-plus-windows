@@ -1,5 +1,6 @@
 # Fabrica la IMAGEN del tráiler de Chat IA+ con HyperFrames (gratuito y abierto). El sonido se une después en el PC de su dueño: la canción no se sube aquí.
-# Solo vive en la rama «trailer», que se borra al terminar. Con FINAL en el mensaje del cambio lo fabrica con la mejor calidad, y con 60FPS a 60 imágenes por segundo.
+# Solo vive en la rama «trailer», que se borra al terminar. En la primera línea del mensaje se dice qué páginas hacer y cómo:
+#   «corta=final horizontal=borrador»  →  corta.html a 60 imágenes por segundo y con la mejor calidad, y horizontal.html a 30 para revisarla
 name: trailer
 on:
   push:
@@ -12,11 +13,12 @@ concurrency:
 jobs:
   video:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 60
     env:
       HYPERFRAMES_NO_TELEMETRY: "1"
       DO_NOT_TRACK: "1"
       HF: hyperframes@0.10.82
+      PEDIDO: ${{ github.event.head_commit.message }}
     steps:
       - uses: actions/setup-node@v4
         with:
@@ -24,45 +26,59 @@ jobs:
       - name: Montar el proyecto
         run: |
           set -euxo pipefail
+          mkdir -p sale
+          PEDIDO=" $(printf '%s' "$PEDIDO" | tr '\r\n' '  ') "
+          for n in index corta horizontal index-internet corta-internet horizontal-internet; do
+            case "$PEDIDO" in *" $n=final "*) echo "$n 60 delivery";; *" $n=borrador "*) echo "$n 30 looks";; esac
+          done | tee lista.txt
+          [ -s lista.txt ] || exit 0
           git clone --quiet --depth 1 --branch trailer "https://github.com/$GITHUB_REPOSITORY" rama
-          mkdir -p p/assets/fonts sale
-          cp rama/index.html p/index.html
-          cp rama/icono.png p/assets/icono.png
-          cp rama/repaso.jpg p/assets/repaso.jpg 2>/dev/null || true
           sudo apt-get update -qq
           sudo apt-get install -y -qq ffmpeg > /dev/null
           npm pack --silent @fontsource-variable/bodoni-moda
           mkdir letra && tar -xzf fontsource-variable-bodoni-moda-*.tgz -C letra
-          cp letra/package/files/bodoni-moda-latin-opsz-normal.woff2 p/assets/fonts/bodoni-moda.woff2
+          while read -r n fps cal; do
+            mkdir -p "p-$n/assets/fonts" "sale/$n"
+            cp "rama/$n.html" "p-$n/index.html"
+            cp rama/icono.png "p-$n/assets/icono.png"
+            cp rama/repaso*.jpg "p-$n/assets/" 2>/dev/null || true
+            cp letra/package/files/bodoni-moda-latin-opsz-normal.woff2 "p-$n/assets/fonts/bodoni-moda.woff2"
+          done < lista.txt
       - name: Revisar
-        working-directory: p
         run: |
           set +e
-          npx -y $HF browser ensure > ../sale/navegador.txt 2>&1
-          npx -y $HF lint > ../sale/lint.txt 2>&1
-          npx -y $HF check --json > ../sale/check.json 2> ../sale/check-error.txt
+          [ -s lista.txt ] || exit 0
+          npx -y $HF browser ensure > navegador.txt 2>&1
+          while read -r n fps cal; do
+            (cd "p-$n"; npx -y $HF lint < /dev/null > "../sale/$n/lint.txt" 2>&1; npx -y $HF check --json < /dev/null > "../sale/$n/check.json" 2> "../sale/$n/check-error.txt")
+          done < lista.txt
           exit 0
       - name: Fabricar
-        working-directory: p
         run: |
           set -o pipefail
-          npx -y $HF render --fps ${{ contains(github.event.head_commit.message, '60FPS') && '60' || '30' }} --quality ${{ contains(github.event.head_commit.message, 'FINAL') && 'delivery' || 'looks' }} -o ../crudo.mp4 2>&1 | grep -v hf-progress | tee ../sale/fabricar.txt | tail -40
-      - name: Hojas para revisar y copias para compartir
+          while read -r n fps cal; do
+            (cd "p-$n" && npx -y $HF render --fps "$fps" --quality "$cal" -o "../crudo-$n.mp4" < /dev/null 2>&1 | grep -v hf-progress | tee "../sale/$n/fabricar.txt" | tail -15)
+          done < lista.txt
+      - name: Hojas para revisar y copias
         run: |
           set -euxo pipefail
-          ffprobe -v error -show_entries format=duration,size,bit_rate:stream=codec_name,width,height,r_frame_rate,nb_frames,pix_fmt -of default=nw=1 crudo.mp4 | tee sale/ficha.txt
-          # Una hoja cada 4,8 segundos (dos compases): 16 cuadros por hoja, uno cada medio golpe
-          for h in $(seq 0 23); do
-            T=$(python3 -c "print(round($h*4.8,2))")
-            ffmpeg -y -loglevel error -ss "$T" -t 4.8 -i crudo.mp4 -vf "fps=10/3:round=up,scale=300:-2,drawtext=text='%{pts\:flt\:$T}':x=6:y=6:fontsize=22:fontcolor=white:box=1:boxcolor=black@0.7,tile=6x3:padding=4" -frames:v 1 -q:v 4 "sale/hoja-$h.jpg" || true
-          done
-          ffmpeg -y -loglevel error -i crudo.mp4 -an -c:v libx264 -preset slow -crf 17 -profile:v high -pix_fmt yuv420p -movflags +faststart sale/imagen-1080.mp4
-          ffmpeg -y -loglevel error -i crudo.mp4 -an -vf scale=720:-2 -r 30 -c:v libx264 -preset slow -crf 23 -maxrate 2600k -bufsize 5200k -pix_fmt yuv420p -movflags +faststart sale/imagen-720.mp4
-          ls -l sale
+          while read -r n fps cal; do
+            C="crudo-$n.mp4"; S="sale/$n"
+            ffprobe -v error -show_entries format=duration,size,bit_rate:stream=codec_name,width,height,r_frame_rate,nb_frames,pix_fmt -of default=nw=1 "$C" < /dev/null | tee "$S/ficha.txt"
+            case "$n" in *horizontal*) E=480; M=4x4;; *) E=300; M=6x3;; esac
+            # Una hoja cada 4,8 segundos (dos compases): 16 cuadros por hoja, uno cada medio golpe
+            for h in $(seq 0 23); do
+              T=$(python3 -c "print(round($h*4.8,2))")
+              ffmpeg -nostdin -y -loglevel error -ss "$T" -t 4.8 -i "$C" -vf "fps=10/3:round=up,scale=$E:-2,drawtext=text='%{pts\:flt\:$T}':x=6:y=6:fontsize=22:fontcolor=white:box=1:boxcolor=black@0.7,tile=$M:padding=4" -frames:v 1 -q:v 4 "$S/hoja-$h.jpg" || true
+            done
+            ffmpeg -nostdin -y -loglevel error -i "$C" -an -c:v libx264 -preset slow -crf 17 -profile:v high -pix_fmt yuv420p -movflags +faststart "$S/imagen-1080.mp4"
+          done < lista.txt
+          ls -lR sale
       - name: Guardar en la rama trailer-salida
         if: always()
         run: |
           set -eux
+          [ -n "$(ls -A sale 2>/dev/null)" ] || exit 0
           mkdir -p fuera && cd fuera && git init -q -b trailer-salida
           mkdir "v${{ github.run_number }}" && cp -r ../sale/. "v${{ github.run_number }}/"
           git config user.name "github-actions[bot]" && git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
