@@ -1,5 +1,5 @@
-# Fabrica el tráiler de Chat IA+ con HyperFrames (gratuito y abierto). Solo vive en la rama «trailer», que se borra al terminar.
-# Con FINAL en el mensaje del cambio lo fabrica con la mejor calidad.
+# Fabrica la IMAGEN del tráiler de Chat IA+ con HyperFrames (gratuito y abierto). El sonido se une después en el PC de su dueño: la canción no se sube aquí.
+# Solo vive en la rama «trailer», que se borra al terminar. Con FINAL en el mensaje del cambio lo fabrica con la mejor calidad.
 name: trailer
 on:
   push:
@@ -17,7 +17,6 @@ jobs:
       HYPERFRAMES_NO_TELEMETRY: "1"
       DO_NOT_TRACK: "1"
       HF: hyperframes@0.10.82
-      EFECTOS: https://raw.githubusercontent.com/heygen-com/hyperframes/main/skills/media-use/audio/assets/sfx
     steps:
       - uses: actions/setup-node@v4
         with:
@@ -26,30 +25,14 @@ jobs:
         run: |
           set -euxo pipefail
           git clone --quiet --depth 1 --branch trailer "https://github.com/$GITHUB_REPOSITORY" rama
-          mkdir -p p/assets/fonts sfx sale
+          mkdir -p p/assets/fonts sale
           cp rama/index.html p/index.html
           cp rama/icono.png p/assets/icono.png
           sudo apt-get update -qq
-          sudo apt-get install -y -qq ffmpeg python3-numpy python3-scipy > /dev/null
+          sudo apt-get install -y -qq ffmpeg > /dev/null
           npm pack --silent @fontsource-variable/bodoni-moda
           mkdir letra && tar -xzf fontsource-variable-bodoni-moda-*.tgz -C letra
           cp letra/package/files/bodoni-moda-latin-opsz-normal.woff2 p/assets/fonts/bodoni-moda.woff2
-          for f in click click-soft key-press typing pop riser impact-bass-1 impact-bass-2 whoosh whoosh-short whoosh-cinematic; do
-            curl -fsSL "$EFECTOS/$f.mp3" -o "sfx/$f.mp3"
-            ffmpeg -y -loglevel error -i "sfx/$f.mp3" -ar 48000 -ac 2 -c:a pcm_s16le "sfx/$f.wav"
-          done
-      - name: Sonido
-        run: |
-          set -euxo pipefail
-          python3 rama/musica.py sfx mezcla-cruda.wav | tee sale/sonido.txt
-          # Volumen fijo de principio a fin: se mide una vez y se sube o baja todo por igual hasta -14 LUFS, con un tope para los picos
-          fuerza() { ffmpeg -hide_banner -nostats -i "$1" -af "${2}ebur128=peak=true" -f null - 2>&1 | awk '/Integrated loudness/{f=1} f&&/ I:/{print $2; exit}'; }
-          L=$(fuerza mezcla-cruda.wav "")
-          G=$(python3 -c "print(round(-14-($L),2))")
-          ffmpeg -y -loglevel error -i mezcla-cruda.wav -af "volume=${G}dB,alimiter=limit=0.8:attack=2:release=60:level=false" -ar 48000 -c:a pcm_s16le p/assets/mezcla.wav
-          { echo "cruda $L LUFS, se le suma $G dB"; echo "final $(fuerza p/assets/mezcla.wav "") LUFS; en un teléfono $(fuerza p/assets/mezcla.wav "highpass=f=450:p=2,lowpass=f=12000,") LUFS"; ffmpeg -hide_banner -nostats -i p/assets/mezcla.wav -af ebur128=peak=true -f null - 2>&1 | tail -14; } | tee -a sale/sonido.txt
-          ffmpeg -y -loglevel error -i p/assets/mezcla.wav -lavfi showspectrumpic=s=1400x520:legend=1:scale=log:fscale=log -frames:v 1 sale/sonido.png
-          cp p/assets/mezcla.wav mezcla.wav && ffmpeg -y -loglevel error -i mezcla.wav -c:a libmp3lame -b:a 192k sale/solo-sonido.mp3
       - name: Revisar
         working-directory: p
         run: |
@@ -66,19 +49,14 @@ jobs:
       - name: Hojas para revisar y copias para compartir
         run: |
           set -euxo pipefail
-          ffprobe -v error -show_entries format=duration,size,bit_rate:stream=codec_name,width,height,r_frame_rate,pix_fmt,channels -of default=nw=1 crudo.mp4 | tee sale/ficha.txt
-          # Una hoja cada 4,5 segundos: 15 cuadros por hoja, tres por segundo y pico
-          for h in 0 1 2 3 4 5 6 7 8 9 10 11; do
-            T=$(python3 -c "print($h*4.5)")
-            ffmpeg -y -loglevel error -ss "$T" -t 4.5 -i crudo.mp4 -vf "fps=10/3:round=up,scale=300:-2,drawtext=text='%{pts\:flt\:$T}':x=6:y=6:fontsize=22:fontcolor=white:box=1:boxcolor=black@0.7,tile=5x3:padding=4" -frames:v 1 -q:v 4 "sale/hoja-$h.jpg" || true
+          ffprobe -v error -show_entries format=duration,size,bit_rate:stream=codec_name,width,height,r_frame_rate,nb_frames,pix_fmt -of default=nw=1 crudo.mp4 | tee sale/ficha.txt
+          # Una hoja cada 4,8 segundos (dos compases): 16 cuadros por hoja, uno cada medio golpe
+          for h in 0 1 2 3 4 5 6 7 8 9 10 11 12; do
+            T=$(python3 -c "print(round($h*4.8,2))")
+            ffmpeg -y -loglevel error -ss "$T" -t 4.8 -i crudo.mp4 -vf "fps=10/3:round=up,scale=300:-2,drawtext=text='%{pts\:flt\:$T}':x=6:y=6:fontsize=22:fontcolor=white:box=1:boxcolor=black@0.7,tile=6x3:padding=4" -frames:v 1 -q:v 4 "sale/hoja-$h.jpg" || true
           done
-          ffmpeg -y -loglevel error -i crudo.mp4 -c:v libx264 -preset slow -crf 17 -profile:v high -pix_fmt yuv420p -c:a aac -b:a 256k -movflags +faststart sale/Chat-IA-Plus-trailer.mp4
-          ffmpeg -y -loglevel error -i crudo.mp4 -vf scale=720:-2 -c:v libx264 -preset slow -crf 23 -maxrate 2600k -bufsize 5200k -pix_fmt yuv420p -c:a aac -b:a 160k -movflags +faststart sale/Chat-IA-Plus-trailer-WhatsApp.mp4
-          # Cuadros grandes sacados de la copia final, para mirar los detalles después de comprimir
-          i=0; for T in 0 5.9 9.4 13.3 15.6 19.5 21.9 28.9 32.6; do ffmpeg -y -loglevel error -ss "$T" -i sale/Chat-IA-Plus-trailer.mp4 -vf scale=540:-2 -frames:v 1 "cuadro-$i.png"; i=$((i+1)); done
-          ffmpeg -y -loglevel error -i cuadro-%d.png -vf tile=3x3:padding=6 -frames:v 1 -q:v 3 sale/detalle-1.jpg; rm cuadro-*.png
-          i=0; for T in 35.6 37.6 39.2 42.4 43.2 45.2 46.3 48.3 50.8; do ffmpeg -y -loglevel error -ss "$T" -i sale/Chat-IA-Plus-trailer.mp4 -vf scale=540:-2 -frames:v 1 "cuadro-$i.png"; i=$((i+1)); done
-          ffmpeg -y -loglevel error -i cuadro-%d.png -vf tile=3x3:padding=6 -frames:v 1 -q:v 3 sale/detalle-2.jpg
+          ffmpeg -y -loglevel error -i crudo.mp4 -an -c:v libx264 -preset slow -crf 17 -profile:v high -pix_fmt yuv420p -movflags +faststart sale/imagen-1080.mp4
+          ffmpeg -y -loglevel error -i crudo.mp4 -an -vf scale=720:-2 -c:v libx264 -preset slow -crf 23 -maxrate 2600k -bufsize 5200k -pix_fmt yuv420p -movflags +faststart sale/imagen-720.mp4
           ls -l sale
       - name: Guardar en la rama trailer-salida
         if: always()
