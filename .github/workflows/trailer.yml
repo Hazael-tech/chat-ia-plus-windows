@@ -1,5 +1,5 @@
 # Fabrica la IMAGEN del tráiler de Chat IA+ con HyperFrames (gratuito y abierto). El sonido se une después en el PC de su dueño: la canción no se sube aquí.
-# Solo vive en la rama «trailer», que se borra al terminar. Con FINAL en el mensaje del cambio lo fabrica con la mejor calidad.
+# Solo vive en la rama «trailer», que se borra al terminar. Con FINAL en el mensaje del cambio lo fabrica con la mejor calidad, y con 60FPS a 60 imágenes por segundo.
 name: trailer
 on:
   push:
@@ -28,6 +28,7 @@ jobs:
           mkdir -p p/assets/fonts sale
           cp rama/index.html p/index.html
           cp rama/icono.png p/assets/icono.png
+          cp rama/repaso.jpg p/assets/repaso.jpg 2>/dev/null || true
           sudo apt-get update -qq
           sudo apt-get install -y -qq ffmpeg > /dev/null
           npm pack --silent @fontsource-variable/bodoni-moda
@@ -45,18 +46,18 @@ jobs:
         working-directory: p
         run: |
           set -o pipefail
-          npx -y $HF render --quality ${{ contains(github.event.head_commit.message, 'FINAL') && 'delivery' || 'looks' }} -o ../crudo.mp4 2>&1 | grep -v hf-progress | tee ../sale/fabricar.txt | tail -40
+          npx -y $HF render --fps ${{ contains(github.event.head_commit.message, '60FPS') && '60' || '30' }} --quality ${{ contains(github.event.head_commit.message, 'FINAL') && 'delivery' || 'looks' }} -o ../crudo.mp4 2>&1 | grep -v hf-progress | tee ../sale/fabricar.txt | tail -40
       - name: Hojas para revisar y copias para compartir
         run: |
           set -euxo pipefail
           ffprobe -v error -show_entries format=duration,size,bit_rate:stream=codec_name,width,height,r_frame_rate,nb_frames,pix_fmt -of default=nw=1 crudo.mp4 | tee sale/ficha.txt
           # Una hoja cada 4,8 segundos (dos compases): 16 cuadros por hoja, uno cada medio golpe
-          for h in 0 1 2 3 4 5 6 7 8 9 10 11 12; do
+          for h in $(seq 0 23); do
             T=$(python3 -c "print(round($h*4.8,2))")
             ffmpeg -y -loglevel error -ss "$T" -t 4.8 -i crudo.mp4 -vf "fps=10/3:round=up,scale=300:-2,drawtext=text='%{pts\:flt\:$T}':x=6:y=6:fontsize=22:fontcolor=white:box=1:boxcolor=black@0.7,tile=6x3:padding=4" -frames:v 1 -q:v 4 "sale/hoja-$h.jpg" || true
           done
           ffmpeg -y -loglevel error -i crudo.mp4 -an -c:v libx264 -preset slow -crf 17 -profile:v high -pix_fmt yuv420p -movflags +faststart sale/imagen-1080.mp4
-          ffmpeg -y -loglevel error -i crudo.mp4 -an -vf scale=720:-2 -c:v libx264 -preset slow -crf 23 -maxrate 2600k -bufsize 5200k -pix_fmt yuv420p -movflags +faststart sale/imagen-720.mp4
+          ffmpeg -y -loglevel error -i crudo.mp4 -an -vf scale=720:-2 -r 30 -c:v libx264 -preset slow -crf 23 -maxrate 2600k -bufsize 5200k -pix_fmt yuv420p -movflags +faststart sale/imagen-720.mp4
           ls -l sale
       - name: Guardar en la rama trailer-salida
         if: always()
