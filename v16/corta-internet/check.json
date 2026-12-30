@@ -1,0 +1,2639 @@
+{
+  "ok": false,
+  "strict": false,
+  "browserSkipped": false,
+  "lint": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 24,
+    "infoCount": 1,
+    "findings": [
+      {
+        "code": "composition_file_too_large",
+        "severity": "warning",
+        "message": "This HTML composition file has 681 lines. Smaller sub-compositions are easier to read, iterate on, and diff.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "/home/runner/work/chat-ia-plus-windows/chat-ia-plus-windows/p-corta-internet/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Split coherent scenes or layers into separate .html files under compositions/, then mount them from the parent with data-composition-src so each file stays small enough to inspect, revise, and validate independently."
+      },
+      {
+        "code": "timeline_track_too_dense",
+        "severity": "info",
+        "message": "This HTML file has 23 timed elements. Smaller sub-compositions keep timelines easier to read, iterate on, and diff.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "/home/runner/work/chat-ia-plus-windows/chat-ia-plus-windows/p-corta-internet/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move coherent scene groups into separate .html files under compositions/ and mount them from the parent with data-composition-src so the timeline stays easier to inspect, revise, and validate."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<section id=\"mesa\"> is a timeline element that contains nested <div>. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#mesa",
+        "dataAttributes": {},
+        "sourceFile": "/home/runner/work/chat-ia-plus-windows/chat-ia-plus-windows/p-corta-internet/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <section id=\"mesa\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<section id=\"nombre\"> is a timeline element that contains nested <div id=\"nombre-s\">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#nombre",
+        "dataAttributes": {},
+        "sourceFile": "/home/runner/work/chat-ia-plus-windows/chat-ia-plus-windows/p-corta-internet/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <section id=\"nombre\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<section id=\"cerebro\"> is a timeline element that contains nested <div id=\"cerebro-s\">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#cerebro",
+        "dataAttributes": {},
+        "sourceFile": "/home/runner/work/chat-ia-plus-windows/chat-ia-plus-windows/p-corta-internet/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <section id=\"cerebro\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<section id=\"code\"> is a timeline element that contains nested <div id=\"code-s\">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#code",
+        "dataAttributes": {},
+        "sourceFile": "/home/runner/work/chat-ia-plus-windows/chat-ia-plus-windows/p-corta-internet/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <section id=\"code\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<section id=\"orden\"> is a timeline element that contains nested <div id=\"orden-s\">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#orden",
+        "dataAttributes": {},
+        "sourceFile": "/home/runner/work/chat-ia-plus-windows/chat-ia-plus-windows/p-corta-internet/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <section id=\"orden\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<section id=\"charla\"> is a timeline element that contains nested <div id=\"charla-s\">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#charla",
+        "dataAttributes": {},
+        "sourceFile": "/home/runner/work/chat-ia-plus-windows/chat-ia-plus-windows/p-corta-internet/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <section id=\"charla\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<section id=\"internet\"> is a timeline element that contains nested <div id=\"internet-s\">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#internet",
+        "dataAttributes": {},
+        "sourceFile": "/home/runner/work/chat-ia-plus-windows/chat-ia-plus-windows/p-corta-internet/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <section id=\"internet\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<section id=\"retrato\"> is a timeline element that contains nested <div id=\"retrato-s\">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#retrato",
+        "dataAttributes": {},
+        "sourceFile": "/home/runner/work/chat-ia-plus-windows/chat-ia-plus-windows/p-corta-internet/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <section id=\"retrato\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<section id=\"voz\"> is a timeline element that contains nested <div id=\"voz-s\">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#voz",
+        "dataAttributes": {},
+        "sourceFile": "/home/runner/work/chat-ia-plus-windows/chat-ia-plus-windows/p-corta-internet/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <section id=\"voz\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<section id=\"archivos\"> is a timeline element that contains nested <div id=\"archivos-s\">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#archivos",
+        "dataAttributes": {},
+        "sourceFile": "/home/runner/work/chat-ia-plus-windows/chat-ia-plus-windows/p-corta-internet/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <section id=\"archivos\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<section id=\"agentes\"> is a timeline element that contains nested <div id=\"agentes-s\">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#agentes",
+        "dataAttributes": {},
+        "sourceFile": "/home/runner/work/chat-ia-plus-windows/chat-ia-plus-windows/p-corta-internet/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <section id=\"agentes\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<section id=\"papeles\"> is a timeline element that contains nested <div id=\"papeles-s\">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#papeles",
+        "dataAttributes": {},
+        "sourceFile": "/home/runner/work/chat-ia-plus-windows/chat-ia-plus-windows/p-corta-internet/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <section id=\"papeles\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<section id=\"oculto\"> is a timeline element that contains nested <div id=\"oculto-s\">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#oculto",
+        "dataAttributes": {},
+        "sourceFile": "/home/runner/work/chat-ia-plus-windows/chat-ia-plus-windows/p-corta-internet/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <section id=\"oculto\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<section id=\"candado\"> is a timeline element that contains nested <div id=\"candado-s\">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#candado",
+        "dataAttributes": {},
+        "sourceFile": "/home/runner/work/chat-ia-plus-windows/chat-ia-plus-windows/p-corta-internet/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <section id=\"candado\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<section id=\"memoria\"> is a timeline element that contains nested <div id=\"memoria-s\">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#memoria",
+        "dataAttributes": {},
+        "sourceFile": "/home/runner/work/chat-ia-plus-windows/chat-ia-plus-windows/p-corta-internet/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <section id=\"memoria\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<section id=\"aparatos\"> is a timeline element that contains nested <div id=\"aparatos-s\">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#aparatos",
+        "dataAttributes": {},
+        "sourceFile": "/home/runner/work/chat-ia-plus-windows/chat-ia-plus-windows/p-corta-internet/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <section id=\"aparatos\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<section id=\"muro1\"> is a timeline element that contains nested <div id=\"muro1-s\">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#muro1",
+        "dataAttributes": {},
+        "sourceFile": "/home/runner/work/chat-ia-plus-windows/chat-ia-plus-windows/p-corta-internet/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <section id=\"muro1\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<section id=\"muro2\"> is a timeline element that contains nested <div id=\"muro2-s\">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#muro2",
+        "dataAttributes": {},
+        "sourceFile": "/home/runner/work/chat-ia-plus-windows/chat-ia-plus-windows/p-corta-internet/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <section id=\"muro2\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<section id=\"muro3\"> is a timeline element that contains nested <div id=\"muro3-s\">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#muro3",
+        "dataAttributes": {},
+        "sourceFile": "/home/runner/work/chat-ia-plus-windows/chat-ia-plus-windows/p-corta-internet/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <section id=\"muro3\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<section id=\"planes\"> is a timeline element that contains nested <div id=\"planes-s\">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#planes",
+        "dataAttributes": {},
+        "sourceFile": "/home/runner/work/chat-ia-plus-windows/chat-ia-plus-windows/p-corta-internet/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <section id=\"planes\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<section id=\"repaso\"> is a timeline element that contains nested <div>. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#repaso",
+        "dataAttributes": {},
+        "sourceFile": "/home/runner/work/chat-ia-plus-windows/chat-ia-plus-windows/p-corta-internet/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <section id=\"repaso\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<section id=\"fin\"> is a timeline element that contains nested <div>. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#fin",
+        "dataAttributes": {},
+        "sourceFile": "/home/runner/work/chat-ia-plus-windows/chat-ia-plus-windows/p-corta-internet/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <section id=\"fin\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<div id=\"raton\"> is a timeline element that contains nested <div id=\"fogonazo\">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#raton",
+        "dataAttributes": {},
+        "sourceFile": "/home/runner/work/chat-ia-plus-windows/chat-ia-plus-windows/p-corta-internet/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <div id=\"raton\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      }
+    ],
+    "filesScanned": 1
+  },
+  "runtime": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": []
+  },
+  "layout": {
+    "ok": false,
+    "errorCount": 4,
+    "warningCount": 40,
+    "infoCount": 15,
+    "findings": [
+      {
+        "code": "text_occluded",
+        "severity": "error",
+        "time": 23.611,
+        "selector": "#chip-code",
+        "message": "Text is hidden beneath an opaque element.",
+        "rect": {
+          "left": 493.56,
+          "top": 189,
+          "right": 586.42,
+          "bottom": 233,
+          "width": 92.86,
+          "height": 44
+        },
+        "containerSelector": "#sitio",
+        "text": "Code",
+        "fixHint": "Give the text its own zone, raise its stacking order above the covering element, or mark intentional layering with data-layout-allow-occlusion.",
+        "coveredFraction": 1,
+        "lifetime": {
+          "start": 14.23,
+          "end": 24.450000000000003
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 493.56,
+          "y": 189,
+          "width": 92.86,
+          "height": 44
+        },
+        "firstSeen": 23.611,
+        "lastSeen": 23.611,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          23.611
+        ]
+      },
+      {
+        "code": "text_occluded",
+        "severity": "error",
+        "time": 23.611,
+        "selector": "#c-cab > b:nth-of-type(1)",
+        "message": "Text is hidden beneath an opaque element.",
+        "rect": {
+          "left": 168,
+          "top": 934,
+          "right": 335.3,
+          "bottom": 976,
+          "width": 167.3,
+          "height": 42
+        },
+        "containerSelector": "#sitio",
+        "text": "Tu página",
+        "fixHint": "Give the text its own zone, raise its stacking order above the covering element, or mark intentional layering with data-layout-allow-occlusion.",
+        "coveredFraction": 1,
+        "lifetime": {
+          "start": 14.23,
+          "end": 24.450000000000003
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 168,
+          "y": 934,
+          "width": 167.3,
+          "height": 42
+        },
+        "firstSeen": 23.611,
+        "lastSeen": 23.611,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          23.611
+        ]
+      },
+      {
+        "code": "text_occluded",
+        "severity": "error",
+        "time": 23.611,
+        "selector": "#c-cod",
+        "message": "Text is hidden beneath an opaque element.",
+        "rect": {
+          "left": 551,
+          "top": 935.5,
+          "right": 662.98,
+          "bottom": 974.5,
+          "width": 111.98,
+          "height": 39
+        },
+        "containerSelector": "#sitio",
+        "text": "Código",
+        "fixHint": "Give the text its own zone, raise its stacking order above the covering element, or mark intentional layering with data-layout-allow-occlusion.",
+        "coveredFraction": 1,
+        "lifetime": {
+          "start": 14.23,
+          "end": 24.450000000000003
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 551,
+          "y": 935.5,
+          "width": 111.98,
+          "height": 39
+        },
+        "firstSeen": 23.611,
+        "lastSeen": 23.611,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          23.611
+        ]
+      },
+      {
+        "code": "text_occluded",
+        "severity": "error",
+        "time": 23.611,
+        "selector": "#c-vis",
+        "message": "Text is hidden beneath an opaque element.",
+        "rect": {
+          "left": 715.56,
+          "top": 935.5,
+          "right": 901.42,
+          "bottom": 974.5,
+          "width": 185.86,
+          "height": 39
+        },
+        "containerSelector": "#sitio",
+        "text": "Vista previa",
+        "fixHint": "Give the text its own zone, raise its stacking order above the covering element, or mark intentional layering with data-layout-allow-occlusion.",
+        "coveredFraction": 1,
+        "lifetime": {
+          "start": 14.23,
+          "end": 24.450000000000003
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 715.56,
+          "y": 935.5,
+          "width": 185.86,
+          "height": 39
+        },
+        "firstSeen": 23.611,
+        "lastSeen": 23.611,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          23.611
+        ]
+      },
+      {
+        "selector": "#t2",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 161.05,
+          "y": 248,
+          "width": 757.89,
+          "height": 287.47
+        },
+        "time": 4.722,
+        "rect": {
+          "left": 161.05,
+          "top": 248,
+          "right": 918.94,
+          "bottom": 535.47,
+          "width": 757.89,
+          "height": 287.47
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "Pero antes te pide permiso",
+        "message": "<h2> \"Pero antes te pide permiso\" is outside the safe area: Instagram Reels (top edge), YouTube Shorts (top and right edges).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 4.722,
+        "lastSeen": 4.722,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          4.722
+        ]
+      },
+      {
+        "selector": "div.q > span:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 535.83,
+          "y": 782,
+          "width": 380.17,
+          "height": 36
+        },
+        "time": 4.722,
+        "rect": {
+          "left": 535.83,
+          "top": 782,
+          "right": 916,
+          "bottom": 818,
+          "width": 380.17,
+          "height": 36
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "Paso 8 de 30 como mucho",
+        "message": "<span> \"Paso 8 de 30 como mucho\" is outside the safe area: YouTube Shorts (right edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 4.722,
+        "lastSeen": 4.722,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          4.722
+        ]
+      },
+      {
+        "selector": "#panel > h3:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 164,
+          "y": 848,
+          "width": 707.33,
+          "height": 55
+        },
+        "time": 4.722,
+        "rect": {
+          "left": 164,
+          "top": 848,
+          "right": 871.33,
+          "bottom": 903,
+          "width": 707.33,
+          "height": 55
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "Hacer clic en «Es igual a» (botón)",
+        "message": "<h3> \"Hacer clic en «Es igual a» (botón)\" is outside the safe area: TikTok (right edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 4.722,
+        "lastSeen": 4.722,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          4.722
+        ]
+      },
+      {
+        "selector": "#permitir",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 729.31,
+          "y": 1061,
+          "width": 147.38,
+          "height": 46
+        },
+        "time": 4.722,
+        "rect": {
+          "left": 729.31,
+          "top": 1061,
+          "right": 876.69,
+          "bottom": 1107,
+          "width": 147.38,
+          "height": 46
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "Permitir",
+        "message": "<div> \"Permitir\" is outside the safe area: TikTok (right edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 4.722,
+        "lastSeen": 4.722,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          4.722
+        ]
+      },
+      {
+        "selector": "#t-ms",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 252.06,
+          "y": 239,
+          "width": 575.88,
+          "height": 296.44
+        },
+        "time": 14.167,
+        "rect": {
+          "left": 252.06,
+          "top": 239,
+          "right": 827.94,
+          "bottom": 535.44,
+          "width": 575.88,
+          "height": 296.44
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "Elige tu Mind Spark",
+        "message": "<h2> \"Elige tu Mind Spark\" is outside the safe area: TikTok (top edge), Instagram Reels (top edge), YouTube Shorts (top edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 14.167,
+        "lastSeen": 14.167,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          14.167
+        ]
+      },
+      {
+        "selector": "#ms-f0 > em:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 801.58,
+          "y": 733,
+          "width": 96.42,
+          "height": 40
+        },
+        "time": 14.167,
+        "rect": {
+          "left": 801.58,
+          "top": 733,
+          "right": 898,
+          "bottom": 773,
+          "width": 96.42,
+          "height": 40
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "Gratis",
+        "message": "<em> \"Gratis\" is outside the safe area: YouTube Shorts (right edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 14.167,
+        "lastSeen": 14.167,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          14.167
+        ]
+      },
+      {
+        "selector": "#ms-f1 > em:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 762.69,
+          "y": 865,
+          "width": 135.31,
+          "height": 40
+        },
+        "time": 14.167,
+        "rect": {
+          "left": 762.69,
+          "top": 865,
+          "right": 898,
+          "bottom": 905,
+          "width": 135.31,
+          "height": 40
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "Ultimate",
+        "message": "<em> \"Ultimate\" is outside the safe area: TikTok (right edge), YouTube Shorts (right edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 14.167,
+        "lastSeen": 14.167,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          14.167
+        ]
+      },
+      {
+        "selector": "#ms-f2 > em:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 762.69,
+          "y": 997,
+          "width": 135.31,
+          "height": 40
+        },
+        "time": 14.167,
+        "rect": {
+          "left": 762.69,
+          "top": 997,
+          "right": 898,
+          "bottom": 1037,
+          "width": 135.31,
+          "height": 40
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "Ultimate",
+        "message": "<em> \"Ultimate\" is outside the safe area: TikTok (right edge), YouTube Shorts (right edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 14.167,
+        "lastSeen": 14.167,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          14.167
+        ]
+      },
+      {
+        "selector": "#ms-f3 > em:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 818.25,
+          "y": 1129,
+          "width": 79.75,
+          "height": 40
+        },
+        "time": 14.167,
+        "rect": {
+          "left": 818.25,
+          "top": 1129,
+          "right": 898,
+          "bottom": 1169,
+          "width": 79.75,
+          "height": 40
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "MAX",
+        "message": "<em> \"MAX\" is outside the safe area: TikTok (right edge), YouTube Shorts (right edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 14.167,
+        "lastSeen": 14.167,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          14.167
+        ]
+      },
+      {
+        "selector": "#ms-f4 > div:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 160,
+          "y": 1230,
+          "width": 298.23,
+          "height": 59
+        },
+        "time": 14.167,
+        "rect": {
+          "left": 160,
+          "top": 1230,
+          "right": 458.23,
+          "bottom": 1289,
+          "width": 298.23,
+          "height": 59
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "Mind Spark 3",
+        "message": "<div> \"Mind Spark 3\" is outside the safe area: TikTok (bottom edge), Instagram Reels (bottom edge), YouTube Shorts (bottom edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 14.167,
+        "lastSeen": 14.167,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          14.167
+        ]
+      },
+      {
+        "selector": "#ms-f4 > div:nth-of-type(1) > small:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 160,
+          "y": 1291,
+          "width": 451.5,
+          "height": 41
+        },
+        "time": 14.167,
+        "rect": {
+          "left": 160,
+          "top": 1291,
+          "right": 611.5,
+          "bottom": 1332,
+          "width": 451.5,
+          "height": 41
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "Con agentes especializados",
+        "message": "<small> \"Con agentes especializados\" is outside the safe area: TikTok (bottom edge), Instagram Reels (bottom edge), YouTube Shorts (bottom edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 14.167,
+        "lastSeen": 14.167,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          14.167
+        ]
+      },
+      {
+        "selector": "#ms-f4 > em:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 818.25,
+          "y": 1261,
+          "width": 79.75,
+          "height": 40
+        },
+        "time": 14.167,
+        "rect": {
+          "left": 818.25,
+          "top": 1261,
+          "right": 898,
+          "bottom": 1301,
+          "width": 79.75,
+          "height": 40
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "MAX",
+        "message": "<em> \"MAX\" is outside the safe area: TikTok (bottom edge), Instagram Reels (bottom edge), YouTube Shorts (bottom edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 14.167,
+        "lastSeen": 14.167,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          14.167
+        ]
+      },
+      {
+        "selector": "#chip-code",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 493.56,
+          "y": 189,
+          "width": 92.86,
+          "height": 44
+        },
+        "time": 23.611,
+        "rect": {
+          "left": 493.56,
+          "top": 189,
+          "right": 586.42,
+          "bottom": 233,
+          "width": 92.86,
+          "height": 44
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "Code",
+        "message": "<div> \"Code\" is outside the safe area: TikTok (top edge), Instagram Reels (top edge), YouTube Shorts (top edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 23.611,
+        "lastSeen": 23.611,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          23.611
+        ]
+      },
+      {
+        "selector": "#c-vis",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 715.56,
+          "y": 935.5,
+          "width": 185.86,
+          "height": 39
+        },
+        "time": 23.611,
+        "rect": {
+          "left": 715.56,
+          "top": 935.5,
+          "right": 901.42,
+          "bottom": 974.5,
+          "width": 185.86,
+          "height": 39
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "Vista previa",
+        "message": "<span> \"Vista previa\" is outside the safe area: TikTok (right edge), YouTube Shorts (right edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 23.611,
+        "lastSeen": 23.611,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          23.611
+        ]
+      },
+      {
+        "selector": "#sitio-in > nav:nth-of-type(1) > b:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 88,
+          "y": 150,
+          "width": 129.78,
+          "height": 40
+        },
+        "time": 23.611,
+        "rect": {
+          "left": 88,
+          "top": 150,
+          "right": 217.78,
+          "bottom": 190,
+          "width": 129.78,
+          "height": 40
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "El Corte",
+        "message": "<b> \"El Corte\" is outside the safe area: TikTok (top edge), Instagram Reels (top edge), YouTube Shorts (top edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 23.611,
+        "lastSeen": 23.611,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          23.611
+        ]
+      },
+      {
+        "selector": "#sitio-in > nav:nth-of-type(1) > span:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 486.72,
+          "y": 150,
+          "width": 151.03,
+          "height": 40
+        },
+        "time": 23.611,
+        "rect": {
+          "left": 486.72,
+          "top": 150,
+          "right": 637.75,
+          "bottom": 190,
+          "width": 151.03,
+          "height": 40
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "Servicios",
+        "message": "<span> \"Servicios\" is outside the safe area: TikTok (top edge), Instagram Reels (top edge), YouTube Shorts (top edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 23.611,
+        "lastSeen": 23.611,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          23.611
+        ]
+      },
+      {
+        "selector": "#sitio-in > nav:nth-of-type(1) > span:nth-of-type(2)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 683.75,
+          "y": 150,
+          "width": 114.22,
+          "height": 40
+        },
+        "time": 23.611,
+        "rect": {
+          "left": 683.75,
+          "top": 150,
+          "right": 797.97,
+          "bottom": 190,
+          "width": 114.22,
+          "height": 40
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "Galería",
+        "message": "<span> \"Galería\" is outside the safe area: TikTok (top edge), Instagram Reels (top edge), YouTube Shorts (top edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 23.611,
+        "lastSeen": 23.611,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          23.611
+        ]
+      },
+      {
+        "selector": "#sitio-in > nav:nth-of-type(1) > span:nth-of-type(3)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 843.97,
+          "y": 150,
+          "width": 148.03,
+          "height": 40
+        },
+        "time": 23.611,
+        "rect": {
+          "left": 843.97,
+          "top": 150,
+          "right": 992,
+          "bottom": 190,
+          "width": 148.03,
+          "height": 40
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "Contacto",
+        "message": "<span> \"Contacto\" is outside the safe area: TikTok (top edge), Instagram Reels (top edge), YouTube Shorts (top edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 23.611,
+        "lastSeen": 23.611,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          23.611
+        ]
+      },
+      {
+        "selector": "#sitio-in > h1:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 84,
+          "y": 285,
+          "width": 706.09,
+          "height": 539.31
+        },
+        "time": 23.611,
+        "rect": {
+          "left": 84,
+          "top": 285,
+          "right": 790.09,
+          "bottom": 824.31,
+          "width": 706.09,
+          "height": 539.31
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "Barbería El Corte",
+        "message": "<h1> \"Barbería El Corte\" is outside the safe area: TikTok (left edge), YouTube Shorts (top edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 23.611,
+        "lastSeen": 23.611,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          23.611
+        ]
+      },
+      {
+        "selector": "#s-linea",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 90,
+          "y": 846,
+          "width": 524.66,
+          "height": 63
+        },
+        "time": 23.611,
+        "rect": {
+          "left": 90,
+          "top": 846,
+          "right": 614.66,
+          "bottom": 909,
+          "width": 524.66,
+          "height": 63
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "Cortes, barba y cejas",
+        "message": "<div> \"Cortes, barba y cejas\" is outside the safe area: TikTok (left edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 23.611,
+        "lastSeen": 23.611,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          23.611
+        ]
+      },
+      {
+        "selector": "#t-web",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 321.08,
+          "y": 248,
+          "width": 437.84,
+          "height": 287.47
+        },
+        "time": 33.056,
+        "rect": {
+          "left": 321.08,
+          "top": 248,
+          "right": 758.92,
+          "bottom": 535.47,
+          "width": 437.84,
+          "height": 287.47
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "Busca en internet",
+        "message": "<h2> \"Busca en internet\" is outside the safe area: Instagram Reels (top edge), YouTube Shorts (top edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 33.056,
+        "lastSeen": 33.056,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          33.056
+        ]
+      },
+      {
+        "selector": "#b-web",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 205.98,
+          "y": 637,
+          "width": 704.02,
+          "height": 60
+        },
+        "time": 33.056,
+        "rect": {
+          "left": 205.98,
+          "top": 637,
+          "right": 910,
+          "bottom": 697,
+          "width": 704.02,
+          "height": 60
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "¿Próximo eclipse total de Sol?",
+        "message": "<div> \"¿Próximo eclipse total de Sol?\" is outside the safe area: YouTube Shorts (right edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 33.056,
+        "lastSeen": 33.056,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          33.056
+        ]
+      },
+      {
+        "selector": "#w-e1",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 294,
+          "y": 876,
+          "width": 585.2,
+          "height": 49
+        },
+        "time": 33.056,
+        "rect": {
+          "left": 294,
+          "top": 876,
+          "right": 879.2,
+          "bottom": 925,
+          "width": 585.2,
+          "height": 49
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "2 búsquedas · 3 páginas leídas",
+        "message": "<em> \"2 búsquedas · 3 páginas leídas\" is outside the safe area: TikTok (right edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 33.056,
+        "lastSeen": 33.056,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          33.056
+        ]
+      },
+      {
+        "selector": "#w-resp",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 130,
+          "y": 1015,
+          "width": 790.17,
+          "height": 97
+        },
+        "time": 33.056,
+        "rect": {
+          "left": 130,
+          "top": 1015,
+          "right": 920.17,
+          "bottom": 1112,
+          "width": 790.17,
+          "height": 97
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "2 de agosto de 20271",
+        "message": "<div> \"2 de agosto de 20271\" is outside the safe area: TikTok (right edge), YouTube Shorts (right edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 33.056,
+        "lastSeen": 33.056,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          33.056
+        ]
+      },
+      {
+        "selector": "#t-arc",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 332.59,
+          "y": 248,
+          "width": 414.8,
+          "height": 287.47
+        },
+        "time": 42.5,
+        "rect": {
+          "left": 332.59,
+          "top": 248,
+          "right": 747.39,
+          "bottom": 535.47,
+          "width": 414.8,
+          "height": 287.47
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "Lee tus archivos",
+        "message": "<h2> \"Lee tus archivos\" is outside the safe area: Instagram Reels (top edge), YouTube Shorts (top edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 42.5,
+        "lastSeen": 42.5,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          42.5
+        ]
+      },
+      {
+        "selector": "#ar2",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 774.88,
+          "y": 798,
+          "width": 124.25,
+          "height": 46
+        },
+        "time": 42.5,
+        "rect": {
+          "left": 774.88,
+          "top": 798,
+          "right": 899.13,
+          "bottom": 844,
+          "width": 124.25,
+          "height": 46
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "app.py",
+        "message": "<div> \"app.py\" is outside the safe area: TikTok (right edge), YouTube Shorts (right edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 42.5,
+        "lastSeen": 42.5,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          42.5
+        ]
+      },
+      {
+        "selector": "#b-arc",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 330.02,
+          "y": 981,
+          "width": 579.98,
+          "height": 60
+        },
+        "time": 42.5,
+        "rect": {
+          "left": 330.02,
+          "top": 981,
+          "right": 910,
+          "bottom": 1041,
+          "width": 579.98,
+          "height": 60
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "¿Cuál fue mi mejor mes?",
+        "message": "<div> \"¿Cuál fue mi mejor mes?\" is outside the safe area: TikTok (right edge), YouTube Shorts (right edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 42.5,
+        "lastSeen": 42.5,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          42.5
+        ]
+      },
+      {
+        "selector": "#r-arc",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 130,
+          "y": 1127,
+          "width": 681.52,
+          "height": 77
+        },
+        "time": 42.5,
+        "rect": {
+          "left": 130,
+          "top": 1127,
+          "right": 811.52,
+          "bottom": 1204,
+          "width": 681.52,
+          "height": 77
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "Enero, con 320 ventas.",
+        "message": "<div> \"Enero, con 320 ventas.\" is outside the safe area: TikTok (right edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 42.5,
+        "lastSeen": 42.5,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          42.5
+        ]
+      },
+      {
+        "selector": "#t10",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 269.27,
+          "y": 248,
+          "width": 541.46,
+          "height": 287.47
+        },
+        "time": 51.944,
+        "rect": {
+          "left": 269.27,
+          "top": 248,
+          "right": 810.73,
+          "bottom": 535.47,
+          "width": 541.46,
+          "height": 287.47
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "Chats con contraseña",
+        "message": "<h2> \"Chats con contraseña\" is outside the safe area: Instagram Reels (top edge), YouTube Shorts (top edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 51.944,
+        "lastSeen": 51.944,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          51.944
+        ]
+      },
+      {
+        "selector": "#fila-chat",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 162,
+          "y": 1225,
+          "width": 401.16,
+          "height": 60
+        },
+        "time": 51.944,
+        "rect": {
+          "left": 162,
+          "top": 1225,
+          "right": 563.16,
+          "bottom": 1285,
+          "width": 401.16,
+          "height": 60
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "Regalo de mamá",
+        "message": "<div> \"Regalo de mamá\" is outside the safe area: TikTok (bottom edge), Instagram Reels (bottom edge), YouTube Shorts (bottom edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 51.944,
+        "lastSeen": 51.944,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          51.944
+        ]
+      },
+      {
+        "selector": "#fila-chat > span:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 729.63,
+          "y": 1233,
+          "width": 164.37,
+          "height": 44
+        },
+        "time": 51.944,
+        "rect": {
+          "left": 729.63,
+          "top": 1233,
+          "right": 894,
+          "bottom": 1277,
+          "width": 164.37,
+          "height": 44
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "Protegido",
+        "message": "<span> \"Protegido\" is outside the safe area: TikTok (right and bottom edges), Instagram Reels (bottom edge), YouTube Shorts (right and bottom edges).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 51.944,
+        "lastSeen": 51.944,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          51.944
+        ]
+      },
+      {
+        "selector": "#t-m2",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 149.48,
+          "y": 248,
+          "width": 857.08,
+          "height": 171
+        },
+        "time": 61.389,
+        "rect": {
+          "left": 149.48,
+          "top": 248,
+          "right": 1006.56,
+          "bottom": 419,
+          "width": 857.08,
+          "height": 171
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "Tus herramientas",
+        "message": "<h2> \"Tus herramientas\" is outside the safe area: TikTok (right edge), Instagram Reels (top edge), YouTube Shorts (top and right edges).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 61.389,
+        "lastSeen": 61.389,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          61.389
+        ]
+      },
+      {
+        "selector": "#t-pl",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 230.3,
+          "y": 248,
+          "width": 619.4,
+          "height": 171
+        },
+        "time": 70.833,
+        "rect": {
+          "left": 230.3,
+          "top": 248,
+          "right": 849.7,
+          "bottom": 419,
+          "width": 619.4,
+          "height": 171
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "Elige tu plan",
+        "message": "<h2> \"Elige tu plan\" is outside the safe area: Instagram Reels (top edge), YouTube Shorts (top edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 70.833,
+        "lastSeen": 70.833,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          70.833
+        ]
+      },
+      {
+        "selector": "#pl-free > div:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 781.45,
+          "y": 473,
+          "width": 153.55,
+          "height": 68
+        },
+        "time": 70.833,
+        "rect": {
+          "left": 781.45,
+          "top": 473,
+          "right": 935,
+          "bottom": 541,
+          "width": 153.55,
+          "height": 68
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "Gratis",
+        "message": "<div> \"Gratis\" is outside the safe area: YouTube Shorts (right edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 70.833,
+        "lastSeen": 70.833,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          70.833
+        ]
+      },
+      {
+        "selector": "#pl-ult > div:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 784.94,
+          "y": 748.89,
+          "width": 150.06,
+          "height": 68.22
+        },
+        "time": 70.833,
+        "rect": {
+          "left": 784.94,
+          "top": 748.89,
+          "right": 935,
+          "bottom": 817.11,
+          "width": 150.06,
+          "height": 68.22
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "$8/mes",
+        "message": "<div> \"$8/mes\" is outside the safe area: YouTube Shorts (right edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 70.833,
+        "lastSeen": 70.833,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          70.833
+        ]
+      },
+      {
+        "selector": "#x-marca",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 138.06,
+          "y": 550,
+          "width": 803.88,
+          "height": 314
+        },
+        "time": 80.278,
+        "rect": {
+          "left": 138.06,
+          "top": 550,
+          "right": 941.94,
+          "bottom": 864,
+          "width": 803.88,
+          "height": 314
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "C h a t I A +",
+        "message": "<div> \"C h a t I A +\" is outside the safe area: TikTok (right edge), YouTube Shorts (right edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 80.278,
+        "lastSeen": 84.967,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          80.278,
+          84.967
+        ]
+      },
+      {
+        "selector": "#x-gratis",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 126.95,
+          "y": 868,
+          "width": 826.08,
+          "height": 64
+        },
+        "time": 80.278,
+        "rect": {
+          "left": 126.95,
+          "top": 868,
+          "right": 953.03,
+          "bottom": 932,
+          "width": 826.08,
+          "height": 64
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "Gratis: 500 créditos cada 4 horas",
+        "message": "<div> \"Gratis: 500 créditos cada 4 horas\" is outside the safe area: TikTok (right edge), YouTube Shorts (right edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 80.278,
+        "lastSeen": 84.967,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          80.278,
+          84.967
+        ]
+      },
+      {
+        "selector": "#x-boton",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 248.62,
+          "y": 1092.57,
+          "width": 582.76,
+          "height": 54.86
+        },
+        "time": 80.278,
+        "rect": {
+          "left": 248.62,
+          "top": 1092.57,
+          "right": 831.38,
+          "bottom": 1147.43,
+          "width": 582.76,
+          "height": 54.86
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "chat-ia-plus.onrender.com",
+        "message": "<div> \"chat-ia-plus.onrender.com\" is outside the safe area: TikTok (right edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 80.278,
+        "lastSeen": 84.967,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          80.278,
+          84.967
+        ]
+      },
+      {
+        "selector": "#x-sin",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 274.42,
+          "y": 948,
+          "width": 531.14,
+          "height": 55
+        },
+        "time": 84.967,
+        "rect": {
+          "left": 274.42,
+          "top": 948,
+          "right": 805.56,
+          "bottom": 1003,
+          "width": 531.14,
+          "height": 55
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "Sin tarjeta y sin anuncios",
+        "message": "<div> \"Sin tarjeta y sin anuncios\" is outside the safe area: TikTok (right edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 84.967,
+        "lastSeen": 84.967,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          84.967
+        ]
+      },
+      {
+        "selector": "#x-nota",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 129.13,
+          "y": 1235,
+          "width": 821.73,
+          "height": 89.27
+        },
+        "time": 84.967,
+        "rect": {
+          "left": 129.13,
+          "top": 1235,
+          "right": 950.86,
+          "bottom": 1324.27,
+          "width": 821.73,
+          "height": 89.27
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "Mind Spark 2 y 3, agentes y Code: Ultimate y MAX",
+        "message": "<div> \"Mind Spark 2 y 3, agentes y Code: Ultimate y MAX\" is outside the safe area: TikTok (right and bottom edges), Instagram Reels (bottom edge), YouTube Shorts (right and bottom edges).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 84.967,
+        "lastSeen": 84.967,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          84.967
+        ]
+      },
+      {
+        "code": "container_overflow",
+        "severity": "info",
+        "time": 23.611,
+        "selector": "#s-rayas",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": 800,
+          "top": 321.89,
+          "right": 978,
+          "bottom": 1921.89,
+          "width": 178,
+          "height": 1600
+        },
+        "containerSelector": "#s-poste",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 830,
+          "top": 330,
+          "right": 948,
+          "bottom": 1150,
+          "width": 118,
+          "height": 820
+        },
+        "overflow": {
+          "left": 30,
+          "right": 30,
+          "top": 8.11,
+          "bottom": 771.89
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 800,
+          "y": 321.89,
+          "width": 178,
+          "height": 1600
+        },
+        "firstSeen": 23.611,
+        "lastSeen": 23.611,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          23.611
+        ]
+      },
+      {
+        "code": "panel_out_of_canvas",
+        "severity": "info",
+        "time": 23.611,
+        "selector": "#sitio-in > svg:nth-of-type(1)",
+        "message": "SVG graphic extends outside the composition canvas.",
+        "rect": {
+          "left": 0,
+          "top": 1310,
+          "right": 1080,
+          "bottom": 1950,
+          "width": 1080,
+          "height": 640
+        },
+        "containerSelector": "#root",
+        "text": "",
+        "fixHint": "Move or resize the SVG inward, or mark intentional off-canvas art with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1080,
+          "bottom": 1920,
+          "width": 1080,
+          "height": 1920
+        },
+        "overflow": {
+          "bottom": 30
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 1310,
+          "width": 1080,
+          "height": 640
+        },
+        "firstSeen": 23.611,
+        "lastSeen": 23.611,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          23.611
+        ]
+      },
+      {
+        "code": "canvas_overflow",
+        "severity": "info",
+        "time": 61.389,
+        "selector": "#t-m1 > span:nth-of-type(1)",
+        "message": "Text extends outside the composition canvas.",
+        "rect": {
+          "left": -731.45,
+          "top": 248,
+          "right": -555.02,
+          "bottom": 419,
+          "width": 176.43,
+          "height": 171
+        },
+        "containerSelector": "#root",
+        "text": "Tus",
+        "fixHint": "Move the text inward, reduce its size, or mark intentional off-canvas animation with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1080,
+          "bottom": 1920,
+          "width": 1080,
+          "height": 1920
+        },
+        "overflow": {
+          "left": 731.45
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": -731.45,
+          "y": 248,
+          "width": 176.43,
+          "height": 171
+        },
+        "firstSeen": 61.389,
+        "lastSeen": 61.389,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          61.389
+        ]
+      },
+      {
+        "code": "canvas_overflow",
+        "severity": "info",
+        "time": 61.389,
+        "selector": "#t-m1 > span:nth-of-type(2)",
+        "message": "Text extends outside the composition canvas.",
+        "rect": {
+          "left": -530.14,
+          "top": 248,
+          "right": -272.48,
+          "bottom": 419,
+          "width": 257.66,
+          "height": 171
+        },
+        "containerSelector": "#root",
+        "text": "chats",
+        "fixHint": "Move the text inward, reduce its size, or mark intentional off-canvas animation with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1080,
+          "bottom": 1920,
+          "width": 1080,
+          "height": 1920
+        },
+        "overflow": {
+          "left": 530.14
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": -530.14,
+          "y": 248,
+          "width": 257.66,
+          "height": 171
+        },
+        "firstSeen": 61.389,
+        "lastSeen": 61.389,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          61.389
+        ]
+      },
+      {
+        "code": "canvas_overflow",
+        "severity": "info",
+        "time": 61.389,
+        "selector": "#muro1-s > div:nth-of-type(1) > span:nth-of-type(1)",
+        "message": "Text extends outside the composition canvas.",
+        "rect": {
+          "left": -795.97,
+          "top": 447,
+          "right": -331.63,
+          "bottom": 511,
+          "width": 464.34,
+          "height": 64
+        },
+        "containerSelector": "#root",
+        "text": "Busca en tus chats",
+        "fixHint": "Move the text inward, reduce its size, or mark intentional off-canvas animation with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1080,
+          "bottom": 1920,
+          "width": 1080,
+          "height": 1920
+        },
+        "overflow": {
+          "left": 795.97
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": -795.97,
+          "y": 447,
+          "width": 464.34,
+          "height": 64
+        },
+        "firstSeen": 61.389,
+        "lastSeen": 61.389,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          61.389
+        ]
+      },
+      {
+        "code": "canvas_overflow",
+        "severity": "info",
+        "time": 61.389,
+        "selector": "#muro1-s > div:nth-of-type(2) > span:nth-of-type(1)",
+        "message": "Text extends outside the composition canvas.",
+        "rect": {
+          "left": -795.97,
+          "top": 559,
+          "right": -372.08,
+          "bottom": 623,
+          "width": 423.89,
+          "height": 64
+        },
+        "containerSelector": "#root",
+        "text": "Fija lo importante",
+        "fixHint": "Move the text inward, reduce its size, or mark intentional off-canvas animation with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1080,
+          "bottom": 1920,
+          "width": 1080,
+          "height": 1920
+        },
+        "overflow": {
+          "left": 795.97
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": -795.97,
+          "y": 559,
+          "width": 423.89,
+          "height": 64
+        },
+        "firstSeen": 61.389,
+        "lastSeen": 61.389,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          61.389
+        ]
+      },
+      {
+        "code": "canvas_overflow",
+        "severity": "info",
+        "time": 61.389,
+        "selector": "#muro1-s > div:nth-of-type(3) > span:nth-of-type(1)",
+        "message": "Text extends outside the composition canvas.",
+        "rect": {
+          "left": -795.97,
+          "top": 671,
+          "right": -174.95,
+          "bottom": 735,
+          "width": 621.02,
+          "height": 64
+        },
+        "containerSelector": "#root",
+        "text": "Ramifica conversaciones",
+        "fixHint": "Move the text inward, reduce its size, or mark intentional off-canvas animation with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1080,
+          "bottom": 1920,
+          "width": 1080,
+          "height": 1920
+        },
+        "overflow": {
+          "left": 795.97
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": -795.97,
+          "y": 671,
+          "width": 621.02,
+          "height": 64
+        },
+        "firstSeen": 61.389,
+        "lastSeen": 61.389,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          61.389
+        ]
+      },
+      {
+        "code": "canvas_overflow",
+        "severity": "info",
+        "time": 61.389,
+        "selector": "#muro1-s > div:nth-of-type(4) > span:nth-of-type(1)",
+        "message": "Text extends outside the composition canvas.",
+        "rect": {
+          "left": -795.97,
+          "top": 783,
+          "right": -435.98,
+          "bottom": 847,
+          "width": 359.99,
+          "height": 64
+        },
+        "containerSelector": "#root",
+        "text": "Edita y reenvía",
+        "fixHint": "Move the text inward, reduce its size, or mark intentional off-canvas animation with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1080,
+          "bottom": 1920,
+          "width": 1080,
+          "height": 1920
+        },
+        "overflow": {
+          "left": 795.97
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": -795.97,
+          "y": 783,
+          "width": 359.99,
+          "height": 64
+        },
+        "firstSeen": 61.389,
+        "lastSeen": 61.389,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          61.389
+        ]
+      },
+      {
+        "code": "canvas_overflow",
+        "severity": "info",
+        "time": 61.389,
+        "selector": "#muro1-s > div:nth-of-type(5) > span:nth-of-type(1)",
+        "message": "Text extends outside the composition canvas.",
+        "rect": {
+          "left": -795.97,
+          "top": 895,
+          "right": -414.5,
+          "bottom": 959,
+          "width": 381.47,
+          "height": 64
+        },
+        "containerSelector": "#root",
+        "text": "Duplica un chat",
+        "fixHint": "Move the text inward, reduce its size, or mark intentional off-canvas animation with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1080,
+          "bottom": 1920,
+          "width": 1080,
+          "height": 1920
+        },
+        "overflow": {
+          "left": 795.97
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": -795.97,
+          "y": 895,
+          "width": 381.47,
+          "height": 64
+        },
+        "firstSeen": 61.389,
+        "lastSeen": 61.389,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          61.389
+        ]
+      },
+      {
+        "code": "canvas_overflow",
+        "severity": "info",
+        "time": 61.389,
+        "selector": "#muro1-s > div:nth-of-type(6) > span:nth-of-type(1)",
+        "message": "Text extends outside the composition canvas.",
+        "rect": {
+          "left": -795.97,
+          "top": 1007,
+          "right": -241.61,
+          "bottom": 1071,
+          "width": 554.36,
+          "height": 64
+        },
+        "containerSelector": "#root",
+        "text": "Guarda tus borradores",
+        "fixHint": "Move the text inward, reduce its size, or mark intentional off-canvas animation with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1080,
+          "bottom": 1920,
+          "width": 1080,
+          "height": 1920
+        },
+        "overflow": {
+          "left": 795.97
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": -795.97,
+          "y": 1007,
+          "width": 554.36,
+          "height": 64
+        },
+        "firstSeen": 61.389,
+        "lastSeen": 61.389,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          61.389
+        ]
+      },
+      {
+        "code": "canvas_overflow",
+        "severity": "info",
+        "time": 61.389,
+        "selector": "#muro1-s > div:nth-of-type(7) > span:nth-of-type(1)",
+        "message": "Text extends outside the composition canvas.",
+        "rect": {
+          "left": -795.97,
+          "top": 1119,
+          "right": -294.84,
+          "bottom": 1183,
+          "width": 501.13,
+          "height": 64
+        },
+        "containerSelector": "#root",
+        "text": "Exporta a PDF y TXT",
+        "fixHint": "Move the text inward, reduce its size, or mark intentional off-canvas animation with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1080,
+          "bottom": 1920,
+          "width": 1080,
+          "height": 1920
+        },
+        "overflow": {
+          "left": 795.97
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": -795.97,
+          "y": 1119,
+          "width": 501.13,
+          "height": 64
+        },
+        "firstSeen": 61.389,
+        "lastSeen": 61.389,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          61.389
+        ]
+      },
+      {
+        "code": "canvas_overflow",
+        "severity": "info",
+        "time": 61.389,
+        "selector": "#muro1-s > div:nth-of-type(8) > span:nth-of-type(1)",
+        "message": "Text extends outside the composition canvas.",
+        "rect": {
+          "left": -795.97,
+          "top": 1231,
+          "right": -317.97,
+          "bottom": 1295,
+          "width": 478,
+          "height": 64
+        },
+        "containerSelector": "#root",
+        "text": "Copia de seguridad",
+        "fixHint": "Move the text inward, reduce its size, or mark intentional off-canvas animation with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1080,
+          "bottom": 1920,
+          "width": 1080,
+          "height": 1920
+        },
+        "overflow": {
+          "left": 795.97
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": -795.97,
+          "y": 1231,
+          "width": 478,
+          "height": 64
+        },
+        "firstSeen": 61.389,
+        "lastSeen": 61.389,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          61.389
+        ]
+      },
+      {
+        "code": "container_overflow",
+        "severity": "info",
+        "time": 61.389,
+        "selector": "#muro1-s",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": -1041.97,
+          "top": 0,
+          "right": 38.03,
+          "bottom": 1920,
+          "width": 1080,
+          "height": 1920
+        },
+        "containerSelector": "#muro1",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1080,
+          "bottom": 1920,
+          "width": 1080,
+          "height": 1920
+        },
+        "overflow": {
+          "left": 1041.97
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": -1041.97,
+          "y": 0,
+          "width": 1080,
+          "height": 1920
+        },
+        "firstSeen": 61.389,
+        "lastSeen": 61.389,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          61.389
+        ]
+      },
+      {
+        "code": "container_overflow",
+        "severity": "info",
+        "time": 61.389,
+        "selector": "#muro2-s",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": 38.03,
+          "top": 0,
+          "right": 1118.03,
+          "bottom": 1920,
+          "width": 1080,
+          "height": 1920
+        },
+        "containerSelector": "#muro2",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1080,
+          "bottom": 1920,
+          "width": 1080,
+          "height": 1920
+        },
+        "overflow": {
+          "right": 38.03
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 38.03,
+          "y": 0,
+          "width": 1080,
+          "height": 1920
+        },
+        "firstSeen": 61.389,
+        "lastSeen": 61.389,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          61.389
+        ]
+      },
+      {
+        "code": "escaped_container",
+        "severity": "info",
+        "time": 61.389,
+        "selector": "#muro1-s",
+        "message": "Positioned element renders far outside its offset parent — its coordinates were likely computed in a different frame (canvas/viewport pixels).",
+        "rect": {
+          "left": -1041.97,
+          "top": 0,
+          "right": 38.03,
+          "bottom": 1920,
+          "width": 1080,
+          "height": 1920
+        },
+        "containerSelector": "#muro1",
+        "text": "Tus chats Busca en tus chats Fija lo importante Ramifica conversaciones Edita y reenvía Duplica un chat Guarda tus borradores Exporta a PDF y TXT Copia de seguridad",
+        "fixHint": "Compute left/top in the offset parent's frame (subtract its rect), or mark intentional placement with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1080,
+          "bottom": 1920,
+          "width": 1080,
+          "height": 1920
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": -1041.97,
+          "y": 0,
+          "width": 1080,
+          "height": 1920
+        },
+        "firstSeen": 61.389,
+        "lastSeen": 61.389,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          61.389
+        ]
+      }
+    ],
+    "duration": 85,
+    "samples": [
+      4.722,
+      14.167,
+      23.611,
+      33.056,
+      42.5,
+      51.944,
+      61.389,
+      70.833,
+      80.278,
+      84.967
+    ],
+    "transitionSamples": [],
+    "transitionSamplesDropped": 0,
+    "tolerance": 2,
+    "totalIssueCount": 59,
+    "truncated": false,
+    "faceCheck": {
+      "ran": true,
+      "candidates": 0,
+      "faces": 0
+    }
+  },
+  "motion": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": false,
+    "samples": 0
+  },
+  "contrast": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": true,
+    "samples": [
+      4.722,
+      23.611,
+      42.5,
+      61.389,
+      80.278
+    ],
+    "checked": 39,
+    "passed": 39
+  },
+  "craft": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 1,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "film_silent",
+        "severity": "warning",
+        "message": "This 85 s film has no sound source (no <audio>, no <video> with sound): add a music bed and sounds on the visible actions unless the person asked for silence; see references/sound.md.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0
+      }
+    ],
+    "enabled": true,
+    "step": 0.14199999999999946,
+    "samples": 599
+  },
+  "audio": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 1,
+    "findings": [
+      {
+        "code": "audio_none",
+        "severity": "info",
+        "message": "The film has no sound: no clip in it plays audio.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0
+      }
+    ]
+  },
+  "hdr": {
+    "autoPromotion": null,
+    "inspection": "available"
+  },
+  "snapshots": {
+    "enabled": false,
+    "files": [],
+    "times": [],
+    "findingFiles": []
+  },
+  "saved": {
+    "id": "33ddf7fd-63a3-4104-8b71-ccb9504aad90",
+    "revision": null,
+    "report": "/home/runner/work/chat-ia-plus-windows/chat-ia-plus-windows/p-corta-internet/.hyperframes/artifacts/checks/33ddf7fd-63a3-4104-8b71-ccb9504aad90.json",
+    "attribution": "unversioned"
+  },
+  "_meta": {
+    "version": "0.10.82",
+    "updateAvailable": false
+  }
+}

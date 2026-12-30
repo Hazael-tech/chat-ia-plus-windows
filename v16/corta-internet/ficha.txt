@@ -1,0 +1,9 @@
+codec_name=h264
+width=1080
+height=1920
+pix_fmt=yuv420p
+r_frame_rate=60/1
+nb_frames=5100
+duration=85.000000
+size=19958224
+bit_rate=1878421

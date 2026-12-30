@@ -1,0 +1,1826 @@
+{
+  "ok": false,
+  "strict": false,
+  "browserSkipped": false,
+  "lint": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 28,
+    "infoCount": 1,
+    "findings": [
+      {
+        "code": "root_dimensions_mismatch",
+        "severity": "warning",
+        "message": "Root composition declares data-width=\"1920\" data-height=\"1080\", but html/body CSS is 1080x1920. The scaffolded body clips the composition at its old size.",
+        "selector": "#root",
+        "dataAttributes": {},
+        "sourceFile": "/home/runner/work/chat-ia-plus-windows/chat-ia-plus-windows/p-horizontal-internet/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "update html/body CSS and the meta viewport to match, or scaffold with `hyperframes init --resolution portrait`"
+      },
+      {
+        "code": "composition_file_too_large",
+        "severity": "warning",
+        "message": "This HTML composition file has 686 lines. Smaller sub-compositions are easier to read, iterate on, and diff.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "/home/runner/work/chat-ia-plus-windows/chat-ia-plus-windows/p-horizontal-internet/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Split coherent scenes or layers into separate .html files under compositions/, then mount them from the parent with data-composition-src so each file stays small enough to inspect, revise, and validate independently."
+      },
+      {
+        "code": "timeline_track_too_dense",
+        "severity": "info",
+        "message": "This HTML file has 26 timed elements. Smaller sub-compositions keep timelines easier to read, iterate on, and diff.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "/home/runner/work/chat-ia-plus-windows/chat-ia-plus-windows/p-horizontal-internet/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move coherent scene groups into separate .html files under compositions/ and mount them from the parent with data-composition-src so the timeline stays easier to inspect, revise, and validate."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<section id=\"mesa\"> is a timeline element that contains nested <div>. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#mesa",
+        "dataAttributes": {},
+        "sourceFile": "/home/runner/work/chat-ia-plus-windows/chat-ia-plus-windows/p-horizontal-internet/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <section id=\"mesa\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<section id=\"nombre\"> is a timeline element that contains nested <div id=\"nombre-s\">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#nombre",
+        "dataAttributes": {},
+        "sourceFile": "/home/runner/work/chat-ia-plus-windows/chat-ia-plus-windows/p-horizontal-internet/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <section id=\"nombre\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<section id=\"cerebro\"> is a timeline element that contains nested <div id=\"cerebro-s\">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#cerebro",
+        "dataAttributes": {},
+        "sourceFile": "/home/runner/work/chat-ia-plus-windows/chat-ia-plus-windows/p-horizontal-internet/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <section id=\"cerebro\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<section id=\"code\"> is a timeline element that contains nested <div id=\"code-s\">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#code",
+        "dataAttributes": {},
+        "sourceFile": "/home/runner/work/chat-ia-plus-windows/chat-ia-plus-windows/p-horizontal-internet/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <section id=\"code\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<section id=\"orden\"> is a timeline element that contains nested <div id=\"orden-s\">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#orden",
+        "dataAttributes": {},
+        "sourceFile": "/home/runner/work/chat-ia-plus-windows/chat-ia-plus-windows/p-horizontal-internet/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <section id=\"orden\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<section id=\"terminal\"> is a timeline element that contains nested <div id=\"terminal-s\">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#terminal",
+        "dataAttributes": {},
+        "sourceFile": "/home/runner/work/chat-ia-plus-windows/chat-ia-plus-windows/p-horizontal-internet/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <section id=\"terminal\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<section id=\"charla\"> is a timeline element that contains nested <div id=\"charla-s\">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#charla",
+        "dataAttributes": {},
+        "sourceFile": "/home/runner/work/chat-ia-plus-windows/chat-ia-plus-windows/p-horizontal-internet/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <section id=\"charla\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<section id=\"internet\"> is a timeline element that contains nested <div id=\"internet-s\">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#internet",
+        "dataAttributes": {},
+        "sourceFile": "/home/runner/work/chat-ia-plus-windows/chat-ia-plus-windows/p-horizontal-internet/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <section id=\"internet\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<section id=\"retrato\"> is a timeline element that contains nested <div id=\"retrato-s\">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#retrato",
+        "dataAttributes": {},
+        "sourceFile": "/home/runner/work/chat-ia-plus-windows/chat-ia-plus-windows/p-horizontal-internet/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <section id=\"retrato\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<section id=\"voz\"> is a timeline element that contains nested <div id=\"voz-s\">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#voz",
+        "dataAttributes": {},
+        "sourceFile": "/home/runner/work/chat-ia-plus-windows/chat-ia-plus-windows/p-horizontal-internet/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <section id=\"voz\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<section id=\"lectura\"> is a timeline element that contains nested <div id=\"lectura-s\">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#lectura",
+        "dataAttributes": {},
+        "sourceFile": "/home/runner/work/chat-ia-plus-windows/chat-ia-plus-windows/p-horizontal-internet/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <section id=\"lectura\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<section id=\"archivos\"> is a timeline element that contains nested <div id=\"archivos-s\">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#archivos",
+        "dataAttributes": {},
+        "sourceFile": "/home/runner/work/chat-ia-plus-windows/chat-ia-plus-windows/p-horizontal-internet/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <section id=\"archivos\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<section id=\"agentes\"> is a timeline element that contains nested <div id=\"agentes-s\">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#agentes",
+        "dataAttributes": {},
+        "sourceFile": "/home/runner/work/chat-ia-plus-windows/chat-ia-plus-windows/p-horizontal-internet/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <section id=\"agentes\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<section id=\"papeles\"> is a timeline element that contains nested <div id=\"papeles-s\">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#papeles",
+        "dataAttributes": {},
+        "sourceFile": "/home/runner/work/chat-ia-plus-windows/chat-ia-plus-windows/p-horizontal-internet/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <section id=\"papeles\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<section id=\"oculto\"> is a timeline element that contains nested <div id=\"oculto-s\">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#oculto",
+        "dataAttributes": {},
+        "sourceFile": "/home/runner/work/chat-ia-plus-windows/chat-ia-plus-windows/p-horizontal-internet/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <section id=\"oculto\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<section id=\"candado\"> is a timeline element that contains nested <div id=\"candado-s\">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#candado",
+        "dataAttributes": {},
+        "sourceFile": "/home/runner/work/chat-ia-plus-windows/chat-ia-plus-windows/p-horizontal-internet/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <section id=\"candado\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<section id=\"memoria\"> is a timeline element that contains nested <div id=\"memoria-s\">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#memoria",
+        "dataAttributes": {},
+        "sourceFile": "/home/runner/work/chat-ia-plus-windows/chat-ia-plus-windows/p-horizontal-internet/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <section id=\"memoria\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<section id=\"aparatos\"> is a timeline element that contains nested <div id=\"aparatos-s\">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#aparatos",
+        "dataAttributes": {},
+        "sourceFile": "/home/runner/work/chat-ia-plus-windows/chat-ia-plus-windows/p-horizontal-internet/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <section id=\"aparatos\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<section id=\"muro1\"> is a timeline element that contains nested <div id=\"muro1-s\">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#muro1",
+        "dataAttributes": {},
+        "sourceFile": "/home/runner/work/chat-ia-plus-windows/chat-ia-plus-windows/p-horizontal-internet/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <section id=\"muro1\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<section id=\"muro2\"> is a timeline element that contains nested <div id=\"muro2-s\">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#muro2",
+        "dataAttributes": {},
+        "sourceFile": "/home/runner/work/chat-ia-plus-windows/chat-ia-plus-windows/p-horizontal-internet/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <section id=\"muro2\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<section id=\"muro3\"> is a timeline element that contains nested <div id=\"muro3-s\">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#muro3",
+        "dataAttributes": {},
+        "sourceFile": "/home/runner/work/chat-ia-plus-windows/chat-ia-plus-windows/p-horizontal-internet/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <section id=\"muro3\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<section id=\"creditos\"> is a timeline element that contains nested <div id=\"creditos-s\">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#creditos",
+        "dataAttributes": {},
+        "sourceFile": "/home/runner/work/chat-ia-plus-windows/chat-ia-plus-windows/p-horizontal-internet/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <section id=\"creditos\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<section id=\"planes\"> is a timeline element that contains nested <div id=\"planes-s\">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#planes",
+        "dataAttributes": {},
+        "sourceFile": "/home/runner/work/chat-ia-plus-windows/chat-ia-plus-windows/p-horizontal-internet/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <section id=\"planes\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<section id=\"repaso\"> is a timeline element that contains nested <div>. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#repaso",
+        "dataAttributes": {},
+        "sourceFile": "/home/runner/work/chat-ia-plus-windows/chat-ia-plus-windows/p-horizontal-internet/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <section id=\"repaso\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<section id=\"fin\"> is a timeline element that contains nested <div>. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#fin",
+        "dataAttributes": {},
+        "sourceFile": "/home/runner/work/chat-ia-plus-windows/chat-ia-plus-windows/p-horizontal-internet/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <section id=\"fin\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<div id=\"raton\"> is a timeline element that contains nested <div id=\"fogonazo\">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#raton",
+        "dataAttributes": {},
+        "sourceFile": "/home/runner/work/chat-ia-plus-windows/chat-ia-plus-windows/p-horizontal-internet/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <div id=\"raton\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      }
+    ],
+    "filesScanned": 1
+  },
+  "runtime": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": []
+  },
+  "layout": {
+    "ok": false,
+    "errorCount": 1,
+    "warningCount": 0,
+    "infoCount": 24,
+    "findings": [
+      {
+        "code": "text_occluded",
+        "severity": "error",
+        "time": 31,
+        "selector": "#chip-code",
+        "message": "Text is hidden beneath an opaque element.",
+        "rect": {
+          "left": 165.56,
+          "top": 327,
+          "right": 258.42,
+          "bottom": 371,
+          "width": 92.86,
+          "height": 44
+        },
+        "containerSelector": "#sitio",
+        "text": "Code",
+        "fixHint": "Give the text its own zone, raise its stacking order above the covering element, or mark intentional layering with data-layout-allow-occlusion.",
+        "coveredFraction": 1,
+        "lifetime": {
+          "start": 19.03,
+          "end": 34.05
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 165.56,
+          "y": 327,
+          "width": 92.86,
+          "height": 44
+        },
+        "firstSeen": 31,
+        "lastSeen": 31,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          31
+        ]
+      },
+      {
+        "code": "container_overflow",
+        "severity": "info",
+        "time": 31,
+        "selector": "#s-rayas",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": 1167.27,
+          "top": -52.82,
+          "right": 1340.52,
+          "bottom": 1504.46,
+          "width": 173.25,
+          "height": 1557.28
+        },
+        "containerSelector": "#s-poste",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 1196.47,
+          "top": 140.92,
+          "right": 1311.32,
+          "bottom": 939.03,
+          "width": 114.85,
+          "height": 798.11
+        },
+        "overflow": {
+          "left": 29.2,
+          "right": 29.2,
+          "top": 193.74,
+          "bottom": 565.43
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 1167.27,
+          "y": -52.82,
+          "width": 173.25,
+          "height": 1557.28
+        },
+        "firstSeen": 31,
+        "lastSeen": 31,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          31
+        ]
+      },
+      {
+        "code": "panel_out_of_canvas",
+        "severity": "info",
+        "time": 31,
+        "selector": "#s-rayas",
+        "message": "Painted panel extends outside the composition canvas.",
+        "rect": {
+          "left": 1167.27,
+          "top": -52.82,
+          "right": 1340.52,
+          "bottom": 1504.46,
+          "width": 173.25,
+          "height": 1557.28
+        },
+        "containerSelector": "#root",
+        "text": "",
+        "fixHint": "Move the panel inward, or mark intentional off-canvas animation with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1920,
+          "bottom": 1080,
+          "width": 1920,
+          "height": 1080
+        },
+        "overflow": {
+          "top": 52.82,
+          "bottom": 424.46
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 1167.27,
+          "y": -52.82,
+          "width": 173.25,
+          "height": 1557.28
+        },
+        "firstSeen": 31,
+        "lastSeen": 31,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          31
+        ]
+      },
+      {
+        "code": "canvas_overflow",
+        "severity": "info",
+        "time": 43.4,
+        "selector": "#t3 > span:nth-of-type(1)",
+        "message": "Text extends outside the composition canvas.",
+        "rect": {
+          "left": -1793.21,
+          "top": 195,
+          "right": -1225.68,
+          "bottom": 372,
+          "width": 567.53,
+          "height": 177
+        },
+        "containerSelector": "#root",
+        "text": "Pregúntale",
+        "fixHint": "Move the text inward, reduce its size, or mark intentional off-canvas animation with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1920,
+          "bottom": 1080,
+          "width": 1920,
+          "height": 1080
+        },
+        "overflow": {
+          "left": 1793.21
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": -1793.21,
+          "y": 195,
+          "width": 567.53,
+          "height": 177
+        },
+        "firstSeen": 43.4,
+        "lastSeen": 43.4,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          43.4
+        ]
+      },
+      {
+        "code": "canvas_overflow",
+        "severity": "info",
+        "time": 43.4,
+        "selector": "#t3 > span:nth-of-type(2)",
+        "message": "Text extends outside the composition canvas.",
+        "rect": {
+          "left": -1793.21,
+          "top": 315.63,
+          "right": -1696.06,
+          "bottom": 492.63,
+          "width": 97.15,
+          "height": 177
+        },
+        "containerSelector": "#root",
+        "text": "lo",
+        "fixHint": "Move the text inward, reduce its size, or mark intentional off-canvas animation with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1920,
+          "bottom": 1080,
+          "width": 1920,
+          "height": 1080
+        },
+        "overflow": {
+          "left": 1793.21
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": -1793.21,
+          "y": 315.63,
+          "width": 97.15,
+          "height": 177
+        },
+        "firstSeen": 43.4,
+        "lastSeen": 43.4,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          43.4
+        ]
+      },
+      {
+        "code": "canvas_overflow",
+        "severity": "info",
+        "time": 43.4,
+        "selector": "#t3 > span:nth-of-type(3)",
+        "message": "Text extends outside the composition canvas.",
+        "rect": {
+          "left": -1670.29,
+          "top": 315.63,
+          "right": -1478.31,
+          "bottom": 492.63,
+          "width": 191.98,
+          "height": 177
+        },
+        "containerSelector": "#root",
+        "text": "que",
+        "fixHint": "Move the text inward, reduce its size, or mark intentional off-canvas animation with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1920,
+          "bottom": 1080,
+          "width": 1920,
+          "height": 1080
+        },
+        "overflow": {
+          "left": 1670.29
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": -1670.29,
+          "y": 315.63,
+          "width": 191.98,
+          "height": 177
+        },
+        "firstSeen": 43.4,
+        "lastSeen": 43.4,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          43.4
+        ]
+      },
+      {
+        "code": "canvas_overflow",
+        "severity": "info",
+        "time": 43.4,
+        "selector": "#t3 > span:nth-of-type(4)",
+        "message": "Text extends outside the composition canvas.",
+        "rect": {
+          "left": -1452.54,
+          "top": 315.63,
+          "right": -1287.12,
+          "bottom": 492.63,
+          "width": 165.42,
+          "height": 177
+        },
+        "containerSelector": "#root",
+        "text": "sea",
+        "fixHint": "Move the text inward, reduce its size, or mark intentional off-canvas animation with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1920,
+          "bottom": 1080,
+          "width": 1920,
+          "height": 1080
+        },
+        "overflow": {
+          "left": 1452.54
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": -1452.54,
+          "y": 315.63,
+          "width": 165.42,
+          "height": 177
+        },
+        "firstSeen": 43.4,
+        "lastSeen": 43.4,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          43.4
+        ]
+      },
+      {
+        "code": "canvas_overflow",
+        "severity": "info",
+        "time": 43.4,
+        "selector": "#agua1",
+        "message": "Text extends outside the composition canvas.",
+        "rect": {
+          "left": -1751.21,
+          "top": 598,
+          "right": -1135.84,
+          "bottom": 661,
+          "width": 615.37,
+          "height": 63
+        },
+        "containerSelector": "#root",
+        "text": "¿En qué trabajamos hoy?",
+        "fixHint": "Move the text inward, reduce its size, or mark intentional off-canvas animation with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1920,
+          "bottom": 1080,
+          "width": 1920,
+          "height": 1080
+        },
+        "overflow": {
+          "left": 1751.21
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": -1751.21,
+          "y": 598,
+          "width": 615.37,
+          "height": 63
+        },
+        "firstSeen": 43.4,
+        "lastSeen": 43.4,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          43.4
+        ]
+      },
+      {
+        "code": "canvas_overflow",
+        "severity": "info",
+        "time": 43.4,
+        "selector": "#comp1 > div:nth-of-type(2) > span:nth-of-type(1)",
+        "message": "Text extends outside the composition canvas.",
+        "rect": {
+          "left": -1675.21,
+          "top": 773.5,
+          "right": -1502.54,
+          "bottom": 812.5,
+          "width": 172.67,
+          "height": 39
+        },
+        "containerSelector": "#root",
+        "text": "Mind Spark",
+        "fixHint": "Move the text inward, reduce its size, or mark intentional off-canvas animation with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1920,
+          "bottom": 1080,
+          "width": 1920,
+          "height": 1080
+        },
+        "overflow": {
+          "left": 1675.21
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": -1675.21,
+          "y": 773.5,
+          "width": 172.67,
+          "height": 39
+        },
+        "firstSeen": 43.4,
+        "lastSeen": 43.4,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          43.4
+        ]
+      },
+      {
+        "code": "canvas_overflow",
+        "severity": "info",
+        "time": 43.4,
+        "selector": "#comp1 > div:nth-of-type(2) > span:nth-of-type(2)",
+        "message": "Text extends outside the composition canvas.",
+        "rect": {
+          "left": -1312.56,
+          "top": 773.5,
+          "right": -1209.46,
+          "bottom": 812.5,
+          "width": 103.1,
+          "height": 39
+        },
+        "containerSelector": "#root",
+        "text": "Medio",
+        "fixHint": "Move the text inward, reduce its size, or mark intentional off-canvas animation with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1920,
+          "bottom": 1080,
+          "width": 1920,
+          "height": 1080
+        },
+        "overflow": {
+          "left": 1312.56
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": -1312.56,
+          "y": 773.5,
+          "width": 103.1,
+          "height": 39
+        },
+        "firstSeen": 43.4,
+        "lastSeen": 43.4,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          43.4
+        ]
+      },
+      {
+        "code": "canvas_overflow",
+        "severity": "info",
+        "time": 43.4,
+        "selector": "#comp1 > div:nth-of-type(2) > span:nth-of-type(2) > em:nth-of-type(1)",
+        "message": "Text extends outside the composition canvas.",
+        "rect": {
+          "left": -1446.54,
+          "top": 773.5,
+          "right": -1312.56,
+          "bottom": 812.5,
+          "width": 133.98,
+          "height": 39
+        },
+        "containerSelector": "#root",
+        "text": "Esfuerzo",
+        "fixHint": "Move the text inward, reduce its size, or mark intentional off-canvas animation with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1920,
+          "bottom": 1080,
+          "width": 1920,
+          "height": 1080
+        },
+        "overflow": {
+          "left": 1446.54
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": -1446.54,
+          "y": 773.5,
+          "width": 133.98,
+          "height": 39
+        },
+        "firstSeen": 43.4,
+        "lastSeen": 43.4,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          43.4
+        ]
+      },
+      {
+        "code": "canvas_overflow",
+        "severity": "info",
+        "time": 43.4,
+        "selector": "#b1",
+        "message": "Text extends outside the composition canvas.",
+        "rect": {
+          "left": -720.54,
+          "top": 267,
+          "right": -123.21,
+          "bottom": 327,
+          "width": 597.33,
+          "height": 60
+        },
+        "containerSelector": "#root",
+        "text": "¿Por qué el cielo es azul?",
+        "fixHint": "Move the text inward, reduce its size, or mark intentional off-canvas animation with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1920,
+          "bottom": 1080,
+          "width": 1920,
+          "height": 1080
+        },
+        "overflow": {
+          "left": 720.54
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": -720.54,
+          "y": 267,
+          "width": 597.33,
+          "height": 60
+        },
+        "firstSeen": 43.4,
+        "lastSeen": 43.4,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          43.4
+        ]
+      },
+      {
+        "code": "canvas_overflow",
+        "severity": "info",
+        "time": 43.4,
+        "selector": "#r1 > span:nth-of-type(1)",
+        "message": "Text extends outside the composition canvas.",
+        "rect": {
+          "left": -903.21,
+          "top": 419,
+          "right": -691.53,
+          "bottom": 496,
+          "width": 211.68,
+          "height": 77
+        },
+        "containerSelector": "#root",
+        "text": "Porque",
+        "fixHint": "Move the text inward, reduce its size, or mark intentional off-canvas animation with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1920,
+          "bottom": 1080,
+          "width": 1920,
+          "height": 1080
+        },
+        "overflow": {
+          "left": 903.21
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": -903.21,
+          "y": 419,
+          "width": 211.68,
+          "height": 77
+        },
+        "firstSeen": 43.4,
+        "lastSeen": 43.4,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          43.4
+        ]
+      },
+      {
+        "code": "canvas_overflow",
+        "severity": "info",
+        "time": 43.4,
+        "selector": "#r1 > span:nth-of-type(2)",
+        "message": "Text extends outside the composition canvas.",
+        "rect": {
+          "left": -674.29,
+          "top": 419,
+          "right": -623.01,
+          "bottom": 496,
+          "width": 51.28,
+          "height": 77
+        },
+        "containerSelector": "#root",
+        "text": "el",
+        "fixHint": "Move the text inward, reduce its size, or mark intentional off-canvas animation with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1920,
+          "bottom": 1080,
+          "width": 1920,
+          "height": 1080
+        },
+        "overflow": {
+          "left": 674.29
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": -674.29,
+          "y": 419,
+          "width": 51.28,
+          "height": 77
+        },
+        "firstSeen": 43.4,
+        "lastSeen": 43.4,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          43.4
+        ]
+      },
+      {
+        "code": "canvas_overflow",
+        "severity": "info",
+        "time": 43.4,
+        "selector": "#r1 > span:nth-of-type(3)",
+        "message": "Text extends outside the composition canvas.",
+        "rect": {
+          "left": -605.78,
+          "top": 419,
+          "right": -497.06,
+          "bottom": 496,
+          "width": 108.72,
+          "height": 77
+        },
+        "containerSelector": "#root",
+        "text": "aire",
+        "fixHint": "Move the text inward, reduce its size, or mark intentional off-canvas animation with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1920,
+          "bottom": 1080,
+          "width": 1920,
+          "height": 1080
+        },
+        "overflow": {
+          "left": 605.78
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": -605.78,
+          "y": 419,
+          "width": 108.72,
+          "height": 77
+        },
+        "firstSeen": 43.4,
+        "lastSeen": 43.4,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          43.4
+        ]
+      },
+      {
+        "code": "canvas_overflow",
+        "severity": "info",
+        "time": 43.4,
+        "selector": "#r1 > span:nth-of-type(4)",
+        "message": "Text extends outside the composition canvas.",
+        "rect": {
+          "left": -479.82,
+          "top": 419,
+          "right": -241.45,
+          "bottom": 496,
+          "width": 238.37,
+          "height": 77
+        },
+        "containerSelector": "#root",
+        "text": "esparce",
+        "fixHint": "Move the text inward, reduce its size, or mark intentional off-canvas animation with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1920,
+          "bottom": 1080,
+          "width": 1920,
+          "height": 1080
+        },
+        "overflow": {
+          "left": 479.82
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": -479.82,
+          "y": 419,
+          "width": 238.37,
+          "height": 77
+        },
+        "firstSeen": 43.4,
+        "lastSeen": 43.4,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          43.4
+        ]
+      },
+      {
+        "code": "canvas_overflow",
+        "severity": "info",
+        "time": 43.4,
+        "selector": "#r1 > span:nth-of-type(5)",
+        "message": "Text extends outside the composition canvas.",
+        "rect": {
+          "left": -224.21,
+          "top": 419,
+          "right": -174.31,
+          "bottom": 496,
+          "width": 49.9,
+          "height": 77
+        },
+        "containerSelector": "#root",
+        "text": "la",
+        "fixHint": "Move the text inward, reduce its size, or mark intentional off-canvas animation with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1920,
+          "bottom": 1080,
+          "width": 1920,
+          "height": 1080
+        },
+        "overflow": {
+          "left": 224.21
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": -224.21,
+          "y": 419,
+          "width": 49.9,
+          "height": 77
+        },
+        "firstSeen": 43.4,
+        "lastSeen": 43.4,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          43.4
+        ]
+      },
+      {
+        "code": "canvas_overflow",
+        "severity": "info",
+        "time": 43.4,
+        "selector": "#r1 > span:nth-of-type(6)",
+        "message": "Text extends outside the composition canvas.",
+        "rect": {
+          "left": -903.21,
+          "top": 503.47,
+          "right": -816.82,
+          "bottom": 580.47,
+          "width": 86.39,
+          "height": 77
+        },
+        "containerSelector": "#root",
+        "text": "luz",
+        "fixHint": "Move the text inward, reduce its size, or mark intentional off-canvas animation with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1920,
+          "bottom": 1080,
+          "width": 1920,
+          "height": 1080
+        },
+        "overflow": {
+          "left": 903.21
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": -903.21,
+          "y": 503.47,
+          "width": 86.39,
+          "height": 77
+        },
+        "firstSeen": 43.4,
+        "lastSeen": 43.4,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          43.4
+        ]
+      },
+      {
+        "code": "canvas_overflow",
+        "severity": "info",
+        "time": 43.4,
+        "selector": "#r1 > span:nth-of-type(7)",
+        "message": "Text extends outside the composition canvas.",
+        "rect": {
+          "left": -799.59,
+          "top": 503.47,
+          "right": -660.35,
+          "bottom": 580.47,
+          "width": 139.24,
+          "height": 77
+        },
+        "containerSelector": "#root",
+        "text": "azul.",
+        "fixHint": "Move the text inward, reduce its size, or mark intentional off-canvas animation with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1920,
+          "bottom": 1080,
+          "width": 1920,
+          "height": 1080
+        },
+        "overflow": {
+          "left": 799.59
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": -799.59,
+          "y": 503.47,
+          "width": 139.24,
+          "height": 77
+        },
+        "firstSeen": 43.4,
+        "lastSeen": 43.4,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          43.4
+        ]
+      },
+      {
+        "code": "canvas_overflow",
+        "severity": "info",
+        "time": 43.4,
+        "selector": "#ac0",
+        "message": "Text extends outside the composition canvas.",
+        "rect": {
+          "left": -864.56,
+          "top": 663,
+          "right": -745.89,
+          "bottom": 709,
+          "width": 118.67,
+          "height": 46
+        },
+        "containerSelector": "#root",
+        "text": "Copiar",
+        "fixHint": "Move the text inward, reduce its size, or mark intentional off-canvas animation with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1920,
+          "bottom": 1080,
+          "width": 1920,
+          "height": 1080
+        },
+        "overflow": {
+          "left": 864.56
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": -864.56,
+          "y": 663,
+          "width": 118.67,
+          "height": 46
+        },
+        "firstSeen": 43.4,
+        "lastSeen": 43.4,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          43.4
+        ]
+      },
+      {
+        "code": "canvas_overflow",
+        "severity": "info",
+        "time": 43.4,
+        "selector": "#ac1",
+        "message": "Text extends outside the composition canvas.",
+        "rect": {
+          "left": -658.26,
+          "top": 663,
+          "right": -472.18,
+          "bottom": 709,
+          "width": 186.08,
+          "height": 46
+        },
+        "containerSelector": "#root",
+        "text": "Regenerar",
+        "fixHint": "Move the text inward, reduce its size, or mark intentional off-canvas animation with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1920,
+          "bottom": 1080,
+          "width": 1920,
+          "height": 1080
+        },
+        "overflow": {
+          "left": 658.26
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": -658.26,
+          "y": 663,
+          "width": 186.08,
+          "height": 46
+        },
+        "firstSeen": 43.4,
+        "lastSeen": 43.4,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          43.4
+        ]
+      },
+      {
+        "code": "canvas_overflow",
+        "severity": "info",
+        "time": 43.4,
+        "selector": "#ac2",
+        "message": "Text extends outside the composition canvas.",
+        "rect": {
+          "left": -400.31,
+          "top": 663,
+          "right": -106.12,
+          "bottom": 709,
+          "width": 294.19,
+          "height": 46
+        },
+        "containerSelector": "#root",
+        "text": "Profundizar más",
+        "fixHint": "Move the text inward, reduce its size, or mark intentional off-canvas animation with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1920,
+          "bottom": 1080,
+          "width": 1920,
+          "height": 1080
+        },
+        "overflow": {
+          "left": 400.31
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": -400.31,
+          "y": 663,
+          "width": 294.19,
+          "height": 46
+        },
+        "firstSeen": 43.4,
+        "lastSeen": 43.4,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          43.4
+        ]
+      },
+      {
+        "code": "container_overflow",
+        "severity": "info",
+        "time": 43.4,
+        "selector": "#charla-s",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": -1903.21,
+          "top": 0,
+          "right": 16.79,
+          "bottom": 1080,
+          "width": 1920,
+          "height": 1080
+        },
+        "containerSelector": "#charla",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1920,
+          "bottom": 1080,
+          "width": 1920,
+          "height": 1080
+        },
+        "overflow": {
+          "left": 1903.21
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": -1903.21,
+          "y": 0,
+          "width": 1920,
+          "height": 1080
+        },
+        "firstSeen": 43.4,
+        "lastSeen": 43.4,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          43.4
+        ]
+      },
+      {
+        "code": "container_overflow",
+        "severity": "info",
+        "time": 43.4,
+        "selector": "#internet-s",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": 16.79,
+          "top": 0,
+          "right": 1936.79,
+          "bottom": 1080,
+          "width": 1920,
+          "height": 1080
+        },
+        "containerSelector": "#internet",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1920,
+          "bottom": 1080,
+          "width": 1920,
+          "height": 1080
+        },
+        "overflow": {
+          "right": 16.79
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 16.79,
+          "y": 0,
+          "width": 1920,
+          "height": 1080
+        },
+        "firstSeen": 43.4,
+        "lastSeen": 43.4,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          43.4
+        ]
+      },
+      {
+        "code": "escaped_container",
+        "severity": "info",
+        "time": 43.4,
+        "selector": "#charla-s",
+        "message": "Positioned element renders far outside its offset parent — its coordinates were likely computed in a different frame (canvas/viewport pixels).",
+        "rect": {
+          "left": -1903.21,
+          "top": 0,
+          "right": 16.79,
+          "bottom": 1080,
+          "width": 1920,
+          "height": 1080
+        },
+        "containerSelector": "#charla",
+        "text": "Pregúntale lo que sea ¿En qué trabajamos hoy? ¿Por qué el cielo es azul? Mind Spark Esfuerzo Medio ¿Por qué el cielo es azul? Porque el aire esparce la luz azul. Copiar Regenerar Profundizar más Corrige mi carta Ideas para mi negocio Explícame las fracciones Hazme un horario Escribe un poema",
+        "fixHint": "Compute left/top in the offset parent's frame (subtract its rect), or mark intentional placement with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1920,
+          "bottom": 1080,
+          "width": 1920,
+          "height": 1080
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": -1903.21,
+          "y": 0,
+          "width": 1920,
+          "height": 1080
+        },
+        "firstSeen": 43.4,
+        "lastSeen": 43.4,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          43.4
+        ]
+      }
+    ],
+    "duration": 111.6,
+    "samples": [
+      6.2,
+      18.6,
+      31,
+      43.4,
+      55.8,
+      68.2,
+      80.6,
+      93,
+      105.4,
+      111.567
+    ],
+    "transitionSamples": [],
+    "transitionSamplesDropped": 0,
+    "tolerance": 2,
+    "totalIssueCount": 25,
+    "truncated": false,
+    "faceCheck": {
+      "ran": true,
+      "candidates": 0,
+      "faces": 0
+    }
+  },
+  "motion": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": false,
+    "samples": 0
+  },
+  "contrast": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": true,
+    "samples": [
+      6.2,
+      31,
+      55.8,
+      80.6,
+      105.4
+    ],
+    "checked": 18,
+    "passed": 18
+  },
+  "craft": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 4,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "film_silent",
+        "severity": "warning",
+        "message": "This 112 s film has no sound source (no <audio>, no <video> with sound): add a music bed and sounds on the visible actions unless the person asked for silence; see references/sound.md.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0
+      },
+      {
+        "code": "text_below_floor",
+        "severity": "warning",
+        "message": "Type floor is 28 px (2.6% of the 1080 px short side, what a phone can read) and \"Reserva tu cita\" renders at 23 px for 2.05 s: set reading text to at least 28 px, or put data-layout-ignore on text that is texture rather than reading; see references/look.md.",
+        "text": "Reserva tu cita",
+        "selector": "#s-boton",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 1012.48,
+          "y": 738.83,
+          "width": 167.04,
+          "height": 28
+        },
+        "time": 28.878,
+        "times": [
+          28.878
+        ],
+        "fontPx": 23,
+        "floorPx": 28,
+        "seconds": 2.049,
+        "elements": [
+          {
+            "selector": "#s-boton",
+            "text": "Reserva tu cita",
+            "fontPx": 23,
+            "time": 28.878,
+            "seconds": 2.049,
+            "sourceFile": "index.html"
+          }
+        ]
+      },
+      {
+        "code": "text_below_floor",
+        "severity": "warning",
+        "message": "Type floor is 28 px (2.6% of the 1080 px short side, what a phone can read) and \"Cortes, barba y cejas\" renders at 26 px for 2.05 s: set reading text to at least 28 px, or put data-layout-ignore on text that is texture rather than reading; see references/look.md.",
+        "text": "Cortes, barba y cejas",
+        "selector": "#s-linea",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 972,
+          "y": 674.33,
+          "width": 262.33,
+          "height": 31.5
+        },
+        "time": 28.878,
+        "times": [
+          28.878
+        ],
+        "fontPx": 26,
+        "floorPx": 28,
+        "seconds": 2.049,
+        "elements": [
+          {
+            "selector": "#s-linea",
+            "text": "Cortes, barba y cejas",
+            "fontPx": 26,
+            "time": 28.878,
+            "seconds": 2.049,
+            "sourceFile": "index.html"
+          }
+        ]
+      },
+      {
+        "code": "text_below_floor",
+        "severity": "warning",
+        "message": "Type floor is 28 px (2.6% of the 1080 px short side, what a phone can read) and 4 text elements stay under it for 0.5 s or more, all at about 17 px (e.g. \"El Corte\"): set reading text to at least 28 px, or put data-layout-ignore on text that is texture rather than reading; see references/look.md.",
+        "text": "El Corte",
+        "selector": "#sitio-in > nav:nth-of-type(1) > b:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 971,
+          "y": 305.21,
+          "width": 64.89,
+          "height": 19.57
+        },
+        "time": 29.064,
+        "times": [
+          29.064,
+          29.064,
+          29.064,
+          29.064
+        ],
+        "fontPx": 16.5,
+        "floorPx": 28,
+        "seconds": 2.05,
+        "elements": [
+          {
+            "selector": "#sitio-in > nav:nth-of-type(1) > b:nth-of-type(1)",
+            "text": "El Corte",
+            "fontPx": 16.5,
+            "time": 29.064,
+            "seconds": 2.05,
+            "sourceFile": "index.html"
+          },
+          {
+            "selector": "#sitio-in > nav:nth-of-type(1) > span:nth-of-type(1)",
+            "text": "Servicios",
+            "fontPx": 16.5,
+            "time": 29.064,
+            "seconds": 2.05,
+            "sourceFile": "index.html"
+          },
+          {
+            "selector": "#sitio-in > nav:nth-of-type(1) > span:nth-of-type(2)",
+            "text": "Galería",
+            "fontPx": 16.5,
+            "time": 29.064,
+            "seconds": 2.05,
+            "sourceFile": "index.html"
+          },
+          {
+            "selector": "#sitio-in > nav:nth-of-type(1) > span:nth-of-type(3)",
+            "text": "Contacto",
+            "fontPx": 16.5,
+            "time": 29.064,
+            "seconds": 2.05,
+            "sourceFile": "index.html"
+          }
+        ]
+      }
+    ],
+    "enabled": true,
+    "step": 0.18599999999999994,
+    "samples": 599
+  },
+  "audio": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 1,
+    "findings": [
+      {
+        "code": "audio_none",
+        "severity": "info",
+        "message": "The film has no sound: no clip in it plays audio.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0
+      }
+    ]
+  },
+  "hdr": {
+    "autoPromotion": null,
+    "inspection": "available"
+  },
+  "snapshots": {
+    "enabled": false,
+    "files": [],
+    "times": [],
+    "findingFiles": []
+  },
+  "saved": {
+    "id": "4a15fad4-42d7-4b5f-a9e6-3ba493d4bc48",
+    "revision": null,
+    "report": "/home/runner/work/chat-ia-plus-windows/chat-ia-plus-windows/p-horizontal-internet/.hyperframes/artifacts/checks/4a15fad4-42d7-4b5f-a9e6-3ba493d4bc48.json",
+    "attribution": "unversioned"
+  },
+  "_meta": {
+    "version": "0.10.82",
+    "updateAvailable": false
+  }
+}
