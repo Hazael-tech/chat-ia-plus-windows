@@ -235,6 +235,19 @@
   .arch { top: 596px; width: 262px; height: 300px; border-radius: 32px; background: #fff; color: var(--tinta); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 22px; font-size: 38px; font-weight: 700; letter-spacing: -.02em; }
   .arch span { width: 128px; height: 128px; border-radius: 30px; display: flex; align-items: center; justify-content: center; font-size: 76px; color: #fff; }
 
+  /* ── Busca en internet ── */
+  #w-tira { left: 110px; top: 776px; width: 860px; height: 180px; border-radius: 40px; background: var(--panel); border: 2px solid var(--raya); display: flex; align-items: center; gap: 34px; padding: 0 36px; }
+  #w-tira i { flex: none; width: 112px; height: 112px; border-radius: 32px; background: rgba(217,197,155,.16); color: var(--champan); display: flex; align-items: center; justify-content: center; font-size: 66px; }
+  #w-tira b { display: block; font-size: 52px; letter-spacing: -.02em; color: #fff; }
+  #w-estado { display: inline-grid; margin-top: 6px; font-size: 40px; color: var(--gris); }
+  #w-estado em { grid-area: 1 / 1; font-style: normal; white-space: nowrap; }
+  #w-resp { left: 130px; top: 1016px; font-size: 80px; line-height: 1.2; font-weight: 700; letter-spacing: -.035em; color: #fff; white-space: nowrap; }
+  #w-resp sup { display: inline-flex; width: 56px; height: 56px; margin-left: 16px; border-radius: 50%; background: var(--champan); color: #0b0b0d; font-size: 34px; letter-spacing: 0; align-items: center; justify-content: center; vertical-align: 26px; }
+  #w-fuentes { left: 130px; top: 1164px; height: 84px; display: flex; align-items: center; gap: 22px; font-size: 44px; color: var(--gris); }
+  #w-fuentes b { font-weight: 400; margin-right: 8px; }
+  #w-fuentes i { width: 76px; height: 76px; border-radius: 50%; border: 2px solid rgba(217,197,155,.55); color: var(--champan); font-style: normal; font-weight: 700; font-size: 38px; display: flex; align-items: center; justify-content: center; }
+  #w-pil { padding: 6px 28px; border-radius: 32px; border: 2px solid rgba(255,255,255,.34); font-weight: 700; }
+
   /* ── Agentes ── */
   .agente { left: 110px; width: 860px; height: 190px; border-radius: 40px; background: var(--panel); border: 3px solid var(--raya); display: flex; align-items: center; gap: 36px; padding: 0 36px; }
   .agente i { flex: none; width: 122px; height: 122px; border-radius: 34px; background: var(--panel2); color: var(--champan); display: flex; align-items: center; justify-content: center; font-size: 72px; }
@@ -441,7 +454,7 @@
   </div></section>
 
   <!-- charla -->
-  <section id="charla" class="clip esc negra" data-start="40.63" data-duration="5.02" data-track-index="0"><div class="s" id="charla-s">
+  <section id="charla" class="clip esc negra" data-start="40.63" data-duration="2.89" data-track-index="0"><div class="s" id="charla-s">
     <h2 class="tit" id="t3">Pregúntale|lo que sea</h2>
     <div class="comp" id="comp1" style="top:620px">
       <div class="texto"><span class="marca-agua" id="agua1">¿En qué trabajamos hoy?</span><span id="escrito1">¿Por qué el cielo es azul?</span></div>
@@ -457,8 +470,18 @@
     <div class="burbuja q" id="q5" style="top:1158px">Escribe un poema</div>
   </div></section>
 
+  <!-- 43,2–45,6 s: buscar en internet -->
+  <section id="internet" class="clip esc negra" data-start="43.03" data-duration="2.62" data-track-index="1"><div class="s" id="internet-s">
+    <h2 class="tit" id="t-web">Busca en|internet</h2>
+    <div class="burbuja" id="b-web" style="top:606px">¿Próximo eclipse total de Sol?</div>
+    <div id="w-tira" class="a"><i><svg class="ico"><use href="#i-buscar"/></svg></i><div><b>Buscar en la web</b><span id="w-estado"><em id="w-e0">Buscando…</em><em id="w-e1">2 búsquedas · 3 páginas leídas</em></span></div></div>
+    <div id="w-resp" class="a">2 de agosto de 2027<sup>1</sup></div>
+    <div id="w-fuentes" class="a"><b>Fuentes</b><i id="w-f0">1</i><i id="w-f1">2</i><i id="w-f2">3</i></div>
+    <div class="comp" id="comp-web" style="top:1440px" data-layout-ignore><div class="texto"><span class="marca-agua">¿En qué trabajamos hoy?</span></div><div class="abajo"><svg class="ico"><use href="#i-clip"/></svg><span>Mind Spark<i class="flechita"></i></span><span id="w-pil">Web</span><span class="der"><svg class="ico"><use href="#i-mic"/></svg><svg class="ico"><use href="#i-envia"/></svg></span></div></div>
+  </div></section>
+
   <!-- retrato -->
-  <section id="retrato" class="clip esc negra" data-start="45.6" data-duration="5.12" data-track-index="1"><div class="s" id="retrato-s">
+  <section id="retrato" class="clip esc negra" data-start="45.6" data-duration="5.12" data-track-index="0"><div class="s" id="retrato-s">
     <div class="comp" id="comp3" style="top:1440px" data-layout-ignore>
       <div class="texto"><span class="marca-agua">¿En qué trabajamos hoy?</span></div>
       <div class="abajo"><svg class="ico"><use href="#i-clip"/></svg><span>Mind Spark<i class="flechita"></i></span><span><em>Esfuerzo</em> Medio<i class="flechita"></i></span><span class="der"><svg class="ico"><use href="#i-mic"/></svg><svg class="ico"><use href="#i-envia"/></svg></span></div>
@@ -487,7 +510,7 @@
   </div></section>
 
   <!-- voz -->
-  <section id="voz" class="clip esc negra" data-start="50.23" data-duration="2.89" data-track-index="0"><div class="s" id="voz-s">
+  <section id="voz" class="clip esc negra" data-start="50.23" data-duration="2.89" data-track-index="1"><div class="s" id="voz-s">
     <h2 class="tit" id="t5">Háblale</h2>
     <div class="comp" id="comp2" style="top:476px">
       <div id="dicho" class="dicho">¿Qué cocino con dos huevos?</div>
@@ -498,7 +521,7 @@
   </div></section>
 
   <!-- 52,8–55,2 s: contesta en voz alta -->
-  <section id="lectura" class="clip esc negra" data-start="52.63" data-duration="2.89" data-track-index="1"><div class="s" id="lectura-s">
+  <section id="lectura" class="clip esc negra" data-start="52.63" data-duration="2.89" data-track-index="0"><div class="s" id="lectura-s">
     <h2 class="tit" id="t-lec">Y te contesta|en voz alta</h2>
     <div class="resp" id="lec-texto" style="top:640px;text-align:center">Una tortilla con queso. Lista en cinco minutos.</div>
     <div id="onda2" class="a"></div><div id="altavoz" class="a"><svg class="ico"><use href="#i-altavoz"/></svg></div>
@@ -506,7 +529,7 @@
   </div></section>
 
   <!-- 55,2–57,6 s: archivos -->
-  <section id="archivos" class="clip esc negra" data-start="55.03" data-duration="2.89" data-track-index="0"><div class="s" id="archivos-s">
+  <section id="archivos" class="clip esc negra" data-start="55.03" data-duration="2.89" data-track-index="1"><div class="s" id="archivos-s">
     <h2 class="tit" id="t-arc">Lee tus|archivos</h2>
     <div class="a arch" id="ar0" style="left:112px"><span style="background:#5b7fb5"><svg class="ico"><use href="#i-texto"/></svg></span>notas.txt</div><div class="a arch" id="ar1" style="left:409px"><span style="background:#2f8a57"><svg class="ico"><use href="#i-tabla"/></svg></span>ventas.csv</div><div class="a arch" id="ar2" style="left:706px"><span style="background:#b07a2c"><svg class="ico"><use href="#i-doc"/></svg></span>app.py</div>
     <div class="burbuja" id="b-arc" style="top:950px">¿Cuál fue mi mejor mes?</div>
@@ -515,41 +538,41 @@
   </div></section>
 
   <!-- 57,6–62,4 s: los tres agentes -->
-  <section id="agentes" class="clip esc negra" data-start="57.43" data-duration="5.29" data-track-index="1"><div class="s" id="agentes-s">
+  <section id="agentes" class="clip esc negra" data-start="57.43" data-duration="5.29" data-track-index="0"><div class="s" id="agentes-s">
     <h2 class="tit" id="t-ag">Agentes|especializados</h2>
     <div class="a agente" id="ag0" style="top:600px"><i><svg class="ico"><use href="#i-buscar"/></svg></i><div><b>Investigación</b><span>Separa lo seguro de lo discutido</span></div></div><div class="a agente" id="ag1" style="top:814px"><i><svg class="ico"><use href="#i-term"/></svg></i><div><b>Programación</b><span>Escribe y depura código</span></div></div><div class="a agente" id="ag2" style="top:1028px"><i><svg class="ico"><use href="#i-balanza"/></svg></i><div><b>Análisis</b><span>Compara opciones</span></div></div>
     <div id="ag-nota" class="a">Intervienen solos cuando hacen falta</div>
   </div></section>
 
   <!-- 62,4–67,2 s: los papeles -->
-  <section id="papeles" class="clip esc negra" data-start="62.23" data-duration="5.29" data-track-index="0"><div class="s" id="papeles-s">
+  <section id="papeles" class="clip esc negra" data-start="62.23" data-duration="5.29" data-track-index="1"><div class="s" id="papeles-s">
     <h2 class="tit" id="t-pa">Elige|su papel</h2>
     <div id="pa-marco" class="a"></div><div id="pa-caja" class="a" data-layout-ignore><div class="s" id="pa-rollo"><div class="papel" id="pa0" style="top:282px">Programador</div><div class="papel" id="pa1" style="top:438px">Tutor de idiomas</div><div class="papel" id="pa2" style="top:594px">Escritor</div><div class="papel" id="pa3" style="top:750px">Chef</div><div class="papel" id="pa4" style="top:906px">Científico</div><div class="papel" id="pa5" style="top:1062px">Traductor</div><div class="papel" id="pa6" style="top:1218px">Comediante</div></div></div>
   </div></section>
 
   <!-- oculto -->
-  <section id="oculto" class="clip esc negra" data-start="67.03" data-duration="2.82" data-track-index="1"><div class="s" id="oculto-s">
+  <section id="oculto" class="clip esc negra" data-start="67.03" data-duration="2.82" data-track-index="0"><div class="s" id="oculto-s">
     <h2 class="tit" id="t9">Modo|incógnito</h2>
     <div class="burbuja" id="b4">Te cuento un secreto</div>
     <div id="aviso" class="a"><svg class="ico"><use href="#i-ojo"/></svg><span>Esta conversación no se guarda</span></div>
   </div></section>
 
   <!-- candado -->
-  <section id="candado" class="clip esc" data-start="69.6" data-duration="2.75" data-track-index="0"><div class="s" id="candado-s" style="background:#d9c59b">
+  <section id="candado" class="clip esc" data-start="69.6" data-duration="2.75" data-track-index="1"><div class="s" id="candado-s" style="background:#d9c59b">
     <h2 class="tit oscuro" id="t10">Chats con|contraseña</h2>
     <svg class="a" style="left:304px;top:596px" width="472" height="531" viewBox="0 0 400 450" aria-hidden="true"><path id="grillete" d="M92 210V142a108 108 0 0 1 216 0v68" fill="none" stroke="#18181b" stroke-width="46" stroke-linecap="round"/><g id="cuerpo"><rect x="34" y="196" width="332" height="246" rx="44" fill="#18181b"/><circle cx="200" cy="300" r="32" fill="#d9c59b"/><rect x="186" y="312" width="28" height="70" rx="14" fill="#d9c59b"/></g></svg>
     <div id="fila-chat" class="a">Regalo de mamá<span>Protegido</span></div>
   </div></section>
 
   <!-- memoria -->
-  <section id="memoria" class="clip esc" data-start="72" data-duration="2.72" data-track-index="1"><div class="s" id="memoria-s" style="background:#ececf1">
+  <section id="memoria" class="clip esc" data-start="72" data-duration="2.72" data-track-index="0"><div class="s" id="memoria-s" style="background:#ececf1">
     <h2 class="tit oscuro" id="t11">Recuerda|tus gustos</h2>
     <div id="ficha" class="a"><p>Instrucciones permanentes</p><div id="ordenes">Háblame claro
 y corto</div></div>
   </div></section>
 
   <!-- aparatos -->
-  <section id="aparatos" class="clip esc" data-start="74.23" data-duration="2.62" data-track-index="0"><div class="s" id="aparatos-s">
+  <section id="aparatos" class="clip esc" data-start="74.23" data-duration="2.62" data-track-index="1"><div class="s" id="aparatos-s">
     <div class="a lleno azul"></div>
     <svg class="a" style="left:0;top:0" width="1080" height="1920" viewBox="0 0 1080 1920" aria-hidden="true" data-layout-ignore><path d="M-40 1240C220 1020 420 1360 700 1180S1010 900 1140 960V1960H-40Z" fill="#ffffff" opacity=".07"/><path d="M-40 1460C260 1300 470 1580 760 1420S1020 1210 1140 1260V1960H-40Z" fill="#ffffff" opacity=".1"/></svg>
     <h2 class="tit" id="t12">En tu teléfono|y en tu PC</h2>
@@ -568,16 +591,16 @@ y corto</div></div>
   </div></section>
 
   <!-- 76,8–81,6 s: tus chats -->
-  <section id="muro1" class="clip esc negra" data-start="76.8" data-duration="5.12" data-track-index="1"><div class="s" id="muro1-s"><h2 class="tit" id="t-m1">Tus chats</h2><div class="fila-m m0" style="top:430px"><i><svg class="ico"><use href="#i-buscar"/></svg></i><span class="tx">Busca en tus chats</span></div><div class="fila-m m1" style="top:542px"><i><svg class="ico"><use href="#i-fijar"/></svg></i><span class="tx">Fija lo importante</span></div><div class="fila-m m2" style="top:654px"><i><svg class="ico"><use href="#i-rama"/></svg></i><span class="tx">Ramifica conversaciones</span></div><div class="fila-m m3" style="top:766px"><i><svg class="ico"><use href="#i-editar"/></svg></i><span class="tx">Edita y reenvía</span></div><div class="fila-m m4" style="top:878px"><i><svg class="ico"><use href="#i-copia"/></svg></i><span class="tx">Duplica un chat</span></div><div class="fila-m m5" style="top:990px"><i><svg class="ico"><use href="#i-guarda"/></svg></i><span class="tx">Guarda tus borradores</span></div><div class="fila-m m6" style="top:1102px"><i><svg class="ico"><use href="#i-baja"/></svg></i><span class="tx">Exporta a PDF y TXT</span></div><div class="fila-m m7" style="top:1214px"><i><svg class="ico"><use href="#i-nube"/></svg></i><span class="tx">Copia de seguridad</span></div></div></section>
+  <section id="muro1" class="clip esc negra" data-start="76.8" data-duration="5.12" data-track-index="0"><div class="s" id="muro1-s"><h2 class="tit" id="t-m1">Tus chats</h2><div class="fila-m m0" style="top:430px"><i><svg class="ico"><use href="#i-buscar"/></svg></i><span class="tx">Busca en tus chats</span></div><div class="fila-m m1" style="top:542px"><i><svg class="ico"><use href="#i-fijar"/></svg></i><span class="tx">Fija lo importante</span></div><div class="fila-m m2" style="top:654px"><i><svg class="ico"><use href="#i-rama"/></svg></i><span class="tx">Ramifica conversaciones</span></div><div class="fila-m m3" style="top:766px"><i><svg class="ico"><use href="#i-editar"/></svg></i><span class="tx">Edita y reenvía</span></div><div class="fila-m m4" style="top:878px"><i><svg class="ico"><use href="#i-copia"/></svg></i><span class="tx">Duplica un chat</span></div><div class="fila-m m5" style="top:990px"><i><svg class="ico"><use href="#i-guarda"/></svg></i><span class="tx">Guarda tus borradores</span></div><div class="fila-m m6" style="top:1102px"><i><svg class="ico"><use href="#i-baja"/></svg></i><span class="tx">Exporta a PDF y TXT</span></div><div class="fila-m m7" style="top:1214px"><i><svg class="ico"><use href="#i-nube"/></svg></i><span class="tx">Copia de seguridad</span></div></div></section>
 
   <!-- 81,6–86,4 s: herramientas -->
-  <section id="muro2" class="clip esc negra" data-start="81.43" data-duration="5.29" data-track-index="0"><div class="s" id="muro2-s"><h2 class="tit" id="t-m2">Tus herramientas</h2><div class="pieza p0" style="left:120px;top:436px"><i><svg class="ico"><use href="#i-rayo"/></svg></i><b>Atajos, como /traducir</b></div><div class="pieza p1" style="left:550px;top:436px"><i><svg class="ico"><use href="#i-foco"/></svg></i><b>Modo enfoque</b></div><div class="pieza p2" style="left:120px;top:662px"><i><svg class="ico"><use href="#i-pantalla"/></svg></i><b>Modo presentación</b></div><div class="pieza p3" style="left:550px;top:662px"><i><svg class="ico"><use href="#i-barras"/></svg></i><b>Tus estadísticas</b></div><div class="pieza p4" style="left:120px;top:888px"><i><svg class="ico"><use href="#i-num"/></svg></i><b>Contador de tokens</b></div><div class="pieza p5" style="left:550px;top:888px"><i><svg class="ico"><use href="#i-aviso"/></svg></i><b>Avisos al terminar</b></div><div class="pieza p6" style="left:120px;top:1114px"><i><svg class="ico"><use href="#i-llave"/></svg></i><b>Tu clave de API</b></div><div class="pieza p7" style="left:550px;top:1114px"><i><svg class="ico"><use href="#i-ventana"/></svg></i><b>App para Windows</b></div></div></section>
+  <section id="muro2" class="clip esc negra" data-start="81.43" data-duration="5.29" data-track-index="1"><div class="s" id="muro2-s"><h2 class="tit" id="t-m2">Tus herramientas</h2><div class="pieza p0" style="left:120px;top:436px"><i><svg class="ico"><use href="#i-rayo"/></svg></i><b>Atajos, como /traducir</b></div><div class="pieza p1" style="left:550px;top:436px"><i><svg class="ico"><use href="#i-foco"/></svg></i><b>Modo enfoque</b></div><div class="pieza p2" style="left:120px;top:662px"><i><svg class="ico"><use href="#i-pantalla"/></svg></i><b>Modo presentación</b></div><div class="pieza p3" style="left:550px;top:662px"><i><svg class="ico"><use href="#i-barras"/></svg></i><b>Tus estadísticas</b></div><div class="pieza p4" style="left:120px;top:888px"><i><svg class="ico"><use href="#i-num"/></svg></i><b>Contador de tokens</b></div><div class="pieza p5" style="left:550px;top:888px"><i><svg class="ico"><use href="#i-aviso"/></svg></i><b>Avisos al terminar</b></div><div class="pieza p6" style="left:120px;top:1114px"><i><svg class="ico"><use href="#i-llave"/></svg></i><b>Tu clave de API</b></div><div class="pieza p7" style="left:550px;top:1114px"><i><svg class="ico"><use href="#i-ventana"/></svg></i><b>App para Windows</b></div></div></section>
 
   <!-- 86,4–91,2 s: a tu manera. La primera cambia el tema de verdad -->
-  <section id="muro3" class="clip esc negra" data-start="86.23" data-duration="5.47" data-track-index="1"><div class="s" id="muro3-s"><div class="a lleno" id="m3-o" style="background:#0b0b0d"><h2 class="tit" id="t-m3">A tu manera</h2><div class="fila-m m0" style="top:430px"><i><svg class="ico"><use href="#i-tema"/></svg></i><span class="tx">Claro u oscuro</span></div></div><div class="a lleno claro-m" id="m3-c"><h2 class="tit oscuro">A tu manera</h2><div class="fila-m m0" style="top:430px"><i><svg class="ico"><use href="#i-tema"/></svg></i><span class="tx">Claro u oscuro</span></div><div class="fila-m m1" style="top:542px"><i>ñ</i><span class="tx">Español e inglés</span></div><div class="fila-m m2" style="top:654px"><i>Aa</i><span class="tx">Tamaño del texto</span></div><div class="fila-m m3" style="top:766px"><i style="font-family:Lexend,sans-serif;font-weight:700">Ab</i><span class="tx" style="font-family:Lexend,sans-serif">Letra para dislexia</span></div><div class="fila-m m4" style="top:878px"><i><svg class="ico"><use href="#i-contraste"/></svg></i><span class="tx">Alto contraste</span></div><div class="fila-m m5" style="top:990px"><i><svg class="ico"><use href="#i-cursor"/></svg></i><span class="tx">Cursor grande</span></div><div class="fila-m m6" style="top:1102px"><i><svg class="ico"><use href="#i-lineas"/></svg></i><span class="tx">Vista compacta</span></div><div class="fila-m m7" style="top:1214px"><i><svg class="ico"><use href="#i-ojo"/></svg></i><span class="tx">Borrado automático</span></div></div></div></section>
+  <section id="muro3" class="clip esc negra" data-start="86.23" data-duration="5.47" data-track-index="0"><div class="s" id="muro3-s"><div class="a lleno" id="m3-o" style="background:#0b0b0d"><h2 class="tit" id="t-m3">A tu manera</h2><div class="fila-m m0" style="top:430px"><i><svg class="ico"><use href="#i-tema"/></svg></i><span class="tx">Claro u oscuro</span></div></div><div class="a lleno claro-m" id="m3-c"><h2 class="tit oscuro">A tu manera</h2><div class="fila-m m0" style="top:430px"><i><svg class="ico"><use href="#i-tema"/></svg></i><span class="tx">Claro u oscuro</span></div><div class="fila-m m1" style="top:542px"><i>ñ</i><span class="tx">Español e inglés</span></div><div class="fila-m m2" style="top:654px"><i>Aa</i><span class="tx">Tamaño del texto</span></div><div class="fila-m m3" style="top:766px"><i style="font-family:Lexend,sans-serif;font-weight:700">Ab</i><span class="tx" style="font-family:Lexend,sans-serif">Letra para dislexia</span></div><div class="fila-m m4" style="top:878px"><i><svg class="ico"><use href="#i-contraste"/></svg></i><span class="tx">Alto contraste</span></div><div class="fila-m m5" style="top:990px"><i><svg class="ico"><use href="#i-cursor"/></svg></i><span class="tx">Cursor grande</span></div><div class="fila-m m6" style="top:1102px"><i><svg class="ico"><use href="#i-lineas"/></svg></i><span class="tx">Vista compacta</span></div><div class="fila-m m7" style="top:1214px"><i><svg class="ico"><use href="#i-ojo"/></svg></i><span class="tx">Borrado automático</span></div></div></div></section>
 
   <!-- 91,2–93,6 s: créditos -->
-  <section id="creditos" class="clip esc negra" data-start="91.03" data-duration="2.89" data-track-index="0"><div class="s" id="creditos-s">
+  <section id="creditos" class="clip esc negra" data-start="91.03" data-duration="2.89" data-track-index="1"><div class="s" id="creditos-s">
     <h2 class="tit" id="t-cr">Créditos|cada 4 horas</h2>
     <svg class="a" style="left:260px;top:590px" width="560" height="560" viewBox="0 0 560 560" aria-hidden="true"><circle cx="280" cy="280" r="250" fill="none" stroke="#1f1f25" stroke-width="36"/><circle id="cr-aro" cx="280" cy="280" r="250" fill="none" stroke="#d9c59b" stroke-width="36" stroke-linecap="round" stroke-dasharray="1571 1571" transform="rotate(-90 280 280)"/></svg>
     <div id="cr-num" class="a" data-layout-ignore><span id="cr0">0</span><span id="cr1">50</span><span id="cr2">100</span><span id="cr3">150</span><span id="cr4">200</span><span id="cr5">250</span><span id="cr6">300</span><span id="cr7">350</span><span id="cr8">400</span><span id="cr9">450</span><span id="cr10">500</span></div>
@@ -585,16 +608,16 @@ y corto</div></div>
   </div></section>
 
   <!-- 93,6–103,2 s: los tres planes, con las palabras y los precios de la app -->
-  <section id="planes" class="clip esc negra" data-start="93.43" data-duration="9.82" data-track-index="1"><div class="s" id="planes-s">
+  <section id="planes" class="clip esc negra" data-start="93.43" data-duration="9.82" data-track-index="0"><div class="s" id="planes-s">
     <h2 class="tit" id="t-pl">Elige tu plan</h2>
     <div class="a plan" id="pl-free" style="top:436px;height:252px"><h3>Chat IA+</h3><div class="precio">Gratis</div><p class="q0" style="top:113px"><i><svg class="ico"><use href="#i-si"/></svg></i><span><b>500 créditos</b> cada 4 horas</span></p><p class="q1" style="top:173px"><i><svg class="ico"><use href="#i-si"/></svg></i><span>Mind Spark</span></p></div><div class="a plan" id="pl-ult" style="top:712px;height:318px"><h3>Ultimate</h3><div class="precio">$8<small>/mes</small></div><p class="q0" style="top:113px"><i><svg class="ico"><use href="#i-si"/></svg></i><span><b>2,000 créditos</b> cada 4 horas</span></p><p class="q1" style="top:173px"><i><svg class="ico"><use href="#i-si"/></svg></i><span>Mind Spark 2 y 2 Fast</span></p><p class="q2" style="top:233px"><i><svg class="ico"><use href="#i-si"/></svg></i><span>Code, agentes y tu clave de API</span></p></div><div class="a plan" id="pl-max" style="top:1054px;height:318px"><h3>MAX</h3><div class="precio">$19<small>/mes</small></div><p class="q0" style="top:113px"><i><svg class="ico"><use href="#i-si"/></svg></i><span><b>5,000 créditos</b> cada 4 horas</span></p><p class="q1" style="top:173px"><i><svg class="ico"><use href="#i-si"/></svg></i><span>Mind Spark 3 y 3 Fast</span></p><p class="q2" style="top:233px"><i><svg class="ico"><use href="#i-si"/></svg></i><span>Más Code y mensajes más largos</span></p></div>
   </div></section>
 
   <!-- 103,2–105,6 s: repaso a golpe de redoble -->
-  <section id="repaso" class="clip esc negra" data-start="103.2" data-duration="2.45" data-track-index="0"><div class="s"><div id="rep" class="a" data-layout-ignore></div></div></section>
+  <section id="repaso" class="clip esc negra" data-start="103.2" data-duration="2.45" data-track-index="1"><div class="s"><div id="rep" class="a" data-layout-ignore></div></div></section>
 
   <!-- fin -->
-  <section id="fin" class="clip esc negra" data-start="105.6" data-duration="6" data-track-index="1"><div class="s">
+  <section id="fin" class="clip esc negra" data-start="105.6" data-duration="6" data-track-index="0"><div class="s">
     <img id="x-icono" class="a" src="assets/icono.png" alt="">
     <div id="x-marca" class="a marca">Chat IA+</div>
     <div id="x-gratis" class="a">Gratis: 500 créditos cada 4 horas</div>
@@ -789,8 +812,16 @@ y corto</div></div>
   palabras('#t3'); tl.fromTo('#b1', { opacity: 0, y: 160, scale: .94 }, { opacity: 1, y: 0, scale: 1, duration: .34, ease: 'power3.out' }, 40.92); dice('#r1', 41.15, .045);
   tl.to($$('#r1 .p').at(-1), { color: '#d9c59b', duration: .2 }, 41.9);
   [0, 1, 2].forEach(i => tl.fromTo(`#ac${i}`, { opacity: 0, y: 40, scale: .9 }, { opacity: 1, y: 0, scale: 1, duration: .26, ease: 'back.out(1.6)', immediateRender: false }, 41.85 + i * .15));
-  sale(['#b1', '#r1', '#ac0', '#ac1', '#ac2'], 43.05);
-  ['#q1', '#q2', '#q3', '#q4', '#q5'].forEach((q, i) => tl.fromTo(q, { opacity: 0, x: 150, scale: .88, transformOrigin: '100% 60%' }, { opacity: 1, x: 0, scale: 1, duration: .3, ease: 'back.out(1.35)' }, 43.2 + i * .3));
+  const QUE = ['#q1', '#q2', '#q3', '#q4', '#q5'];
+  if ($('#internet')) { // el segundo compás enseña «Busca en internet»: solo en la versión para cuando esté publicada
+    oculta(QUE); empuja('#charla-s', '#internet-s', 43.2); palabras('#t-web'); oculta(['#w-e1', '#w-fuentes b']);
+    tl.fromTo('#w-pil', { backgroundColor: 'rgba(217,197,155,0)', color: '#ececf1', borderColor: 'rgba(255,255,255,.34)' }, { backgroundColor: '#d9c59b', color: '#0b0b0d', borderColor: '#d9c59b', duration: .1 }, 43.5); tl.to('#w-pil', { scale: 1.16, duration: .08, ease: 'power2.out' }, 43.48).to('#w-pil', { scale: 1, duration: .22, ease: 'power2.out' }, 43.56);
+    tl.fromTo('#w-tira', { opacity: 0, y: 80, scale: .94 }, { opacity: 1, y: 0, scale: 1, duration: .28, ease: 'back.out(1.4)' }, 43.65); tl.fromTo('#w-tira i', { rotation: -24 }, { rotation: 0, duration: .5, ease: 'back.out(3)' }, 43.65); cambia('#w-e0', '#w-e1', 44.1);
+    tl.fromTo('#w-resp', { opacity: 0, y: 50, filter: 'blur(8px)' }, { opacity: 1, y: 0, filter: 'blur(0px)', duration: .24, ease: 'power3.out' }, 44.1); tl.to('#w-fuentes b', { opacity: 1, duration: .16 }, 44.4); [0, 1, 2].forEach(i => salta(`#w-f${i}`, 44.4 + i * .15));
+  } else {
+    sale(['#b1', '#r1', '#ac0', '#ac1', '#ac2'], 43.05);
+    QUE.forEach((q, i) => tl.fromTo(q, { opacity: 0, x: 150, scale: .88, transformOrigin: '100% 60%' }, { opacity: 1, x: 0, scale: 1, duration: .3, ease: 'back.out(1.35)' }, 43.2 + i * .3));
+  }
 
   /* ═════ 19-20 · 45,6–50,4 s: la foto ═════ */
   { const g = $('#hojas'), NS = 'http://www.w3.org/2000/svg', verde = ['#2f6b41', '#3f8250', '#57995f', '#6faa6c'], amarillo = ['#d8ad2f', '#e6c558', '#c99a2b'];
@@ -825,16 +856,12 @@ y corto</div></div>
   tl.fromTo(palabras('#lec-texto'), { color: '#5d5d68' }, { color: '#ffffff', duration: .12, stagger: .2 }, 53.2);
   tl.fromTo('#altavoz', { scale: .5 }, { scale: 1, duration: .34, ease: 'back.out(1.8)' }, 52.95);
   { const o = $('#onda2'); for (let i = 0; i < 30; i++) { const x = 12 + i * 31.2, lejos = Math.abs(x + 70 - 540); if (lejos < 132) continue; const b = document.createElement('i'); b.style.left = `${x}px`; o.append(b); const alto = Math.max(.12, 1.05 - lejos / 520), k = Array.from({ length: 15 }, () => +(.05 + alto * (.12 + .86 * azar())).toFixed(3)); k[0] = .04; gsap.set(b, { scaleY: .04 }); tl.to(b, { keyframes: { scaleY: k, easeEach: 'sine.inOut' }, duration: 1.7, ease: 'none' }, 53.1 + lejos / 2600); } }
-  { const medio = $('#archivos') ? '#archivos-s' : '#internet-s'; empuja('#lectura-s', medio, 55.2, 'y'); empuja(medio, '#agentes-s', 57.6); }
+  empuja('#lectura-s', '#archivos-s', 55.2, 'y'); empuja('#archivos-s', '#agentes-s', 57.6);
 
-  /* ═════ 23 · 55,2–57,6 s: archivos, o buscar en internet cuando esté publicado ═════ */
-  if ($('#archivos')) {
+  /* ═════ 23 · 55,2–57,6 s: archivos ═════ */
+  {
     palabras('#t-arc'); [0, 1, 2].forEach(i => tl.fromTo(`#ar${i}`, { opacity: 0, y: 260, rotation: [-14, 6, 13][i] }, { opacity: 1, y: 0, rotation: 0, duration: .36, ease: 'back.out(1.5)' }, 55.35 + i * .15));
     tl.fromTo('#b-arc', { opacity: 0, x: 120 }, { opacity: 1, x: 0, duration: .28, ease: 'power3.out' }, 55.85); dice('#r-arc', 56.1, .05);
-  }
-  if ($('#internet')) {
-    palabras('#t-web'); tl.fromTo('#w-pil', { backgroundColor: '#1f1f25', color: '#ececf1' }, { backgroundColor: '#d9c59b', color: '#0b0b0d', duration: .14 }, 55.65); salta('#w-pil', 55.45);
-    [0, 1, 2].forEach(i => tl.fromTo(`#w${i}`, { opacity: 0, x: 130 }, { opacity: 1, x: 0, duration: .28, ease: 'power3.out' }, 55.8 + i * .15)); dice('#r-web', 56.35, .06);
   }
 
   /* ═════ 24-25 · 57,6–62,4 s: los agentes ═════ */
