@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=1080, height=1920">
 <title>Chat IA+ · tráiler vertical</title>
-<!-- Versión 6. 58,8 s, 1080×1920, 30 fps, sin sonido: la canción (100 golpes por minuto) se une después en el PC. Los cambios caen en sus golpes. Todo va centrado en x=540. Guion en GUION.md. -->
+<!-- Versión completa. 111,6 s, 1080×1920, 30 fps, sin sonido: la canción (100 golpes por minuto) se une después en el PC. Los cambios caen en sus golpes. Todo va centrado en x=540. Guion en GUION.md. -->
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
 <style>
   @font-face { font-family: 'Bodoni Moda'; src: url('assets/fonts/bodoni-moda.woff2') format('woff2'); font-weight: 400 900; font-style: normal; }
@@ -175,6 +175,108 @@
   .puntero b { position: absolute; left: 54px; top: 82px; padding: 5px 18px 7px; border-radius: 17px; font-size: 38px; line-height: 1.2; }
   #raton-ia b { background: #0b0b0d; color: var(--champan); }
   #raton-i b { background: #fff; color: #0b0b0d; }
+
+  /* ═════ VERSIÓN COMPLETA ═════ */
+  .chip { position: absolute; left: 440px; width: 200px; top: 178px; height: 66px; border-radius: 33px; border: 2px solid rgba(217,197,155,.75); color: var(--champan); font-size: 36px; font-weight: 700; display: flex; align-items: center; justify-content: center; }
+  .chip.oscuro { border-color: rgba(24,24,27,.4); color: var(--tinta); }
+
+  /* ── Mind Spark ── */
+  #ms-estrella { left: 390px; top: 540px; width: 300px; height: 300px; }
+  .ms-aro { left: 340px; top: 490px; width: 400px; height: 400px; border-radius: 50%; border: 5px solid var(--champan); }
+  #ms-nombre { left: 0; width: 1080px; top: 886px; text-align: center; font-size: 178px; line-height: 1.16; }
+  #ms-lema { left: 0; width: 1080px; top: 1120px; text-align: center; font-size: 56px; color: var(--blanco); }
+  #ms-panel { left: 110px; top: 590px; width: 860px; height: 776px; border-radius: 42px; background: var(--panel); border: 2px solid var(--raya); overflow: hidden; }
+  #ms-panel .cab { position: absolute; left: 106px; top: 30px; font-size: 36px; color: var(--gris); }
+  .ms-fila { position: absolute; left: 18px; width: 820px; height: 126px; border-radius: 28px; padding: 0 30px; display: flex; align-items: center; }
+  .ms-fila b { font-size: 48px; letter-spacing: -.02em; color: #fff; }
+  .ms-fila small { display: block; font-size: 34px; color: var(--gris); margin-top: 2px; }
+  .ms-fila em { margin-left: auto; font-style: normal; font-size: 33px; font-weight: 700; color: var(--champan); border: 2px solid rgba(217,197,155,.55); border-radius: 16px; padding: 7px 20px; }
+  #ms-sel { left: 18px; top: 98px; width: 820px; height: 126px; border-radius: 28px; background: rgba(217,197,155,.13); border: 3px solid var(--champan); }
+  #comp-ms .abajo { font-size: 31px; gap: 24px; }
+  #comp-ms .abajo .der { gap: 30px; }
+  #ms-etq { position: relative; display: inline-block; width: 184px; height: 40px; }
+  #ms-etq i { position: absolute; left: 0; top: 0; font-style: normal; }
+
+  /* ── El esfuerzo ── */
+  #ef { left: 120px; top: 578px; width: 840px; height: 104px; border-radius: 32px; background: var(--panel); border: 2px solid var(--raya); font-size: 41px; font-weight: 700; }
+  #ef span { position: absolute; top: 0; bottom: 0; width: 207px; display: flex; align-items: center; justify-content: center; color: #8f8f9a; z-index: 1; }
+  #ef-pill { position: absolute; left: 4px; top: 5px; width: 207px; height: 90px; border-radius: 27px; background: var(--champan); }
+  .ef-desc { left: 0; width: 1080px; top: 704px; text-align: center; font-size: 42px; color: var(--blanco); }
+  #ef-luz { left: -260px; top: 420px; width: 1600px; height: 1600px; background: radial-gradient(closest-side, rgba(217,197,155,.42), rgba(217,197,155,0)); }
+  #code #b3 { top: 780px !important; }
+  #code #c-panel { top: 906px; height: 572px; }
+  .ef-txt { left: 40px; right: 40px; font-size: 45px; line-height: 1.36; color: var(--blanco); }
+  .ef-pto { left: 40px; right: 40px; height: 66px; display: flex; align-items: center; gap: 22px; font-size: 42px; color: var(--blanco); }
+  .ef-pto i { flex: none; width: 50px; height: 50px; border-radius: 50%; background: rgba(217,197,155,.2); color: var(--champan); font-style: normal; font-size: 30px; font-weight: 700; display: flex; align-items: center; justify-content: center; }
+
+  /* ── Comandos ── */
+  #cmd { left: 100px; top: 596px; width: 880px; height: 560px; border-radius: 36px; background: var(--panel); border: 2px solid rgba(255,255,255,.2); }
+  #cmd h3 { position: absolute; left: 46px; right: 46px; top: 38px; font-size: 46px; line-height: 1.2; letter-spacing: -.02em; color: #fff; }
+  #cmd .orden { position: absolute; left: 46px; right: 46px; top: 176px; height: 116px; border-radius: 22px; background: #050506; border: 2px solid var(--raya); font-family: 'JetBrains Mono', monospace; font-size: 54px; color: var(--champan); display: flex; align-items: center; padding-left: 38px; }
+  #cmd p { position: absolute; left: 46px; top: 318px; font-size: 36px; color: var(--gris); }
+  #cmd-ok { left: 100px; top: 1184px; width: 880px; height: 176px; border-radius: 36px; background: #10231a; border: 2px solid #2f8a57; display: flex; align-items: center; gap: 34px; padding: 0 42px; }
+  #cmd-ok i { flex: none; width: 96px; height: 96px; border-radius: 50%; background: #2f8a57; color: #fff; display: flex; align-items: center; justify-content: center; font-size: 60px; }
+  #cmd-ok b { display: block; font-size: 48px; letter-spacing: -.02em; color: #fff; }
+  #cmd-ok span { font-size: 40px; color: #a9dcbd; }
+
+  /* ── Lo que se puede hacer con cada respuesta ── */
+  .accion { top: 1010px; height: 92px; border-radius: 28px; border: 2px solid var(--raya); background: var(--panel); color: var(--blanco); font-size: 38px; display: flex; align-items: center; justify-content: center; }
+
+  /* ── Lee en voz alta ── */
+  #altavoz { left: 445px; top: 985px; width: 190px; height: 190px; border-radius: 50%; background: var(--champan); color: #0b0b0d; display: flex; align-items: center; justify-content: center; font-size: 104px; }
+  #onda2 { left: 70px; top: 930px; width: 940px; height: 300px; }
+  #onda2 i { position: absolute; top: 0; width: 14px; height: 300px; border-radius: 7px; background: var(--champan); }
+
+  /* ── Archivos ── */
+  .arch { top: 596px; width: 262px; height: 300px; border-radius: 32px; background: #fff; color: var(--tinta); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 22px; font-size: 38px; font-weight: 700; letter-spacing: -.02em; }
+  .arch span { width: 128px; height: 128px; border-radius: 30px; display: flex; align-items: center; justify-content: center; font-size: 76px; color: #fff; }
+
+  /* ── Agentes ── */
+  .agente { left: 110px; width: 860px; height: 190px; border-radius: 40px; background: var(--panel); border: 3px solid var(--raya); display: flex; align-items: center; gap: 36px; padding: 0 36px; }
+  .agente i { flex: none; width: 122px; height: 122px; border-radius: 34px; background: var(--panel2); color: var(--champan); display: flex; align-items: center; justify-content: center; font-size: 72px; }
+  .agente b { display: block; font-size: 56px; letter-spacing: -.02em; color: #fff; }
+  .agente span { font-size: 37px; color: var(--gris); letter-spacing: -.01em; }
+  #ag-nota { left: 0; width: 1080px; top: 1262px; text-align: center; font-size: 44px; color: var(--champan); }
+
+  /* ── Papeles ── */
+  #pa-caja { left: 0; top: 590px; width: 1080px; height: 720px; overflow: hidden; }
+  #pa-marco { left: 110px; top: 872px; width: 860px; height: 156px; border-radius: 42px; border: 3px solid var(--champan); background: rgba(217,197,155,.12); }
+  .papel { position: absolute; left: 0; width: 1080px; height: 156px; display: flex; align-items: center; justify-content: center; font-size: 82px; font-weight: 700; letter-spacing: -.03em; color: #fff; }
+
+  /* ── Las tres pantallas de «todo lo demás» ── */
+  .fila-m { position: absolute; left: 120px; width: 900px; height: 98px; display: flex; align-items: center; gap: 32px; font-size: 53px; font-weight: 700; letter-spacing: -.025em; white-space: nowrap; }
+  .fila-m i, .pieza i { flex: none; width: 94px; height: 94px; border-radius: 27px; display: flex; align-items: center; justify-content: center; font-style: normal; font-size: 54px; line-height: 1; background: var(--panel2); color: var(--champan); }
+  .fila-m i .ico, .pieza i .ico { font-size: 54px; }
+  .claro-m { background: var(--blanco); color: var(--tinta); }
+  .claro-m .fila-m i { background: #fff; color: var(--tinta); box-shadow: 0 8px 24px rgba(24,24,27,.1); }
+  .pieza { position: absolute; width: 410px; height: 212px; border-radius: 36px; background: var(--panel); border: 2px solid var(--raya); }
+  .pieza i { position: absolute; left: 24px; top: 22px; width: 68px; height: 68px; border-radius: 20px; }
+  .pieza i .ico { font-size: 40px; }
+  .pieza b { position: absolute; left: 26px; right: 14px; bottom: 18px; font-size: 40px; line-height: 1.1; letter-spacing: -.025em; color: #fff; }
+
+  /* ── Créditos ── */
+  #cr-num { left: 0; width: 1080px; top: 760px; height: 200px; text-align: center; }
+  #cr-num span { position: absolute; left: 0; width: 1080px; top: 0; font-size: 190px; font-weight: 900; letter-spacing: -.05em; color: #fff; line-height: 1; }
+  #cr-sub { left: 0; width: 1080px; top: 960px; text-align: center; font-size: 50px; color: var(--champan); font-weight: 700; }
+  #cr-pie { left: 0; width: 1080px; top: 1206px; text-align: center; font-size: 44px; color: var(--blanco); }
+
+  /* ── Los planes ── */
+  .plan { left: 100px; width: 880px; border-radius: 40px; background: var(--panel); border: 3px solid var(--raya); }
+  .plan h3 { position: absolute; left: 42px; top: 30px; font-size: 62px; letter-spacing: -.03em; color: #fff; }
+  .plan .precio { position: absolute; right: 42px; top: 34px; font-size: 56px; font-weight: 700; letter-spacing: -.03em; color: var(--champan); }
+  .plan .precio small { font-size: 34px; font-weight: 400; color: var(--gris); letter-spacing: 0; }
+  .plan p { position: absolute; left: 42px; right: 30px; display: flex; align-items: center; gap: 20px; font-size: 41px; letter-spacing: -.015em; color: var(--blanco); white-space: nowrap; }
+  .plan p i { flex: none; width: 44px; height: 44px; border-radius: 50%; background: rgba(217,197,155,.18); color: var(--champan); display: flex; align-items: center; justify-content: center; font-size: 30px; }
+  .plan p b { font-weight: 700; color: #fff; }
+  #pl-max { background: linear-gradient(135deg, #1d1a13 0%, #141417 62%); }
+
+  /* ── El golpe de cada explosión ── */
+  #fogonazo { background: #fff3d6; opacity: 0; }
+  #anillo { left: 340px; top: 760px; width: 400px; height: 400px; border-radius: 50%; border: 9px solid #ffeec4; opacity: 0; }
+
+  /* ── El repaso ── */
+  #rep { left: 0; top: 0; width: 1080px; height: 1920px; background-color: #0b0b0d; background-image: url('assets/repaso.jpg'); background-size: 4320px 5760px; }
+  #x-nota { font-size: 32px !important; line-height: 1.42; }
 </style>
 </head>
 <body>
@@ -189,11 +291,35 @@
   <symbol id="i-term" viewBox="0 0 24 24"><path d="m4.500 6.500 5.500 5.500-5.500 5.500M12.500 17.500h7"/></symbol>
   <symbol id="i-baja" viewBox="0 0 24 24"><path d="M12 3.500v11.500M7.200 10.500 12 15.200l4.800-4.700M4.500 20h15"/></symbol>
   <symbol id="i-tema" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.800"/><path d="M12 3.200a8.800 8.800 0 0 1 0 17.600z" fill="currentColor"/></symbol>
+  <symbol id="i-buscar" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20.500 20.500-4.300-4.300"/></symbol>
+  <symbol id="i-fijar" viewBox="0 0 24 24"><path d="M12 17v4.500M9 3h6l-1 7 3 3v2H7v-2l3-3z"/></symbol>
+  <symbol id="i-rama" viewBox="0 0 24 24"><circle cx="6" cy="5" r="2.200"/><circle cx="6" cy="19" r="2.200"/><circle cx="18" cy="7" r="2.200"/><path d="M6 7.200v9.600M18 9.200c0 5-7 3.500-11.500 7.800"/></symbol>
+  <symbol id="i-editar" viewBox="0 0 24 24"><path d="M4 20h4.200L19.500 8.700a2.300 2.300 0 0 0-4.200-4.200L4 15.800zM13.500 6.300l4.200 4.200"/></symbol>
+  <symbol id="i-copia" viewBox="0 0 24 24"><rect x="8.500" y="8.500" width="12" height="12" rx="2.500"/><path d="M15.500 8.500V6A2.500 2.500 0 0 0 13 3.500H6A2.500 2.500 0 0 0 3.500 6v7A2.500 2.500 0 0 0 6 15.500h2.500"/></symbol>
+  <symbol id="i-guarda" viewBox="0 0 24 24"><path d="M5 3.500h11.500L20 7v13.500H4V4.500a1 1 0 0 1 1-1zM8 3.500V9h7.500V3.500M8 20.500v-6.500h8v6.500"/></symbol>
+  <symbol id="i-nube" viewBox="0 0 24 24"><path d="M7 18.500a4.500 4.500 0 0 1-.500-9 6 6 0 0 1 11.600 1.600 3.800 3.800 0 0 1-.600 7.400M12 20.500V13M9.300 15.300 12 12.600l2.700 2.700"/></symbol>
+  <symbol id="i-rayo" viewBox="0 0 24 24"><path d="M13 2.500 4 14h7l-1 7.500L19 10h-7z"/></symbol>
+  <symbol id="i-foco" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.200"/><path d="M4 8V5.500A1.500 1.500 0 0 1 5.500 4H8M16 4h2.500A1.500 1.500 0 0 1 20 5.500V8M20 16v2.500a1.500 1.500 0 0 1-1.500 1.500H16M8 20H5.500A1.500 1.500 0 0 1 4 18.500V16"/></symbol>
+  <symbol id="i-pantalla" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12.500" rx="2"/><path d="M12 16.500V20M8 20.500h8M10.500 7.800v5l4-2.500z"/></symbol>
+  <symbol id="i-barras" viewBox="0 0 24 24"><path d="M5 20v-8M12 20V4M19 20v-5M3 20.500h18"/></symbol>
+  <symbol id="i-num" viewBox="0 0 24 24"><path d="M5 9h15M4 15h15M10 4 8 20M16 4l-2 16"/></symbol>
+  <symbol id="i-aviso" viewBox="0 0 24 24"><path d="M6 16.500v-5.500a6 6 0 0 1 12 0v5.500l1.600 2H4.400zM10 21a2 2 0 0 0 4 0"/></symbol>
+  <symbol id="i-llave" viewBox="0 0 24 24"><circle cx="8" cy="15.500" r="4.200"/><path d="m11.200 12.300 8.300-8.300M15.800 7.700l2.700 2.700"/></symbol>
+  <symbol id="i-ventana" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2.500"/><path d="M3 9h18M6.300 6.500h.200M9 6.500h.200"/></symbol>
+  <symbol id="i-contraste" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3.500"/><path d="M12 4v16h4.500a3.500 3.500 0 0 0 3.500-3.500v-9A3.500 3.500 0 0 0 16.500 4z" fill="currentColor"/></symbol>
+  <symbol id="i-cursor" viewBox="0 0 24 24"><path d="M6 3v15.500l4.200-3.500 2.600 6 3.100-1.400-2.600-5.800 5.700-.500z"/></symbol>
+  <symbol id="i-lineas" viewBox="0 0 24 24"><path d="M4 5.500h16M4 9.800h16M4 14.200h16M4 18.500h16"/></symbol>
+  <symbol id="i-altavoz" viewBox="0 0 24 24"><path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500zM15.500 9a4.200 4.200 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/></symbol>
+  <symbol id="i-texto" viewBox="0 0 24 24"><path d="M13.500 2.500h-7a2 2 0 0 0-2 2v15a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2v-11zM13.500 2.500v6h6M8 13h8M8 17h5.500"/></symbol>
+  <symbol id="i-tabla" viewBox="0 0 24 24"><rect x="3.500" y="4" width="17" height="16" rx="2"/><path d="M3.500 9.300h17M3.500 14.700h17M9.500 4v16"/></symbol>
+  <symbol id="i-balanza" viewBox="0 0 24 24"><path d="M12 4v16M7.500 20.500h9M5 7h14M5 7l-2.700 6.500a3 3 0 0 0 5.400 0zM19 7l-2.700 6.500a3 3 0 0 0 5.400 0z"/></symbol>
+  <symbol id="i-rehacer" viewBox="0 0 24 24"><path d="M20 11.500a8 8 0 1 0-2.300 6M20 5v6.500h-6.500"/></symbol>
+  <linearGradient id="oro" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff6dd"/><stop offset=".5" stop-color="#d9c59b"/><stop offset="1" stop-color="#a88b52"/></linearGradient>
 </defs></svg>
 
-<div id="root" data-composition-id="main" data-start="0" data-duration="58.8" data-width="1080" data-height="1920">
+<div id="root" data-composition-id="main" data-start="0" data-duration="111.6" data-width="1080" data-height="1920">
 
-  <!-- 1 y 2 · 0–8 s: la IA mueve su ratón, y pide permiso. El de color champán es el de la IA; el blanco, el tuyo -->
+  <!-- mesa -->
   <section id="mesa" class="clip esc" data-start="0" data-duration="7.25" data-track-index="0"><div class="s">
     <div class="a lleno azul"></div>
     <svg class="a" style="left:0;top:0" width="1080" height="1920" viewBox="0 0 1080 1920" aria-hidden="true" data-layout-ignore>
@@ -232,15 +358,85 @@
     <div id="tapa" class="a lleno" style="background:#0b0b0d"></div>
   </div></section>
 
-  <!-- 3 · 8–10 s: el nombre -->
+  <!-- nombre -->
   <section id="nombre" class="clip esc negra" data-start="7.2" data-duration="2.45" data-track-index="1"><div class="s" id="nombre-s">
     <div id="n-se" class="a">Se llama</div>
     <div id="n-marca" class="a marca">Chat IA+</div>
     <div id="n-lema" class="a">Escribe, aprende y programa</div>
   </div></section>
 
-  <!-- 4 · 10–16 s: preguntar -->
-  <section id="charla" class="clip esc negra" data-start="9.6" data-duration="7.25" data-track-index="0"><div class="s">
+  <!-- 9,6–19,2 s: Mind Spark, los cinco -->
+  <section id="cerebro" class="clip esc negra" data-start="9.6" data-duration="9.65" data-track-index="0"><div class="s" id="cerebro-s">
+    <div id="ms-aro1" class="a ms-aro"></div><div id="ms-aro2" class="a ms-aro"></div>
+    <div id="ms-nombre" class="a marca">Mind Spark</div><div id="ms-lema" class="a">Cinco modelos. Tú eliges.</div>
+    <h2 class="tit" id="t-ms">Elige tu|Mind Spark</h2>
+    <div id="ms-panel" class="a"><div class="cab">Modelo</div><div id="ms-sel" class="a"></div><div class="ms-fila" id="ms-f0" style="top:98px"><div><b>Mind Spark</b><small>Para el día a día</small></div><em>Gratis</em></div><div class="ms-fila" id="ms-f1" style="top:230px"><div><b>Mind Spark 2 Fast</b><small>Respuestas directas</small></div><em>Ultimate</em></div><div class="ms-fila" id="ms-f2" style="top:362px"><div><b>Mind Spark 2</b><small>Con agentes especializados</small></div><em>Ultimate</em></div><div class="ms-fila" id="ms-f3" style="top:494px"><div><b>Mind Spark 3 Fast</b><small>Respuestas directas</small></div><em>MAX</em></div><div class="ms-fila" id="ms-f4" style="top:626px"><div><b>Mind Spark 3</b><small>Con agentes especializados</small></div><em>MAX</em></div></div>
+    <svg id="ms-estrella" class="a" viewBox="0 0 200 200" aria-hidden="true"><path d="M100 0C108 62 138 92 200 100 138 108 108 138 100 200 92 138 62 108 0 100 62 92 92 62 100 0Z" fill="url(#oro)"/></svg>
+    <div class="comp" id="comp-ms" style="top:1440px" data-layout-ignore><div class="texto"><span class="marca-agua">¿En qué trabajamos hoy?</span></div><div class="abajo"><svg class="ico"><use href="#i-clip"/></svg><span><span id="ms-etq"><i id="ms-e1">Mind Spark</i><i id="ms-e2">Mind Spark 3</i></span><i class="flechita"></i></span><span id="ms-esf"><em>Esfuerzo</em> Medio<i class="flechita"></i></span><span class="der"><svg class="ico"><use href="#i-mic"/></svg><svg class="ico"><use href="#i-envia"/></svg></span></div></div>
+  </div></section>
+
+  <!-- code -->
+  <section id="code" class="clip esc negra" data-start="19.2" data-duration="14.85" data-track-index="1">
+    <div class="s" id="code-s">
+      <div id="ef-luz" class="a" data-layout-ignore></div><div class="chip" id="chip-code">Code</div>
+      <h2 class="tit" id="t6">Tú eliges|el esfuerzo</h2>
+      <h2 class="tit" id="t7">Y mírala|funcionando</h2>
+      
+      <div id="ef" class="a"><div id="ef-pill"></div><span id="ef0" style="left:4px">Bajo</span><span id="ef1" style="left:213px">Medio</span><span id="ef2" style="left:422px">Alto</span><span id="ef3" style="left:631px">Extra</span></div>
+      <div class="a ef-desc" id="efd0">Respuestas breves</div><div class="a ef-desc" id="efd1">Para el día a día</div><div class="a ef-desc" id="efd2">Más largas y razonadas</div><div class="a ef-desc" id="efd3">Para trabajos complejos</div>
+      <div class="burbuja" id="b3" style="top:698px;font-size:46px;padding:26px 38px">Hazme la página de mi barbería</div>
+      <div id="c-panel" class="a">
+        <div id="c-cab"><b>Tu página</b><div id="c-seg"><i id="c-pill"></i><span id="c-cod" style="left:5px;width:164px;color:#fff">Código</span><span id="c-vis" style="left:172px;width:233px">Vista previa</span></div></div>
+        <div id="c-lineas" data-layout-ignore></div>
+        <div class="a ef-txt" id="ef-a" style="top:44px">Pon el nombre, los servicios y un botón para reservar.</div>
+        <div class="a ef-pto" id="ef-p0" style="top:198px"><i>1</i>Portada con el nombre</div><div class="a ef-pto" id="ef-p1" style="top:272px"><i>2</i>Servicios y precios</div><div class="a ef-pto" id="ef-p2" style="top:346px"><i>3</i>Botón de reservas</div>
+      </div>
+      <div id="sitio" class="a lleno">
+        <div class="s" id="sitio-in">
+          <nav><b>El Corte</b><span>Servicios</span><span>Galería</span><span>Contacto</span></nav>
+          <h1>Barbería<br><em>El Corte</em></h1>
+          <div id="s-linea" class="a">Cortes, barba y cejas</div>
+          <div id="s-boton" class="a">Reserva tu cita</div>
+          <div id="s-poste" class="a"><div id="s-rayas" class="a"></div></div>
+          <div id="s-ok" class="a"><i><svg class="ico"><use href="#i-si"/></svg></i>¡Cita reservada!</div>
+          <svg class="a" style="left:0;top:1310px" width="1080" height="640" viewBox="0 0 1080 640" aria-hidden="true">
+            <rect width="1080" height="640" fill="#1d2a44"/>
+            <g transform="translate(300 300) rotate(-24)" fill="none" stroke="#f4ead9" stroke-width="22" stroke-linecap="round"><g id="tij-a"><path d="M0 0 310-46"/><circle cx="-104" cy="52" r="56"/><path d="M-58 24 0 0"/></g><g id="tij-b"><path d="M0 0 310 46"/><circle cx="-104" cy="-52" r="56"/><path d="M-58-24 0 0"/></g><circle r="9" fill="#a3262a" stroke="none"/></g>
+            <g transform="translate(700 120)"><rect width="300" height="58" rx="14" fill="#d9a441"/><g fill="#d9a441"><rect x="6" y="50" width="14" height="110" rx="6"/><rect x="34" y="50" width="14" height="110" rx="6"/><rect x="62" y="50" width="14" height="110" rx="6"/><rect x="90" y="50" width="14" height="110" rx="6"/><rect x="118" y="50" width="14" height="110" rx="6"/><rect x="146" y="50" width="14" height="110" rx="6"/><rect x="174" y="50" width="14" height="110" rx="6"/><rect x="202" y="50" width="14" height="110" rx="6"/><rect x="230" y="50" width="14" height="110" rx="6"/><rect x="258" y="50" width="14" height="110" rx="6"/></g></g>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- orden -->
+  <section id="orden" class="clip esc" data-start="33.6" data-duration="4.85" data-track-index="0"><div class="s" id="orden-s">
+    <div class="a lleno claro"></div>
+    <div class="chip oscuro">Code</div><h2 class="tit oscuro" id="t8">Ordena|tus carpetas</h2>
+    <div id="carpeta" class="a"><div class="raya"></div>
+      <div class="cab" data-layout-ignore><svg width="60" height="49" viewBox="0 0 56 46" aria-hidden="true"><path d="M2 8a6 6 0 0 1 6-6h13l6 7h21a6 6 0 0 1 6 6v23a6 6 0 0 1-6 6H8a6 6 0 0 1-6-6z" fill="#efb83f"/><path d="M2 17h52v21a6 6 0 0 1-6 6H8a6 6 0 0 1-6-6z" fill="#ffd169"/></svg><span>Fotos</span><span id="ruta">› 2026</span></div>
+    </div>
+    <div id="fotos" class="a lleno" data-layout-ignore></div>
+    <div id="perm" class="a">
+      <h3>Code quiere hacer 10 cambios en tu PC</h3>
+      <div class="en">En la carpeta «Fotos»</div>
+      <div class="fila" style="top:170px"><i><svg class="ico"><use href="#i-si"/></svg></i><span>Crear la carpeta <b>2026</b></span></div>
+      <div class="fila" style="top:272px"><i><svg class="ico"><use href="#i-si"/></svg></i><span>Mover <b>IMG_3380.jpg</b> a <b>2026/IMG_3380.jpg</b></span></div>
+      <div class="fila" style="top:374px"><i><svg class="ico"><use href="#i-si"/></svg></i><span>Mover <b>IMG_3381.jpg</b> a <b>2026/IMG_3381.jpg</b></span></div>
+      <div class="fila" style="top:476px"><i><svg class="ico"><use href="#i-si"/></svg></i><span>Mover <b>IMG_3382.jpg</b> a <b>2026/IMG_3382.jpg</b></span></div>
+      <div class="pie"><p>Después lo puedes deshacer desde la conversación.</p><div class="bot linea" style="right:290px;top:38px;width:244px;height:100px;font-size:35px">No permitir</div><div class="bot solido" id="permitir10" style="right:36px;top:38px;width:238px;height:100px;font-size:37px">Permitir 10</div></div>
+    </div>
+  </div></section>
+
+  <!-- 38,4–40,8 s: comandos, con permiso -->
+  <section id="terminal" class="clip esc negra" data-start="38.4" data-duration="2.45" data-track-index="1"><div class="s" id="terminal-s">
+    <div class="chip">Code</div><h2 class="tit" id="t-cmd">Ejecuta|comandos</h2>
+    <div id="cmd" class="a"><h3>Code quiere ejecutar este comando en tu PC</h3><div class="orden">npm test</div><p>Code dice que es para: probar la página</p><div class="bot linea" style="right:310px;bottom:42px;width:270px;height:106px">No permitir</div><div class="bot solido" id="ejecutar" style="right:44px;bottom:42px;width:244px;height:106px">Ejecutar</div></div>
+    <div id="cmd-ok" class="a"><i><svg class="ico"><use href="#i-si"/></svg></i><div><b>Ejecutado: npm test</b><span>3 pruebas, ningún fallo</span></div></div>
+  </div></section>
+
+  <!-- charla -->
+  <section id="charla" class="clip esc negra" data-start="40.8" data-duration="4.85" data-track-index="0"><div class="s">
     <h2 class="tit" id="t3">Pregúntale|lo que sea</h2>
     <div class="comp" id="comp1" style="top:620px">
       <div class="texto"><span class="marca-agua" id="agua1">¿En qué trabajamos hoy?</span><span id="escrito1">¿Por qué el cielo es azul?</span></div>
@@ -248,6 +444,7 @@
     </div>
     <div class="burbuja" id="b1" style="top:606px">¿Por qué el cielo es azul?</div>
     <div class="resp" id="r1" style="top:786px">Porque el aire esparce la luz azul.</div>
+    <div class="a accion" id="ac0" style="left:130px;width:196px">Copiar</div><div class="a accion" id="ac1" style="left:346px;width:244px">Regenerar</div><div class="a accion" id="ac2" style="left:610px;width:340px">Profundizar más</div>
     <div class="burbuja q" id="q1" style="top:606px">Corrige mi carta</div>
     <div class="burbuja q" id="q2" style="top:744px">Ideas para mi negocio</div>
     <div class="burbuja q" id="q3" style="top:882px">Explícame las fracciones</div>
@@ -255,8 +452,8 @@
     <div class="burbuja q" id="q5" style="top:1158px">Escribe un poema</div>
   </div></section>
 
-  <!-- 5a · 16–20 s: una foto -->
-  <section id="retrato" class="clip esc negra" data-start="16.8" data-duration="4.85" data-track-index="1"><div class="s" id="retrato-s">
+  <!-- retrato -->
+  <section id="retrato" class="clip esc negra" data-start="45.6" data-duration="4.85" data-track-index="1"><div class="s" id="retrato-s">
     <div class="comp" id="comp3" style="top:1440px" data-layout-ignore>
       <div class="texto"><span class="marca-agua">¿En qué trabajamos hoy?</span></div>
       <div class="abajo"><svg class="ico"><use href="#i-clip"/></svg><span>Mind Spark<i class="flechita"></i></span><span><em>Esfuerzo</em> Medio<i class="flechita"></i></span><span class="der"><svg class="ico"><use href="#i-mic"/></svg><svg class="ico"><use href="#i-envia"/></svg></span></div>
@@ -284,9 +481,9 @@
     <div class="resp" id="r2" style="top:1172px">Le sobra agua. Deja secar la tierra.</div>
   </div></section>
 
-  <!-- 5b · 20–22,5 s: la voz -->
-  <section id="voz" class="clip esc negra" data-start="21.6" data-duration="2.45" data-track-index="0"><div class="s" id="voz-s">
-    <h2 class="tit" id="t5">O háblale</h2>
+  <!-- voz -->
+  <section id="voz" class="clip esc negra" data-start="50.4" data-duration="2.45" data-track-index="0"><div class="s" id="voz-s">
+    <h2 class="tit" id="t5">Háblale</h2>
     <div class="comp" id="comp2" style="top:476px">
       <div id="dicho" class="dicho">¿Qué cocino con dos huevos?</div>
       <div class="abajo"><svg class="ico"><use href="#i-clip"/></svg><span>Mind Spark<i class="flechita"></i></span><span class="der"><span style="position:relative;display:block;width:48px;height:48px"><span id="mic-on" class="a" style="left:-24px;top:-24px;width:96px;height:96px"></span><svg class="ico a" id="mic-a" style="left:0;top:0"><use href="#i-mic"/></svg></span><svg class="ico"><use href="#i-envia"/></svg></span></div>
@@ -295,79 +492,59 @@
     <div id="onda" class="a"></div>
   </div></section>
 
-  <!-- 6 · 22,5–30 s: Code hace una página -->
-  <section id="code" class="clip esc negra" data-start="24" data-duration="10.05" data-track-index="1">
-    <div class="s" id="code-s">
-      <h2 class="tit" id="t6">Pídele|una página</h2>
-      <h2 class="tit" id="t7">Y mírala|funcionando</h2>
-      <div id="sw" class="a"><span style="left:5px;color:#a8a8b3">Chats</span><span style="right:5px;background:#0b0b0d;border:2px solid rgba(255,255,255,.2);color:#d9c59b">Code</span></div>
-      <div class="burbuja" id="b3" style="top:698px;font-size:46px;padding:26px 38px">Hazme la página de mi barbería</div>
-      <div id="c-panel" class="a">
-        <div id="c-cab"><b>Tu página</b><div id="c-seg"><i id="c-pill"></i><span id="c-cod" style="left:5px;width:164px;color:#fff">Código</span><span id="c-vis" style="left:172px;width:233px">Vista previa</span></div></div>
-        <div id="c-lineas" data-layout-ignore></div>
-      </div>
-      <div id="sitio" class="a lleno">
-        <div class="s" id="sitio-in">
-          <nav><b>El Corte</b><span>Servicios</span><span>Galería</span><span>Contacto</span></nav>
-          <h1>Barbería<br><em>El Corte</em></h1>
-          <div id="s-linea" class="a">Cortes, barba y cejas</div>
-          <div id="s-boton" class="a">Reserva tu cita</div>
-          <div id="s-poste" class="a"><div id="s-rayas" class="a"></div></div>
-          <div id="s-ok" class="a"><i><svg class="ico"><use href="#i-si"/></svg></i>¡Cita reservada!</div>
-          <svg class="a" style="left:0;top:1310px" width="1080" height="640" viewBox="0 0 1080 640" aria-hidden="true">
-            <rect width="1080" height="640" fill="#1d2a44"/>
-            <g transform="translate(300 300) rotate(-24)" fill="none" stroke="#f4ead9" stroke-width="22" stroke-linecap="round"><g id="tij-a"><path d="M0 0 310-46"/><circle cx="-104" cy="52" r="56"/><path d="M-58 24 0 0"/></g><g id="tij-b"><path d="M0 0 310 46"/><circle cx="-104" cy="-52" r="56"/><path d="M-58-24 0 0"/></g><circle r="9" fill="#a3262a" stroke="none"/></g>
-            <g transform="translate(700 120)"><rect width="300" height="58" rx="14" fill="#d9a441"/><g fill="#d9a441"><rect x="6" y="50" width="14" height="110" rx="6"/><rect x="34" y="50" width="14" height="110" rx="6"/><rect x="62" y="50" width="14" height="110" rx="6"/><rect x="90" y="50" width="14" height="110" rx="6"/><rect x="118" y="50" width="14" height="110" rx="6"/><rect x="146" y="50" width="14" height="110" rx="6"/><rect x="174" y="50" width="14" height="110" rx="6"/><rect x="202" y="50" width="14" height="110" rx="6"/><rect x="230" y="50" width="14" height="110" rx="6"/><rect x="258" y="50" width="14" height="110" rx="6"/></g></g>
-          </svg>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 7 · 30–35 s: ordenar carpetas, con permiso -->
-  <section id="orden" class="clip esc" data-start="33.6" data-duration="4.85" data-track-index="0"><div class="s" id="orden-s">
-    <div class="a lleno claro"></div>
-    <h2 class="tit oscuro" id="t8">Ordena|tus carpetas</h2>
-    <div id="carpeta" class="a"><div class="raya"></div>
-      <div class="cab" data-layout-ignore><svg width="60" height="49" viewBox="0 0 56 46" aria-hidden="true"><path d="M2 8a6 6 0 0 1 6-6h13l6 7h21a6 6 0 0 1 6 6v23a6 6 0 0 1-6 6H8a6 6 0 0 1-6-6z" fill="#efb83f"/><path d="M2 17h52v21a6 6 0 0 1-6 6H8a6 6 0 0 1-6-6z" fill="#ffd169"/></svg><span>Fotos</span><span id="ruta">› 2026</span></div>
-    </div>
-    <div id="fotos" class="a lleno" data-layout-ignore></div>
-    <div id="perm" class="a">
-      <h3>Code quiere hacer 10 cambios en tu PC</h3>
-      <div class="en">En la carpeta «Fotos»</div>
-      <div class="fila" style="top:170px"><i><svg class="ico"><use href="#i-si"/></svg></i><span>Crear la carpeta <b>2026</b></span></div>
-      <div class="fila" style="top:272px"><i><svg class="ico"><use href="#i-si"/></svg></i><span>Mover <b>IMG_3380.jpg</b> a <b>2026/IMG_3380.jpg</b></span></div>
-      <div class="fila" style="top:374px"><i><svg class="ico"><use href="#i-si"/></svg></i><span>Mover <b>IMG_3381.jpg</b> a <b>2026/IMG_3381.jpg</b></span></div>
-      <div class="fila" style="top:476px"><i><svg class="ico"><use href="#i-si"/></svg></i><span>Mover <b>IMG_3382.jpg</b> a <b>2026/IMG_3382.jpg</b></span></div>
-      <div class="pie"><p>Después lo puedes deshacer desde la conversación.</p><div class="bot linea" style="right:290px;top:38px;width:244px;height:100px;font-size:35px">No permitir</div><div class="bot solido" id="permitir10" style="right:36px;top:38px;width:238px;height:100px;font-size:37px">Permitir 10</div></div>
-    </div>
+  <!-- 52,8–55,2 s: contesta en voz alta -->
+  <section id="lectura" class="clip esc negra" data-start="52.8" data-duration="2.45" data-track-index="1"><div class="s" id="lectura-s">
+    <h2 class="tit" id="t-lec">Y te contesta|en voz alta</h2>
+    <div class="resp" id="lec-texto" style="top:640px;text-align:center">Una tortilla con queso. Lista en cinco minutos.</div>
+    <div id="onda2" class="a"></div><div id="altavoz" class="a"><svg class="ico"><use href="#i-altavoz"/></svg></div>
+    <div class="comp" id="comp-lec" style="top:1440px" data-layout-ignore><div class="texto"><span class="marca-agua">¿En qué trabajamos hoy?</span></div><div class="abajo"><svg class="ico"><use href="#i-clip"/></svg><span>Mind Spark<i class="flechita"></i></span><span><em>Esfuerzo</em> Medio<i class="flechita"></i></span><span class="der"><svg class="ico"><use href="#i-mic"/></svg><svg class="ico"><use href="#i-envia"/></svg></span></div></div>
   </div></section>
 
-  <!-- 8 · 35–39,5 s: tres golpes -->
-  <section id="oculto" class="clip esc negra" data-start="38.4" data-duration="2.65" data-track-index="1"><div class="s">
+  <!-- 55,2–57,6 s: archivos -->
+  <section id="archivos" class="clip esc negra" data-start="55.2" data-duration="2.45" data-track-index="0"><div class="s" id="archivos-s">
+    <h2 class="tit" id="t-arc">Lee tus|archivos</h2>
+    <div class="a arch" id="ar0" style="left:112px"><span style="background:#5b7fb5"><svg class="ico"><use href="#i-texto"/></svg></span>notas.txt</div><div class="a arch" id="ar1" style="left:409px"><span style="background:#2f8a57"><svg class="ico"><use href="#i-tabla"/></svg></span>ventas.csv</div><div class="a arch" id="ar2" style="left:706px"><span style="background:#b07a2c"><svg class="ico"><use href="#i-doc"/></svg></span>app.py</div>
+    <div class="burbuja" id="b-arc" style="top:950px">¿Cuál fue mi mejor mes?</div>
+    <div class="resp" id="r-arc" style="top:1124px">Enero, con 320 ventas.</div>
+    <div class="comp" id="comp-arc" style="top:1440px" data-layout-ignore><div class="texto"><span class="marca-agua">¿En qué trabajamos hoy?</span></div><div class="abajo"><svg class="ico"><use href="#i-clip"/></svg><span>Mind Spark<i class="flechita"></i></span><span><em>Esfuerzo</em> Medio<i class="flechita"></i></span><span class="der"><svg class="ico"><use href="#i-mic"/></svg><svg class="ico"><use href="#i-envia"/></svg></span></div></div>
+  </div></section>
+
+  <!-- 57,6–62,4 s: los tres agentes -->
+  <section id="agentes" class="clip esc negra" data-start="57.6" data-duration="4.85" data-track-index="1"><div class="s" id="agentes-s">
+    <h2 class="tit" id="t-ag">Agentes|especializados</h2>
+    <div class="a agente" id="ag0" style="top:600px"><i><svg class="ico"><use href="#i-buscar"/></svg></i><div><b>Investigación</b><span>Separa lo seguro de lo discutido</span></div></div><div class="a agente" id="ag1" style="top:814px"><i><svg class="ico"><use href="#i-term"/></svg></i><div><b>Programación</b><span>Escribe y depura código</span></div></div><div class="a agente" id="ag2" style="top:1028px"><i><svg class="ico"><use href="#i-balanza"/></svg></i><div><b>Análisis</b><span>Compara opciones</span></div></div>
+    <div id="ag-nota" class="a">Intervienen solos cuando hacen falta</div>
+  </div></section>
+
+  <!-- 62,4–67,2 s: los papeles -->
+  <section id="papeles" class="clip esc negra" data-start="62.4" data-duration="4.85" data-track-index="0"><div class="s" id="papeles-s">
+    <h2 class="tit" id="t-pa">Elige|su papel</h2>
+    <div id="pa-marco" class="a"></div><div id="pa-caja" class="a" data-layout-ignore><div class="s" id="pa-rollo"><div class="papel" id="pa0" style="top:282px">Programador</div><div class="papel" id="pa1" style="top:438px">Tutor de idiomas</div><div class="papel" id="pa2" style="top:594px">Escritor</div><div class="papel" id="pa3" style="top:750px">Chef</div><div class="papel" id="pa4" style="top:906px">Científico</div><div class="papel" id="pa5" style="top:1062px">Traductor</div><div class="papel" id="pa6" style="top:1218px">Comediante</div></div></div>
+  </div></section>
+
+  <!-- oculto -->
+  <section id="oculto" class="clip esc negra" data-start="67.2" data-duration="2.65" data-track-index="1"><div class="s">
     <h2 class="tit" id="t9">Modo|incógnito</h2>
     <div class="burbuja" id="b4">Te cuento un secreto</div>
     <div id="aviso" class="a"><svg class="ico"><use href="#i-ojo"/></svg><span>Esta conversación no se guarda</span></div>
   </div></section>
-  <section id="candado" class="clip esc" data-start="40.8" data-duration="2.75" data-track-index="0"><div class="s" id="candado-s" style="background:#d9c59b">
+
+  <!-- candado -->
+  <section id="candado" class="clip esc" data-start="69.6" data-duration="2.75" data-track-index="0"><div class="s" id="candado-s" style="background:#d9c59b">
     <h2 class="tit oscuro" id="t10">Chats con|contraseña</h2>
     <svg class="a" style="left:304px;top:596px" width="472" height="531" viewBox="0 0 400 450" aria-hidden="true"><path id="grillete" d="M92 210V142a108 108 0 0 1 216 0v68" fill="none" stroke="#18181b" stroke-width="46" stroke-linecap="round"/><g id="cuerpo"><rect x="34" y="196" width="332" height="246" rx="44" fill="#18181b"/><circle cx="200" cy="300" r="32" fill="#d9c59b"/><rect x="186" y="312" width="28" height="70" rx="14" fill="#d9c59b"/></g></svg>
     <div id="fila-chat" class="a">Regalo de mamá<span>Protegido</span></div>
   </div></section>
-  <section id="memoria" class="clip esc" data-start="43.2" data-duration="2.45" data-track-index="1"><div class="s" id="memoria-s" style="background:#ececf1">
+
+  <!-- memoria -->
+  <section id="memoria" class="clip esc" data-start="72" data-duration="2.45" data-track-index="1"><div class="s" id="memoria-s" style="background:#ececf1">
     <h2 class="tit oscuro" id="t11">Recuerda|tus gustos</h2>
     <div id="ficha" class="a"><p>Instrucciones permanentes</p><div id="ordenes">Háblame claro
 y corto</div></div>
   </div></section>
 
-  <!-- 9 · 39,5–43,5 s: y además, una cosa por golpe. La última cambia el tema de verdad -->
-  <section id="ademas" class="clip esc negra" data-start="45.6" data-duration="4.85" data-track-index="0"><div class="s" id="ademas-s">
-    <div class="a lleno" id="ad-o"><h2 class="tit" id="t13">Y además</h2></div>
-    <div class="a lleno" id="ad-c" data-layout-ignore><h2 class="tit oscuro">Y además</h2></div>
-  </div></section>
-
-  <!-- 10 · 43,5–46 s: en todos lados -->
-  <section id="aparatos" class="clip esc" data-start="50.4" data-duration="2.45" data-track-index="1"><div class="s" id="aparatos-s">
+  <!-- aparatos -->
+  <section id="aparatos" class="clip esc" data-start="74.4" data-duration="2.45" data-track-index="0"><div class="s" id="aparatos-s">
     <div class="a lleno azul"></div>
     <svg class="a" style="left:0;top:0" width="1080" height="1920" viewBox="0 0 1080 1920" aria-hidden="true" data-layout-ignore><path d="M-40 1240C220 1020 420 1360 700 1180S1010 900 1140 960V1960H-40Z" fill="#ffffff" opacity=".07"/><path d="M-40 1460C260 1300 470 1580 760 1420S1020 1210 1140 1260V1960H-40Z" fill="#ffffff" opacity=".1"/></svg>
     <h2 class="tit" id="t12">En tu teléfono|y en tu PC</h2>
@@ -385,18 +562,45 @@ y corto</div></div>
     <div id="pozo" class="a lleno" style="background:#0b0b0d"></div>
   </div></section>
 
-  <!-- 11 · 46–51 s: cierre -->
-  <section id="fin" class="clip esc negra" data-start="52.8" data-duration="6" data-track-index="0"><div class="s">
+  <!-- 76,8–81,6 s: tus chats -->
+  <section id="muro1" class="clip esc negra" data-start="76.8" data-duration="4.85" data-track-index="1"><div class="s" id="muro1-s"><h2 class="tit" id="t-m1">Tus chats</h2><div class="fila-m m0" style="top:430px"><i><svg class="ico"><use href="#i-buscar"/></svg></i><span class="tx">Busca en tus chats</span></div><div class="fila-m m1" style="top:542px"><i><svg class="ico"><use href="#i-fijar"/></svg></i><span class="tx">Fija lo importante</span></div><div class="fila-m m2" style="top:654px"><i><svg class="ico"><use href="#i-rama"/></svg></i><span class="tx">Ramifica conversaciones</span></div><div class="fila-m m3" style="top:766px"><i><svg class="ico"><use href="#i-editar"/></svg></i><span class="tx">Edita y reenvía</span></div><div class="fila-m m4" style="top:878px"><i><svg class="ico"><use href="#i-copia"/></svg></i><span class="tx">Duplica un chat</span></div><div class="fila-m m5" style="top:990px"><i><svg class="ico"><use href="#i-guarda"/></svg></i><span class="tx">Guarda tus borradores</span></div><div class="fila-m m6" style="top:1102px"><i><svg class="ico"><use href="#i-baja"/></svg></i><span class="tx">PDF, Markdown y TXT</span></div><div class="fila-m m7" style="top:1214px"><i><svg class="ico"><use href="#i-nube"/></svg></i><span class="tx">Copia de seguridad</span></div></div></section>
+
+  <!-- 81,6–86,4 s: herramientas -->
+  <section id="muro2" class="clip esc negra" data-start="81.6" data-duration="4.85" data-track-index="0"><div class="s" id="muro2-s"><h2 class="tit" id="t-m2">Tus herramientas</h2><div class="pieza p0" style="left:120px;top:436px"><i><svg class="ico"><use href="#i-rayo"/></svg></i><b>Atajos, como /traducir</b></div><div class="pieza p1" style="left:550px;top:436px"><i><svg class="ico"><use href="#i-foco"/></svg></i><b>Modo enfoque</b></div><div class="pieza p2" style="left:120px;top:662px"><i><svg class="ico"><use href="#i-pantalla"/></svg></i><b>Modo presentación</b></div><div class="pieza p3" style="left:550px;top:662px"><i><svg class="ico"><use href="#i-barras"/></svg></i><b>Tus estadísticas</b></div><div class="pieza p4" style="left:120px;top:888px"><i><svg class="ico"><use href="#i-num"/></svg></i><b>Contador de tokens</b></div><div class="pieza p5" style="left:550px;top:888px"><i><svg class="ico"><use href="#i-aviso"/></svg></i><b>Avisos al terminar</b></div><div class="pieza p6" style="left:120px;top:1114px"><i><svg class="ico"><use href="#i-llave"/></svg></i><b>Tu propia clave de API</b></div><div class="pieza p7" style="left:550px;top:1114px"><i><svg class="ico"><use href="#i-ventana"/></svg></i><b>App para Windows</b></div></div></section>
+
+  <!-- 86,4–91,2 s: a tu manera. La primera cambia el tema de verdad -->
+  <section id="muro3" class="clip esc negra" data-start="86.4" data-duration="4.85" data-track-index="1"><div class="s" id="muro3-s"><div class="a lleno" id="m3-o" style="background:#0b0b0d"><h2 class="tit" id="t-m3">A tu manera</h2><div class="fila-m m0" style="top:430px"><i><svg class="ico"><use href="#i-tema"/></svg></i><span class="tx">Claro u oscuro</span></div></div><div class="a lleno claro-m" id="m3-c"><h2 class="tit oscuro">A tu manera</h2><div class="fila-m m0" style="top:430px"><i><svg class="ico"><use href="#i-tema"/></svg></i><span class="tx">Claro u oscuro</span></div><div class="fila-m m1" style="top:542px"><i>ñ</i><span class="tx">Español e inglés</span></div><div class="fila-m m2" style="top:654px"><i>Aa</i><span class="tx">Tamaño del texto</span></div><div class="fila-m m3" style="top:766px"><i style="font-family:Lexend,sans-serif;font-weight:700">Ab</i><span class="tx" style="font-family:Lexend,sans-serif">Letra para dislexia</span></div><div class="fila-m m4" style="top:878px"><i><svg class="ico"><use href="#i-contraste"/></svg></i><span class="tx">Alto contraste</span></div><div class="fila-m m5" style="top:990px"><i><svg class="ico"><use href="#i-cursor"/></svg></i><span class="tx">Cursor grande</span></div><div class="fila-m m6" style="top:1102px"><i><svg class="ico"><use href="#i-lineas"/></svg></i><span class="tx">Vista compacta</span></div><div class="fila-m m7" style="top:1214px"><i><svg class="ico"><use href="#i-ojo"/></svg></i><span class="tx">Borrado automático</span></div></div></div></section>
+
+  <!-- 91,2–93,6 s: créditos -->
+  <section id="creditos" class="clip esc negra" data-start="91.2" data-duration="2.45" data-track-index="0"><div class="s" id="creditos-s">
+    <h2 class="tit" id="t-cr">Créditos|cada 4 horas</h2>
+    <svg class="a" style="left:260px;top:590px" width="560" height="560" viewBox="0 0 560 560" aria-hidden="true"><circle cx="280" cy="280" r="250" fill="none" stroke="#1f1f25" stroke-width="36"/><circle id="cr-aro" cx="280" cy="280" r="250" fill="none" stroke="#d9c59b" stroke-width="36" stroke-linecap="round" stroke-dasharray="1571 1571" transform="rotate(-90 280 280)"/></svg>
+    <div id="cr-num" class="a" data-layout-ignore><span id="cr0">0</span><span id="cr1">50</span><span id="cr2">100</span><span id="cr3">150</span><span id="cr4">200</span><span id="cr5">250</span><span id="cr6">300</span><span id="cr7">350</span><span id="cr8">400</span><span id="cr9">450</span><span id="cr10">500</span></div>
+    <div id="cr-sub" class="a">gratis</div><div id="cr-pie" class="a">Ultimate 2,000 · MAX 5,000</div>
+  </div></section>
+
+  <!-- 93,6–103,2 s: los tres planes, con las palabras y los precios de la app -->
+  <section id="planes" class="clip esc negra" data-start="93.6" data-duration="9.65" data-track-index="1"><div class="s" id="planes-s">
+    <h2 class="tit" id="t-pl">Elige tu plan</h2>
+    <div class="a plan" id="pl-free" style="top:436px;height:252px"><h3>Chat IA+</h3><div class="precio">Gratis</div><p class="q0" style="top:113px"><i><svg class="ico"><use href="#i-si"/></svg></i><span><b>500 créditos</b> cada 4 horas</span></p><p class="q1" style="top:173px"><i><svg class="ico"><use href="#i-si"/></svg></i><span>Mind Spark</span></p></div><div class="a plan" id="pl-ult" style="top:712px;height:318px"><h3>Ultimate</h3><div class="precio">$8<small>/mes</small></div><p class="q0" style="top:113px"><i><svg class="ico"><use href="#i-si"/></svg></i><span><b>2,000 créditos</b> cada 4 horas</span></p><p class="q1" style="top:173px"><i><svg class="ico"><use href="#i-si"/></svg></i><span>Mind Spark 2 y 2 Fast</span></p><p class="q2" style="top:233px"><i><svg class="ico"><use href="#i-si"/></svg></i><span>Code, agentes y tu clave de API</span></p></div><div class="a plan" id="pl-max" style="top:1054px;height:318px"><h3>MAX</h3><div class="precio">$19<small>/mes</small></div><p class="q0" style="top:113px"><i><svg class="ico"><use href="#i-si"/></svg></i><span><b>5,000 créditos</b> cada 4 horas</span></p><p class="q1" style="top:173px"><i><svg class="ico"><use href="#i-si"/></svg></i><span>Mind Spark 3 y 3 Fast</span></p><p class="q2" style="top:233px"><i><svg class="ico"><use href="#i-si"/></svg></i><span>Más Code y mensajes más largos</span></p></div>
+  </div></section>
+
+  <!-- 103,2–105,6 s: repaso a golpe de redoble -->
+  <section id="repaso" class="clip esc negra" data-start="103.2" data-duration="2.45" data-track-index="0"><div class="s"><div id="rep" class="a" data-layout-ignore></div></div></section>
+
+  <!-- fin -->
+  <section id="fin" class="clip esc negra" data-start="105.6" data-duration="6" data-track-index="1"><div class="s">
     <img id="x-icono" class="a" src="assets/icono.png" alt="">
     <div id="x-marca" class="a marca">Chat IA+</div>
     <div id="x-gratis" class="a">Gratis: 500 créditos cada 4 horas</div>
     <div id="x-sin" class="a">Sin tarjeta y sin anuncios</div>
     <div id="x-boton" class="bot solido">chat-ia-plus.onrender.com</div>
-    <div id="x-nota" class="a">Code y uso del PC (Windows): planes Ultimate y MAX</div>
+    <div id="x-nota" class="a">Mind Spark 2 y 3, agentes y Code: planes Ultimate y MAX.<br>El uso del PC, con la app para Windows.</div>
   </div></section>
 
   <!-- Los dos ratones -->
-  <div id="raton" class="clip esc" data-start="0" data-duration="58.8" data-track-index="2" style="z-index:50" data-layout-ignore>
+  <div id="raton" class="clip esc" data-start="0" data-duration="111.6" data-track-index="2" style="z-index:50" data-layout-ignore>
+    <div id="fogonazo" class="a lleno"></div><div id="anillo" class="a"></div>
     <div id="raton-ia" class="a puntero"><svg viewBox="0 0 74 100" aria-hidden="true"><path d="M5 5v76l18-16 13 31 16-7-13-30 25-2z" fill="#d9c59b" stroke="#101014" stroke-width="6" stroke-linejoin="round"/></svg><b>IA</b></div>
     <div id="raton-i" class="a puntero"><svg viewBox="0 0 74 100" aria-hidden="true"><path d="M5 5v76l18-16 13 31 16-7-13-30 25-2z" fill="#fff" stroke="#101014" stroke-width="6" stroke-linejoin="round"/></svg><b id="tu">Tú</b></div>
   </div>
@@ -407,9 +611,9 @@ y corto</div></div>
 (() => {
   const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)], tl = gsap.timeline({ paused: true });
   let semilla = 20261229; const azar = () => { semilla = (semilla * 1664525 + 1013904223) >>> 0; return semilla / 4294967296; };
-  /* Los tiempos salen de la canción: 100 golpes por minuto, 0,6 s cada uno, 2,4 s el compás.
-     La caja del dembow cae en 0,75 · 1,5 · 2,75 · 3,5 golpes: 0,45 · 0,9 · 1,65 · 2,1 s dentro de cada compás.
-     Compases: 0 la calculadora · 1-2 el permiso · 3 el nombre · 4-6 preguntar · 7-8 la foto · 9 la voz · 10-11 el código · 12 LA EXPLOSIÓN, la página · 14 las carpetas · 16-18 tres golpes · 19-20 la lista · 21 los aparatos · 22 el cierre */
+  /* Versión completa, 111,6 s. Los tiempos salen de la canción: 100 golpes por minuto, 0,6 s cada uno, 2,4 s el compás. La caja del dembow cae a 0,45 · 0,9 · 1,65 · 2,1 s de cada compás.
+     Compases: 0 calculadora · 1-2 permiso · 3 nombre · 4-7 Mind Spark · 8-11 el esfuerzo sube con la música · 12 PRIMERA EXPLOSIÓN, la página · 14 carpetas · 16 comandos · 17-18 preguntar · 19-20 foto · 21 voz · 22 voz alta ·
+     23 archivos (o internet) · 24-25 agentes · 26-27 papeles · 28 incógnito · 29 contraseña · 30 memoria · 31 aparatos, redoble · 32 SEGUNDA EXPLOSIÓN, tus chats · 34 herramientas · 36 a tu manera · 38 créditos · 39-42 los planes · 43 repaso, redoble · 44 cierre */
 
   /* ── Letras y palabras ── */
   const trozo = (texto, clase) => { const s = document.createElement('span'); s.className = clase; s.textContent = texto; return s; };
@@ -417,22 +621,26 @@ y corto</div></div>
   function letras(sel, clase = 'c') { const el = $(sel), t = el.textContent, r = []; el.textContent = ''; for (const c of t) { const s = trozo(c, clase); el.append(s); r.push(s); } return r; }
   const escribe = (sel, t, dura) => letras(sel).forEach((s, i, l) => tl.set(s, { opacity: 1 }, t + dura * i / l.length));
   const dice = (sel, t, paso) => tl.fromTo(palabras(sel), { opacity: 0, filter: 'blur(6px)' }, { opacity: 1, filter: 'blur(0px)', duration: .16, stagger: paso, ease: 'power1.out' }, t);
-  const ve = (sel, t) => tl.set(sel, { opacity: 1 }, t), esconde = (sel, t) => tl.set(sel, { opacity: 0 }, t);
+  const ve = (sel, t) => tl.set(sel, { opacity: 1 }, t), esconde = (sel, t) => tl.set(sel, { opacity: 0 }, t), oculta = sel => gsap.set(sel, { opacity: 0 });
 
-  /* ── Entradas de los títulos: cada una distinta, y después quietos ── */
+  /* ── Entradas y salidas ── */
   const enfoca = (sel, t) => tl.fromTo(palabras(sel), { opacity: 0, filter: 'blur(12px)' }, { opacity: 1, filter: 'blur(0px)', duration: .2, stagger: .07, ease: 'power2.out' }, t);
   const barre = (sel, t) => { palabras(sel); tl.fromTo(sel, { clipPath: 'inset(-8% 100% -20% 0%)' }, { clipPath: 'inset(-8% 0% -20% 0%)', duration: .42, ease: 'power3.out' }, t); };
   const golpea = (sel, t) => { palabras(sel); tl.fromTo(sel, { opacity: 0, scale: 1.16 }, { opacity: 1, scale: 1, duration: .3, ease: 'expo.out' }, t); };
   const sube = (sel, t) => { const p = palabras(sel); tl.fromTo(p, { opacity: 0, yPercent: 70 }, { opacity: 1, yPercent: 0, duration: .4, stagger: .06, ease: 'expo.out' }, t); };
   const sale = (sel, t) => tl.to(sel, { opacity: 0, filter: 'blur(10px)', duration: .15, ease: 'power2.in' }, t);
+  const salta = (sel, t, desde = '50% 50%') => tl.fromTo(sel, { opacity: 0, scale: .6, transformOrigin: desde }, { opacity: 1, scale: 1, duration: .3, ease: 'back.out(1.6)' }, t);
+  const entraDer = (sel, t) => tl.fromTo(sel, { x: 760, filter: 'blur(14px)' }, { x: 0, filter: 'blur(0px)', duration: .28, ease: 'power4.out' }, t), saleIzq = (sel, t) => tl.to(sel, { x: -1080, filter: 'blur(14px)', duration: .15, ease: 'power3.in' }, t);
+  const entraAbajo = (sel, t) => tl.fromTo(sel, { y: 1920, filter: 'blur(16px)' }, { y: 0, filter: 'blur(0px)', duration: .34, ease: 'power4.out' }, t), saleArriba = (sel, t) => tl.to(sel, { y: -1920, filter: 'blur(16px)', duration: .16, ease: 'power3.in' }, t);
+  const fila = (sel, t) => { tl.fromTo(`${sel} .tx`, { opacity: 0, x: -60, filter: 'blur(8px)' }, { opacity: 1, x: 0, filter: 'blur(0px)', duration: .22, ease: 'power3.out' }, t); tl.fromTo(`${sel} i`, { opacity: 0, scale: .4 }, { opacity: 1, scale: 1, duration: .28, ease: 'back.out(1.7)' }, t); };
 
   /* ── Los ratones: R es el tuyo (blanco) y IA el suyo (champán) ── */
   const R = '#raton-i', IA = '#raton-ia', va = (t0, t1, x, y, ease = 'power3.inOut') => tl.to(R, { x, y, duration: t1 - t0, ease }, t0), pon = (t, x, y) => tl.set(R, { x, y, opacity: 1 }, t);
   const hunde = (quien, t) => tl.to(quien, { scale: .86, transformOrigin: '6px 6px', duration: .06, ease: 'power2.out' }, t - .06).to(quien, { scale: 1, duration: .16, ease: 'power2.out' }, t + .03);
   const clic = (t, boton) => { hunde(R, t); if (boton) tl.to(boton, { scale: .94, duration: .06, ease: 'power2.out' }, t - .04).to(boton, { scale: 1, duration: .18, ease: 'power2.out' }, t + .05); };
-  gsap.set([R, '#tu'], { opacity: 0 });
+  oculta([R, '#tu']);
 
-  /* ═════ 1 · 0–2,4 s: teclea al compás de la caja ═════ */
+  /* ═════ 0 · 0–2,4 s: teclea al compás de la caja ═════ */
   const K = { '4': [261.75, 1083], '5': [447.25, 1083], '8': [447.25, 999], por: [818.25, 999], '1': [261.75, 1167], '6': [632.75, 1083], igual: [818.25, 1251] };
   palabras('#t1');
   const marcoEn = k => ({ x: K[k][0] - 99.5, y: K[k][1] - 49 }), puntaEn = k => ({ x: K[k][0] + 24, y: K[k][1] + 12 });
@@ -442,11 +650,11 @@ y corto</div></div>
   const tecla = (id, t, color, hundida) => tl.to(id, { scale: .92, backgroundColor: hundida, duration: .06, ease: 'power2.out' }, t - .04).to(id, { scale: 1, backgroundColor: color, duration: .2, ease: 'power2.out' }, t + .08);
   tecla('#k-4', .45, '#ffffff', '#d5dbe3'); tecla('#k-8', .9, '#ffffff', '#d5dbe3'); tecla('#k-por', 1.2, '#f9f9fa', '#d5dbe3'); tecla('#k-1', 1.65, '#ffffff', '#d5dbe3'); tecla('#k-6', 2.1, '#ffffff', '#d5dbe3');
   for (const t of [.45, .9, 1.2, 1.65, 2.1]) hunde(IA, t);
-  gsap.set(['#v4', '#v48', '#v1', '#v16', '#e1'], { opacity: 0 });
+  oculta(['#v4', '#v48', '#v1', '#v16', '#e1']);
   const cambia = (a, b, t) => { esconde(a, t); ve(b, t); };
   cambia('#v0', '#v4', .45); cambia('#v4', '#v48', .9); ve('#e1', 1.2); cambia('#v48', '#v1', 1.65); cambia('#v1', '#v16', 2.1);
 
-  /* ═════ 2 · 2,4–7,2 s: la música se corta y espera. El permiso lo das tú, con tu ratón, y vuelve ═════ */
+  /* ═════ 1-2 · 2,4–7,2 s: el permiso ═════ */
   sale('#t1', 2.27); enfoca('#t2', 2.46);
   tl.fromTo('#velo', { opacity: 0 }, { opacity: 1, duration: .3, ease: 'power1.out' }, 2.44);
   tl.fromTo('#panel', { y: 1300, opacity: 1 }, { y: 0, duration: .52, ease: 'expo.out' }, 2.4);
@@ -455,7 +663,7 @@ y corto</div></div>
   va(4.92, 5.28, 1180, 1480, 'power2.in'); esconde('#tu', 5.7);
   tecla('#k-igual', 5.4, '#0a5fb4', '#063f7a'); hunde(IA, 5.4);
   sale('#t2', 5.24);
-  gsap.set(['#gran', '#gran-expr', '#tapa'], { opacity: 0 });
+  oculta(['#gran', '#gran-expr', '#tapa']);
   tl.fromTo('#claridad', { clipPath: 'circle(0px at 820px 800px)' }, { clipPath: 'circle(1900px at 820px 800px)', duration: .5, ease: 'power2.inOut' }, 5.42);
   ve('#gran', 5.42); esconde(['#v16', '#e1'], 5.42); esconde(IA, 5.6);
   tl.fromTo('#gran-num', { scale: .23, x: 242, y: -74 }, { scale: 1, x: 0, y: 0, duration: .46, ease: 'power3.inOut' }, 5.42);
@@ -463,54 +671,30 @@ y corto</div></div>
   tl.to('#gran', { scale: 46, duration: .42, ease: 'power3.in' }, 6.76);
   tl.to('#tapa', { opacity: 1, duration: .1, ease: 'none' }, 7.06);
 
-  /* ═════ 3 · 7,2–9,6 s ═════ */
-  { const l = letras('#n-marca', 'l'); l.at(-1).classList.add('mas'); tl.fromTo(l, { opacity: 0, filter: 'blur(18px)', scale: 1.5 }, { opacity: 1, filter: 'blur(0px)', scale: 1, duration: .34, stagger: .035, ease: 'power3.out' }, 7.2); }
-  tl.fromTo('#n-se', { opacity: 0 }, { opacity: 1, duration: .2 }, 7.3);
-  dice('#n-lema', 7.65, .05);
+  /* ═════ 3 · 7,2–9,6 s: el nombre ═════ */
+  { const l = letras('#n-marca', 'l'); l.at(-1).classList.add('mas'); tl.fromTo(l, { opacity: 0, filter: 'blur(18px)', scale: 1.5 }, { opacity: 1, filter: 'blur(0px)', scale: 1, duration: .34, stagger: .035, ease: 'power3.out' }, 7.17); }
+  tl.fromTo('#n-se', { opacity: 0 }, { opacity: 1, duration: .2 }, 7.3); dice('#n-lema', 7.65, .05);
   tl.to('#nombre-s', { opacity: 0, scale: .94, filter: 'blur(10px)', duration: .16, ease: 'power2.in' }, 9.45);
 
-  /* ═════ 4 · 9,6–16,8 s ═════ */
-  golpea('#t3', 9.6); escribe('#escrito1', 10.05, .9); esconde('#agua1', 10.05);
-  tl.fromTo('#comp1', { y: 420, opacity: 0 }, { y: 0, opacity: 1, duration: .42, ease: 'expo.out' }, 9.64);
-  pon(10.6, 1160, 1240); va(10.62, 11.28, 892, 870, 'power3.out'); clic(11.4, '#envia1'); va(11.52, 11.95, 1170, 1180, 'power2.in');
-  esconde('#escrito1', 11.42); ve('#agua1', 11.5);
-  tl.to('#comp1', { y: 820, duration: .52, ease: 'power3.inOut' }, 11.42);
-  tl.fromTo('#b1', { opacity: 0, y: 180, scale: .94 }, { opacity: 1, y: 0, scale: 1, duration: .4, ease: 'power3.out' }, 11.44);
-  dice('#r1', 11.8, .06);
-  tl.to($$('#r1 .p').at(-1), { color: '#d9c59b', duration: .2 }, 12.6);
-  sale('#b1', 14.24); sale('#r1', 14.24);
-  ['#q1', '#q2', '#q3', '#q4', '#q5'].forEach((q, i) => tl.fromTo(q, { opacity: 0, x: 150, scale: .88, transformOrigin: '100% 60%' }, { opacity: 1, x: 0, scale: 1, duration: .3, ease: 'back.out(1.35)' }, 14.4 + i * .3));
+  /* ═════ 4-7 · 9,6–19,2 s: Mind Spark ═════ */
+  tl.fromTo('#ms-estrella', { scale: 0, rotation: -200, transformOrigin: '50% 50%' }, { scale: 1, rotation: 0, duration: .7, ease: 'expo.out' }, 9.6);
+  oculta(['.ms-aro']); [['#ms-aro1', 9.6], ['#ms-aro2', 10.8]].forEach(([a, t]) => tl.fromTo(a, { opacity: .95, scale: .35 }, { opacity: 0, scale: 3.4, duration: 1.15, ease: 'power2.out', immediateRender: false }, t));
+  { const l = letras('#ms-nombre', 'l'); tl.fromTo(l, { opacity: 0, filter: 'blur(16px)' }, { opacity: 1, filter: 'blur(0px)', duration: .28, stagger: .035, ease: 'power2.out' }, 9.75); }
+  dice('#ms-lema', 10.5, .08);
+  tl.to('#ms-estrella', { scale: 1.16, duration: .1, ease: 'power2.out' }, 10.78).to('#ms-estrella', { scale: 1, duration: .24, ease: 'power2.out' }, 10.9);
+  sale('#ms-nombre', 11.78); sale('#ms-lema', 11.78);
+  tl.to('#ms-estrella', { x: -360, y: -45, scale: .19, rotation: 90, duration: .42, ease: 'power3.inOut' }, 11.72);
+  golpea('#t-ms', 12); tl.fromTo('#ms-panel', { opacity: 0, rotationX: -48, y: 150, transformPerspective: 1500, transformOrigin: '50% 100%' }, { opacity: 1, rotationX: 0, y: 0, duration: .55, ease: 'expo.out' }, 11.96);
+  oculta('#ms-sel'); ve('#ms-sel', 12.6);
+  for (let i = 0; i < 5; i++) { const t = 12.6 + i * .6; tl.fromTo(`#ms-f${i}`, { opacity: 0, x: -70, filter: 'blur(8px)' }, { opacity: 1, x: 0, filter: 'blur(0px)', duration: .24, ease: 'power3.out' }, t); if (i) tl.to('#ms-sel', { y: i * 132, duration: .18, ease: 'power3.out' }, t); }
+  tl.fromTo('#comp-ms', { y: 520 }, { y: 0, duration: .5, ease: 'expo.out' }, 12.2);
+  tl.to('#ms-sel', { y: 0, duration: .3, ease: 'power3.inOut' }, 15.75); oculta('#ms-e2');
+  pon(15.6, 1170, 1560); va(15.62, 16.5, 640, 1300, 'power3.out'); tl.to('#ms-sel', { y: 4 * 132, duration: .24, ease: 'power3.out' }, 16.3); clic(16.8, '#ms-sel');
+  tl.to('#ms-f4 em', { backgroundColor: '#d9c59b', color: '#0b0b0d', duration: .14 }, 16.82); cambia('#ms-e1', '#ms-e2', 16.86); tl.fromTo('#ms-e2', { color: '#d9c59b' }, { color: '#ececf1', duration: .8 }, 16.88);
+  va(17.25, 18.2, 640, 1692, 'power3.inOut'); clic(18.6, '#ms-esf'); tl.to('#ms-esf', { color: '#d9c59b', duration: .1 }, 18.6);
+  tl.to('#cerebro-s', { opacity: 0, scale: 1.05, filter: 'blur(12px)', duration: .16, ease: 'power2.in' }, 19.03); va(18.8, 19.15, 1180, 1500, 'power2.in');
 
-  /* ═════ 5a · 16,8–21,6 s ═════ */
-  { const g = $('#hojas'), NS = 'http://www.w3.org/2000/svg', verde = ['#2f6b41', '#3f8250', '#57995f', '#6faa6c'], amarillo = ['#d8ad2f', '#e6c558', '#c99a2b'];
-    const plan = [[-96, .74, 1], [94, .78, 1], [-74, .98, 0], [73, 1.02, 0], [-52, 1.16, 0], [50, 1.12, 1], [-31, 1.3, 0], [30, 1.34, 0], [-11, 1.42, 1], [11, 1.5, 0], [-62, .66, 1], [62, .7, 0], [0, 1.18, 0]];
-    plan.forEach(([giro, largo, seca], i) => { const color = seca ? amarillo[i % 3] : verde[i % 4], h = document.createElementNS(NS, 'g'), d = document.createElementNS(NS, 'g');
-      h.setAttribute('transform', `translate(${giro * .5} 0) rotate(${giro}) scale(${largo})`); d.setAttribute('class', 'hoja');
-      d.innerHTML = `<path d="M0 8C74-70 92-216 0-388C-92-216-74-70 0 8Z" fill="${color}"/><path d="M0 8C74-70 92-216 0-388Z" fill="#000" opacity=".09"/><path d="M0 0V-350" stroke="#fff" stroke-opacity=".32" stroke-width="5" fill="none"/>${seca ? '<ellipse cx="-20" cy="-250" rx="13" ry="21" fill="#9a6a1d" opacity=".55"/><ellipse cx="22" cy="-150" rx="10" ry="16" fill="#9a6a1d" opacity=".5"/>' : ''}`;
-      h.append(d); g.append(h); });
-    $$('.hoja').forEach((h, i) => tl.fromTo(h, { attr: { transform: `rotate(${i % 2 ? 9 : -9})` } }, { attr: { transform: 'rotate(0)' }, duration: .95, ease: 'elastic.out(1, 0.55)' }, 16.8 + i * .012)); }
-  gsap.set(['#destello', '#t4b'], { opacity: 0 });
-  tl.fromTo('#per-a', { yPercent: 0 }, { yPercent: -101, duration: .16, ease: 'power3.in' }, 16.8); tl.fromTo('#per-b', { yPercent: 0 }, { yPercent: 101, duration: .16, ease: 'power3.in' }, 16.8);
-  barre('#t4a', 16.94); palabras('#t4b');
-  tl.fromTo('#visor', { opacity: 0, scale: 1.12, transformOrigin: '50% 57%' }, { opacity: 1, scale: 1, duration: .34, ease: 'expo.out' }, 17.1);
-  tl.set('#destello', { opacity: .95 }, 18).to('#destello', { opacity: 0, duration: .3, ease: 'power2.out' }, 18.04); esconde('#visor', 18);
-  tl.fromTo('#f-foto', { x: 0, y: 0, scale: 1, clipPath: 'inset(0px 0px 0px 0px round 0px)' }, { x: 532, y: 304, scale: .4222, clipPath: 'inset(710px 90px 310px 90px round 90px)', duration: .56, ease: 'power3.inOut' }, 18.16);
-  tl.fromTo('#comp3', { y: 520 }, { y: 0, duration: .5, ease: 'expo.out' }, 18.36);
-  cambia('#t4a', '#t4b', 18.46);
-  tl.fromTo('#b2', { opacity: 0, x: 120 }, { opacity: 1, x: 0, duration: .3, ease: 'power3.out' }, 18.62); dice('#r2', 18.9, .055);
-  tl.to($$('#r2 .p')[2], { color: '#d9c59b', duration: .2 }, 19.65);
-  tl.to('#retrato-s', { opacity: 0, filter: 'blur(10px)', duration: .13, ease: 'power2.in' }, 21.47);
-
-  /* ═════ 5b · 21,6–24 s ═════ */
-  { const o = $('#onda'), n = 34; for (let i = 0; i < n; i++) { const b = document.createElement('i'); o.append(b); const alto = .2 + .8 * Math.sin(Math.PI * (i + 1) / (n + 1)), k = Array.from({ length: 19 }, () => +(.05 + alto * (.1 + .85 * azar())).toFixed(3)); k[0] = .035; gsap.set(b, { scaleY: .035 }); tl.to(b, { keyframes: { scaleY: k, easeEach: 'sine.inOut' }, duration: 1.8, ease: 'none' }, 22.07); } }
-  gsap.set(['#mic-on', '#escuchando'], { opacity: 0 });
-  enfoca('#t5', 21.62); tl.fromTo('#comp2', { opacity: 0, scale: .92 }, { opacity: 1, scale: 1, duration: .26, ease: 'power3.out' }, 21.6); tl.fromTo('#onda', { opacity: 0 }, { opacity: 1, duration: .2 }, 21.7);
-  pon(21.6, 1160, 1240); va(21.6, 21.98, 812, 728, 'power3.out'); clic(22.05); va(22.25, 22.65, 1170, 1130, 'power2.in');
-  tl.fromTo('#mic-on', { opacity: 0, scale: .4 }, { opacity: 1, scale: 1, duration: .24, ease: 'back.out(1.6)' }, 22.07); tl.set('#mic-a', { color: '#0b0b0d' }, 22.09); ve('#escuchando', 22.09);
-  dice('#dicho', 22.27, .12);
-  tl.to('#voz-s', { x: -1080, filter: 'blur(14px)', duration: .16, ease: 'power3.in' }, 23.86);
-
-  /* ═════ 6 · 24–33,6 s: escribe al ritmo del arpegio, acelera con el redoble y se abre en la explosión ═════ */
+  /* ═════ 8-11 · 19,2–28,8 s: el esfuerzo. Cada nivel, un compás; el último trae el redoble ═════ */
   const CODIGO = `<!doctype html>
 <html lang="es">
 <head>
@@ -546,27 +730,36 @@ y corto</div></div>
   <script src="citas.js"><\/script>
 </body>
 </html>`.split('\n');
-  { const caja = $('#c-lineas'), visibles = 11, cuando = i => i < 20 ? 24.75 + i * .15 : 27.6 + (i - 19) * .075;
+  { const caja = $('#c-lineas'), visibles = 10, cuando = i => i < 23 ? 24.15 + i * .15 : 27.6 + (i - 22) * .088;
     CODIGO.forEach((l, i) => { const d = document.createElement('div'); l.split(/(<\/?!?[a-z0-9]+|\/?>|"[^"]*"|\b[a-z-]+(?==)|\/\*.*?\*\/)/g).forEach(p => { if (!p) return; d.append(trozo(p, /^<|>$/.test(p) ? 'g' : /^"|^[a-z-]+$/.test(p) && l.includes(`${p}=`) ? 'h' : 'n')); }); d.style.opacity = 0; caja.append(d);
-      tl.set(d, { opacity: 1 }, cuando(i)); if (i >= visibles) tl.to(caja, { y: -43 * (i - visibles + 1), duration: i < 20 ? .09 : .05, ease: 'power2.out' }, cuando(i) - .02); }); }
-  tl.fromTo('#code-s', { x: 760, filter: 'blur(14px)' }, { x: 0, filter: 'blur(0px)', duration: .3, ease: 'power4.out' }, 24);
-  palabras('#t6'); gsap.set('#t7', { opacity: 0 });
-  tl.fromTo('#b3', { opacity: 0, x: 90 }, { opacity: 1, x: 0, duration: .3, ease: 'power3.out' }, 24.28);
-  tl.fromTo('#c-panel', { opacity: 0, scaleY: .3, transformOrigin: '50% 0%' }, { opacity: 1, scaleY: 1, duration: .34, ease: 'power3.out' }, 24.42);
-  pon(27.4, 1170, 1380); va(27.42, 28.3, 832, 896, 'power3.out'); clic(28.8, '#c-vis'); va(28.92, 29.3, 1180, 1240, 'power2.in');
+      tl.set(d, { opacity: 1 }, cuando(i)); if (i >= visibles) tl.to(caja, { y: -43 * (i - visibles + 1), duration: i < 23 ? .09 : .05, ease: 'power2.out' }, cuando(i) - .02); }); }
+  entraDer('#code-s', 19.2); palabras('#t6'); oculta(['#t7', '#chip-code', '.ef-desc', '#c-cab']);
+  gsap.set('#ef0', { color: '#0b0b0d' });
+  [19.2, 21.6, 24, 26.4].forEach((t, i) => { if (i) { tl.to('#ef-pill', { x: i * 209, duration: .3, ease: 'back.out(1.5)' }, t); tl.set(`#ef${i - 1}`, { color: '#8f8f9a' }, t + .05); tl.set(`#ef${i}`, { color: '#0b0b0d' }, t + .09); esconde(`#efd${i - 1}`, t); }
+    tl.fromTo(`#efd${i}`, { filter: 'blur(8px)' }, { opacity: 1, filter: 'blur(0px)', duration: .2 }, t + (i ? .06 : .3)); tl.to('#ef-luz', { opacity: [.16, .36, .62, 1][i], scale: [.7, .82, .94, 1.1][i], duration: .5, ease: 'power2.out' }, t); tl.to('#c-panel', { borderColor: ['rgba(255,255,255,.14)', 'rgba(217,197,155,.34)', 'rgba(217,197,155,.62)', 'rgba(217,197,155,1)'][i], duration: .3 }, t + .05); });
+  gsap.set('#ef-luz', { opacity: 0, scale: .6 });
+  tl.fromTo('#b3', { opacity: 0, x: 90 }, { opacity: 1, x: 0, duration: .3, ease: 'power3.out' }, 19.5);
+  tl.fromTo('#c-panel', { opacity: 0, height: 80 }, { opacity: 1, height: 214, duration: .34, ease: 'power3.out' }, 19.8); dice('#ef-a', 19.98, .045);
+  tl.to('#c-panel', { height: 446, duration: .34, ease: 'back.out(1.2)' }, 21.62); [0, 1, 2].forEach(i => tl.fromTo(`#ef-p${i}`, { opacity: 0, x: -50 }, { opacity: 1, x: 0, duration: .24, ease: 'power3.out' }, 21.9 + i * .3));
+  sale(['#ef-a', '#ef-p0', '#ef-p1', '#ef-p2'], 23.86); tl.to('#c-panel', { height: 572, duration: .34, ease: 'back.out(1.2)' }, 24); tl.to('#c-cab', { opacity: 1, duration: .2 }, 24.02);
+  tl.to('#code-s', { scale: 1.06, transformOrigin: '50% 62%', duration: 1.18, ease: 'power2.in' }, 27.6).set('#code-s', { scale: 1 }, 28.8);
+  for (let i = 0; i < 16; i++) tl.set('#c-panel', { x: (i % 2 ? 1 : -1) * (1 + i * .6) }, 27.6 + i * .075); tl.set('#c-panel', { x: 0 }, 28.8);
+
+  /* ═════ 12-13 · 28,8–33,6 s: PRIMERA EXPLOSIÓN, la página ═════ */
+  pon(27.4, 1170, 1420); va(27.42, 28.3, 832, 972, 'power3.out'); clic(28.8, '#c-vis'); va(28.92, 29.3, 1180, 1240, 'power2.in');
   tl.to('#c-pill', { x: 167, width: 233, duration: .16, ease: 'power3.out' }, 28.8); tl.set('#c-cod', { color: '#a8a8b3' }, 28.83); tl.set('#c-vis', { color: '#ffffff' }, 28.83);
-  sale('#t6', 28.66); tl.to(['#sw', '#b3'], { opacity: 0, duration: .14 }, 28.84);
-  tl.fromTo('#sitio', { clipPath: 'inset(1478px 130px 442px 130px round 34px)' }, { clipPath: 'inset(588px 0px 0px 0px round 54px)', duration: .56, ease: 'expo.out', immediateRender: false }, 28.82);
+  sale('#t6', 28.66); tl.to(['#ef', '#efd3', '#b3', '#ef-luz'], { opacity: 0, duration: .12 }, 28.8);
+  tl.fromTo('#sitio', { clipPath: 'inset(1478px 130px 442px 130px round 34px)' }, { clipPath: 'inset(588px 0px 0px 0px round 54px)', duration: .56, ease: 'expo.out', immediateRender: false }, 28.8);
   gsap.set('#sitio', { clipPath: 'inset(1478px 130px 442px 130px round 34px)' });
-  tl.fromTo('#sitio-in', { y: 820 }, { y: 500, duration: .56, ease: 'expo.out' }, 28.82);
-  sube('#t7', 28.9); tl.set('#t7', { opacity: 1 }, 28.88);
+  tl.fromTo('#sitio-in', { y: 820 }, { y: 500, duration: .56, ease: 'expo.out' }, 28.8);
+  sube('#t7', 28.88); tl.set('#t7', { opacity: 1 }, 28.86); tl.to('#chip-code', { opacity: 1, duration: .16 }, 29);
   tl.to('#sitio', { clipPath: 'inset(0px 0px 0px 0px round 0px)', duration: .56, ease: 'power3.inOut' }, 30.6).to('#sitio-in', { y: 0, duration: .56, ease: 'power3.inOut' }, 30.6); sale('#t7', 30.6);
   tl.fromTo('#s-rayas', { y: 0 }, { y: 460, duration: 5.3, ease: 'none' }, 28.8);
   for (const [id, s] of [['#tij-a', 1], ['#tij-b', -1]]) { $(id).setAttribute('transform', `rotate(${-9 * s})`); for (let i = 0; i < 11; i++) tl.to(id, { attr: { transform: `rotate(${(i % 2 ? -9 : 13) * s})` }, duration: .3, ease: 'sine.inOut' }, 30.75 + i * .3); }
   pon(30.95, 1170, 1560); va(30.98, 31.6, 420, 1026, 'power3.out'); tl.to('#s-boton', { backgroundColor: '#82191d', duration: .12 }, 31.6); clic(31.8, '#s-boton');
-  gsap.set('#s-ok', { opacity: 0 }); tl.fromTo('#s-ok', { opacity: 0, scale: .7, transformOrigin: '20% 0%' }, { opacity: 1, scale: 1, duration: .34, ease: 'back.out(1.5)', immediateRender: false }, 31.86);
+  oculta('#s-ok'); tl.fromTo('#s-ok', { opacity: 0, scale: .7, transformOrigin: '20% 0%' }, { opacity: 1, scale: 1, duration: .34, ease: 'back.out(1.5)', immediateRender: false }, 31.86);
 
-  /* ═════ 7 · 33,6–38,4 s ═════ */
+  /* ═════ 14-15 · 33,6–38,4 s: las carpetas ═════ */
   const NOTAS = [['#9fd3ec', '<rect y="112" width="226" height="84" fill="#3b8fb5"/><path d="M0 160q56-26 113 0t113 0v36H0z" fill="#f2dca6"/><circle cx="170" cy="48" r="26" fill="#ffd35c"/>'], ['#cfe3f2', '<path d="M-10 196 74 58l52 84 34-48 80 102z" fill="#5c7c8c"/><path d="m74 58 20 32-20 14-18-14z" fill="#fff"/>'], ['#f6a05c', '<circle cx="113" cy="124" r="52" fill="#ffe08a"/><path d="M0 128h226v68H0z" fill="#8b3f5e"/>'], ['#1c2747', '<circle cx="164" cy="56" r="30" fill="#f4ecc8"/><circle cx="176" cy="46" r="26" fill="#1c2747"/><g fill="#fff"><circle cx="40" cy="40" r="4"/><circle cx="84" cy="78" r="3"/><circle cx="58" cy="128" r="4"/><circle cx="196" cy="130" r="3"/></g>'], ['#f7d7dd', '<g fill="#d8506c"><circle cx="113" cy="60" r="30"/><circle cx="150" cy="88" r="30"/><circle cx="136" cy="130" r="30"/><circle cx="90" cy="130" r="30"/><circle cx="76" cy="88" r="30"/></g><circle cx="113" cy="100" r="22" fill="#ffd35c"/>'], ['#fbe7c6', '<rect x="48" y="96" width="130" height="64" rx="10" fill="#b8653a"/><path d="M48 96h130v20q-16 16-32 0t-33 0-33 0-32 0z" fill="#fff"/><rect x="108" y="54" width="10" height="42" fill="#d8506c"/><circle cx="113" cy="46" r="9" fill="#ffb02e"/>'], ['#5fa866', '<path d="M0 130h226v66H0z" fill="#4c9156"/><circle cx="113" cy="104" r="40" fill="#fff"/><path d="m113 82 20 15-8 24h-24l-8-24z" fill="#1b1b20"/>'], ['#d9c9ea', '<g fill="#4b3f72"><rect x="20" y="84" width="44" height="112"/><rect x="74" y="44" width="50" height="152"/><rect x="134" y="98" width="36" height="98"/><rect x="178" y="68" width="34" height="128"/></g>'], ['#bfe3c4', '<path d="M46 104 113 48l67 56z" fill="#a3262a"/><rect x="62" y="104" width="102" height="72" fill="#fff6e4"/><rect x="100" y="128" width="28" height="48" fill="#7b4a26"/><path d="M0 176h226v20H0z" fill="#5b9a5f"/>']];
   { const f = $('#fotos'), revuelto = [[112, 730, -14], [350, 712, 9], [674, 726, -7], [190, 960, 12], [486, 930, -17], [710, 980, 15], [112, 1196, 7], [400, 1196, -10], [676, 1216, 5]];
     NOTAS.forEach(([fondo, dentro], i) => { const d = document.createElement('div'); d.className = 'a ff'; d.id = `ff${i}`; d.innerHTML = `<svg viewBox="0 0 226 196" aria-hidden="true"><rect width="226" height="196" fill="${fondo}"/>${dentro}</svg><p>IMG_${3380 + i}</p>`; f.append(d);
@@ -575,48 +768,139 @@ y corto</div></div>
   tl.fromTo('#orden-s', { clipPath: 'circle(0px at 424px 1030px)' }, { clipPath: 'circle(2100px at 424px 1030px)', duration: .42, ease: 'power2.in' }, 33.6);
   barre('#t8', 33.84); va(33.65, 34.1, -140, 1420, 'power2.in');
   tl.fromTo('#perm', { x: 1010, filter: 'blur(14px)' }, { x: 0, filter: 'blur(0px)', duration: .46, ease: 'expo.out' }, 34.35);
-  pon(35.3, 1170, 1600); ve('#tu', 35.3); va(35.34, 36.1, 850, 1300, 'power3.out'); clic(36.6, '#permitir10'); va(36.74, 37.1, 1190, 1560, 'power2.in'); esconde('#tu', 37.2);
+  pon(35.3, 1170, 1600); ve('#tu', 35.3); va(35.34, 36.1, 850, 1300, 'power3.out'); clic(36.6, '#permitir10'); va(36.74, 37.1, 1190, 1560, 'power2.in');
   tl.to('#perm', { scale: .9, opacity: 0, duration: .18, ease: 'power3.in' }, 36.66);
-  gsap.set('#ruta', { opacity: 0 }); tl.to('#ruta', { opacity: 1, duration: .12 }, 37.05);
+  oculta('#ruta'); tl.to('#ruta', { opacity: 1, duration: .12 }, 37.05);
 
-  /* ═════ 8 · 38,4–45,6 s: uno por compás ═════ */
-  golpea('#t9', 38.4); tl.fromTo('#b4', { clipPath: 'inset(0% 0% 0% 0%)' }, { clipPath: 'inset(0% 0% 0% 100%)', duration: .44, ease: 'power2.inOut' }, 40.05);
-  tl.fromTo('#aviso', { opacity: 0, y: 60 }, { opacity: 1, y: 0, duration: .32, ease: 'expo.out' }, 38.85);
-  tl.fromTo('#candado-s', { clipPath: 'inset(100% 0% 0% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: .2, ease: 'power3.out' }, 40.8);
-  palabras('#t10'); tl.fromTo('#grillete', { y: -66, rotation: -16, svgOrigin: '308 210' }, { y: 0, rotation: 0, duration: .16, ease: 'power4.in' }, 41.84);
-  tl.to('#cuerpo', { keyframes: { y: [0, 14, -5, 0] }, duration: .26, ease: 'none' }, 42); tl.fromTo('#fila-chat', { opacity: 0, scale: .9 }, { opacity: 1, scale: 1, duration: .26, ease: 'back.out(1.5)' }, 41.2);
-  tl.fromTo('#fila-chat span', { opacity: 0, scale: .6 }, { opacity: 1, scale: 1, duration: .24, ease: 'back.out(1.7)' }, 42.02);
-  tl.fromTo('#memoria-s', { clipPath: 'circle(0px at 540px 950px)' }, { clipPath: 'circle(1700px at 540px 950px)', duration: .26, ease: 'power2.in' }, 43.2);
-  enfoca('#t11', 43.32); tl.fromTo('#ficha', { y: 70, opacity: 0 }, { y: 0, opacity: 1, duration: .3, ease: 'expo.out' }, 43.34); escribe('#ordenes', 43.65, .75);
-  tl.to('#memoria-s', { x: -1080, filter: 'blur(14px)', duration: .15, ease: 'power3.in' }, 45.46);
+  /* ═════ 16 · 38,4–40,8 s: comandos ═════ */
+  golpea('#t-cmd', 38.4); tl.fromTo('#cmd', { y: 1100, rotationX: 34, transformPerspective: 1500 }, { y: 0, rotationX: 0, duration: .46, ease: 'expo.out' }, 38.42);
+  pon(38.66, 1170, 1560); va(38.68, 39.18, 850, 1082, 'power3.out'); clic(39.3, '#ejecutar'); va(39.44, 39.8, 1190, 1480, 'power2.in'); esconde('#tu', 39.85);
+  oculta('#cmd-ok'); tl.fromTo('#cmd-ok', { opacity: 0, y: 60, scale: .92 }, { opacity: 1, y: 0, scale: 1, duration: .32, ease: 'back.out(1.5)', immediateRender: false }, 39.6); saleIzq('#terminal-s', 40.66);
 
-  /* ═════ 9 · 45,6–50,4 s: una cosa por golpe ═════ */
-  { const LISTA = [['i-cara', 'Elige su personalidad'], ['i-doc', 'Lee archivos y código'], ['i-term', 'Ejecuta comandos'], ['', 'Español e inglés'], ['i-baja', 'Exporta a PDF'], ['i-tema', 'Claro u oscuro']];
-    for (const capa of ['#ad-o', '#ad-c']) LISTA.forEach(([dibujo, texto], i) => { const f = document.createElement('div'), ic = document.createElement('i'); f.className = `fila-ad f${i}`; f.style.top = `${452 + i * 140}px`;
-      if (dibujo) ic.innerHTML = `<svg class="ico"><use href="#${dibujo}"/></svg>`; else ic.textContent = 'ñ'; f.append(ic, trozo(texto, 'tx')); $(capa).append(f); });
-    LISTA.forEach((_, i) => { const t = 46.2 + i * .6, f = `#ad-o .f${i}`;
-      tl.fromTo(`${f} .tx`, { opacity: 0, x: -60, filter: 'blur(8px)' }, { opacity: 1, x: 0, filter: 'blur(0px)', duration: .22, ease: 'power3.out' }, t);
-      tl.fromTo(`${f} i`, { opacity: 0, scale: .4, backgroundColor: '#d9c59b', color: '#0b0b0d' }, { opacity: 1, scale: 1, duration: .28, ease: 'back.out(1.7)' }, t);
-      if (i < 5) tl.to(`${f} i`, { backgroundColor: '#1f1f25', color: '#d9c59b', duration: .2 }, t + .6); }); }
-  tl.fromTo('#ademas-s', { x: 760, filter: 'blur(14px)' }, { x: 0, filter: 'blur(0px)', duration: .28, ease: 'power4.out' }, 45.6);
-  tl.fromTo('#ad-c', { clipPath: 'circle(0px at 186px 1208px)' }, { clipPath: 'circle(1540px at 186px 1208px)', duration: .42, ease: 'power2.in' }, 49.34);
-  tl.to('#ademas-s', { y: -1920, filter: 'blur(16px)', duration: .16, ease: 'power3.in' }, 50.28);
+  /* ═════ 17-18 · 40,8–45,6 s: preguntar ═════ */
+  gsap.set('#comp1', { y: 820 }); oculta(['#escrito1', '.accion']);
+  golpea('#t3', 40.8); tl.fromTo('#b1', { opacity: 0, y: 160, scale: .94 }, { opacity: 1, y: 0, scale: 1, duration: .34, ease: 'power3.out' }, 40.9); dice('#r1', 41.25, .055);
+  tl.to($$('#r1 .p').at(-1), { color: '#d9c59b', duration: .2 }, 41.9);
+  [0, 1, 2].forEach(i => tl.fromTo(`#ac${i}`, { opacity: 0, y: 40, scale: .9 }, { opacity: 1, y: 0, scale: 1, duration: .26, ease: 'back.out(1.6)', immediateRender: false }, 41.85 + i * .15));
+  sale(['#b1', '#r1', '#ac0', '#ac1', '#ac2'], 43.05);
+  ['#q1', '#q2', '#q3', '#q4', '#q5'].forEach((q, i) => tl.fromTo(q, { opacity: 0, x: 150, scale: .88, transformOrigin: '100% 60%' }, { opacity: 1, x: 0, scale: 1, duration: .3, ease: 'back.out(1.35)' }, 43.2 + i * .3));
 
-  /* ═════ 10 · 50,4–52,8 s ═════ */
-  tl.fromTo('#aparatos-s', { y: 1920, filter: 'blur(16px)' }, { y: 0, filter: 'blur(0px)', duration: .36, ease: 'power4.out' }, 50.4);
-  palabras('#t12'); tl.fromTo('#tel', { x: 430 }, { x: 0, duration: .5, ease: 'expo.out' }, 50.56);
-  escribe('#lin-pc', 50.95, .75); escribe('#lin-tel', 50.95, .75);
-  tl.fromTo('#pozo', { opacity: 0, clipPath: 'inset(814px 70px 444px 694px round 50px)' }, { opacity: 1, clipPath: 'inset(814px 70px 444px 694px round 50px)', duration: .08 }, 52.28).to('#pozo', { clipPath: 'inset(0px 0px 0px 0px round 0px)', duration: .42, ease: 'power3.in' }, 52.36);
+  /* ═════ 19-20 · 45,6–50,4 s: la foto ═════ */
+  { const g = $('#hojas'), NS = 'http://www.w3.org/2000/svg', verde = ['#2f6b41', '#3f8250', '#57995f', '#6faa6c'], amarillo = ['#d8ad2f', '#e6c558', '#c99a2b'];
+    const plan = [[-96, .74, 1], [94, .78, 1], [-74, .98, 0], [73, 1.02, 0], [-52, 1.16, 0], [50, 1.12, 1], [-31, 1.3, 0], [30, 1.34, 0], [-11, 1.42, 1], [11, 1.5, 0], [-62, .66, 1], [62, .7, 0], [0, 1.18, 0]];
+    plan.forEach(([giro, largo, seca], i) => { const color = seca ? amarillo[i % 3] : verde[i % 4], h = document.createElementNS(NS, 'g'), d = document.createElementNS(NS, 'g');
+      h.setAttribute('transform', `translate(${giro * .5} 0) rotate(${giro}) scale(${largo})`); d.setAttribute('class', 'hoja');
+      d.innerHTML = `<path d="M0 8C74-70 92-216 0-388C-92-216-74-70 0 8Z" fill="${color}"/><path d="M0 8C74-70 92-216 0-388Z" fill="#000" opacity=".09"/><path d="M0 0V-350" stroke="#fff" stroke-opacity=".32" stroke-width="5" fill="none"/>${seca ? '<ellipse cx="-20" cy="-250" rx="13" ry="21" fill="#9a6a1d" opacity=".55"/><ellipse cx="22" cy="-150" rx="10" ry="16" fill="#9a6a1d" opacity=".5"/>' : ''}`;
+      h.append(d); g.append(h); });
+    $$('.hoja').forEach((h, i) => tl.fromTo(h, { attr: { transform: `rotate(${i % 2 ? 9 : -9})` } }, { attr: { transform: 'rotate(0)' }, duration: .95, ease: 'elastic.out(1, 0.55)' }, 45.6 + i * .012)); }
+  oculta(['#destello', '#t4b']);
+  tl.fromTo('#per-a', { yPercent: 0 }, { yPercent: -101, duration: .16, ease: 'power3.in' }, 45.6); tl.fromTo('#per-b', { yPercent: 0 }, { yPercent: 101, duration: .16, ease: 'power3.in' }, 45.6);
+  barre('#t4a', 45.74); palabras('#t4b');
+  tl.fromTo('#visor', { opacity: 0, scale: 1.12, transformOrigin: '50% 57%' }, { opacity: 1, scale: 1, duration: .34, ease: 'expo.out' }, 45.9);
+  tl.set('#destello', { opacity: .95 }, 46.8).to('#destello', { opacity: 0, duration: .3, ease: 'power2.out' }, 46.84); esconde('#visor', 46.8);
+  tl.fromTo('#f-foto', { x: 0, y: 0, scale: 1, clipPath: 'inset(0px 0px 0px 0px round 0px)' }, { x: 532, y: 304, scale: .4222, clipPath: 'inset(710px 90px 310px 90px round 90px)', duration: .56, ease: 'power3.inOut' }, 46.96);
+  tl.fromTo('#comp3', { y: 520 }, { y: 0, duration: .5, ease: 'expo.out' }, 47.16);
+  cambia('#t4a', '#t4b', 47.26);
+  tl.fromTo('#b2', { opacity: 0, x: 120 }, { opacity: 1, x: 0, duration: .3, ease: 'power3.out' }, 47.42); dice('#r2', 47.7, .055);
+  tl.to($$('#r2 .p')[2], { color: '#d9c59b', duration: .2 }, 48.45);
+  tl.to('#retrato-s', { opacity: 0, filter: 'blur(10px)', duration: .13, ease: 'power2.in' }, 50.27);
 
-  /* ═════ 11 · 52,8–58,8 s ═════ */
-  tl.fromTo('#x-icono', { opacity: 0, scale: .3, rotation: -90 }, { opacity: 1, scale: 1, rotation: 0, duration: .6, ease: 'expo.out' }, 52.8);
-  { const l = letras('#x-marca', 'l'); l.at(-1).classList.add('mas'); tl.fromTo(l, { opacity: 0, filter: 'blur(16px)' }, { opacity: 1, filter: 'blur(0px)', duration: .3, stagger: .04, ease: 'power2.out' }, 52.9); }
-  dice('#x-gratis', 53.45, .06); dice('#x-sin', 53.9, .05);
-  tl.fromTo('#x-boton', { opacity: 0, scale: .82 }, { opacity: 1, scale: 1, duration: .34, ease: 'back.out(1.5)' }, 53.85);
-  pon(54.1, 1170, 1600); va(54.14, 54.8, 800, 1150, 'power3.out'); clic(55.2, '#x-boton'); va(55.4, 55.82, 1190, 1520, 'power2.in');
-  tl.fromTo('#x-nota', { opacity: 0 }, { opacity: 1, duration: .3 }, 54.4);
-  tl.set('#x-nota', { opacity: 1 }, 58.76);
+  /* ═════ 21 · 50,4–52,8 s: háblale ═════ */
+  { const o = $('#onda'), n = 34; for (let i = 0; i < n; i++) { const b = document.createElement('i'); o.append(b); const alto = .2 + .8 * Math.sin(Math.PI * (i + 1) / (n + 1)), k = Array.from({ length: 19 }, () => +(.05 + alto * (.1 + .85 * azar())).toFixed(3)); k[0] = .035; gsap.set(b, { scaleY: .035 }); tl.to(b, { keyframes: { scaleY: k, easeEach: 'sine.inOut' }, duration: 1.8, ease: 'none' }, 50.87); } }
+  oculta(['#mic-on', '#escuchando']);
+  enfoca('#t5', 50.42); tl.fromTo('#comp2', { opacity: 0, scale: .92 }, { opacity: 1, scale: 1, duration: .26, ease: 'power3.out' }, 50.4); tl.fromTo('#onda', { opacity: 0 }, { opacity: 1, duration: .2 }, 50.5);
+  pon(50.4, 1160, 1240); va(50.4, 50.78, 812, 728, 'power3.out'); clic(50.85); va(51.05, 51.45, 1170, 1130, 'power2.in');
+  tl.fromTo('#mic-on', { opacity: 0, scale: .4 }, { opacity: 1, scale: 1, duration: .24, ease: 'back.out(1.6)' }, 50.87); tl.set('#mic-a', { color: '#0b0b0d' }, 50.89); ve('#escuchando', 50.89);
+  dice('#dicho', 51.07, .12); saleIzq('#voz-s', 52.67);
 
+  /* ═════ 22 · 52,8–55,2 s: y te contesta en voz alta ═════ */
+  entraDer('#lectura-s', 52.8); palabras('#t-lec');
+  tl.fromTo(palabras('#lec-texto'), { color: '#5d5d68' }, { color: '#ffffff', duration: .12, stagger: .2 }, 53.2);
+  tl.fromTo('#altavoz', { scale: .5 }, { scale: 1, duration: .34, ease: 'back.out(1.8)' }, 52.95);
+  { const o = $('#onda2'); for (let i = 0; i < 30; i++) { const x = 12 + i * 31.2, lejos = Math.abs(x + 70 - 540); if (lejos < 132) continue; const b = document.createElement('i'); b.style.left = `${x}px`; o.append(b); const alto = Math.max(.12, 1.05 - lejos / 520), k = Array.from({ length: 15 }, () => +(.05 + alto * (.12 + .86 * azar())).toFixed(3)); k[0] = .04; gsap.set(b, { scaleY: .04 }); tl.to(b, { keyframes: { scaleY: k, easeEach: 'sine.inOut' }, duration: 1.7, ease: 'none' }, 53.1 + lejos / 2600); } }
+  saleArriba('#lectura-s', 55.05);
+
+  /* ═════ 23 · 55,2–57,6 s: archivos, o buscar en internet cuando esté publicado ═════ */
+  if ($('#archivos')) {
+    entraAbajo('#archivos-s', 55.2); palabras('#t-arc'); [0, 1, 2].forEach(i => tl.fromTo(`#ar${i}`, { opacity: 0, y: -260, rotation: [-14, 6, 13][i] }, { opacity: 1, y: 0, rotation: 0, duration: .36, ease: 'back.out(1.5)' }, 55.4 + i * .15));
+    tl.fromTo('#b-arc', { opacity: 0, x: 120 }, { opacity: 1, x: 0, duration: .28, ease: 'power3.out' }, 56.1); dice('#r-arc', 56.4, .07); tl.to('#archivos-s', { opacity: 0, filter: 'blur(10px)', duration: .13, ease: 'power2.in' }, 57.46);
+  }
+  if ($('#internet')) {
+    entraAbajo('#internet-s', 55.2); palabras('#t-web'); tl.fromTo('#w-pil', { backgroundColor: '#1f1f25', color: '#ececf1' }, { backgroundColor: '#d9c59b', color: '#0b0b0d', duration: .14 }, 55.65); salta('#w-pil', 55.45);
+    [0, 1, 2].forEach(i => tl.fromTo(`#w${i}`, { opacity: 0, x: 130 }, { opacity: 1, x: 0, duration: .28, ease: 'power3.out' }, 55.8 + i * .15)); dice('#r-web', 56.4, .06); tl.to('#internet-s', { opacity: 0, filter: 'blur(10px)', duration: .13, ease: 'power2.in' }, 57.46);
+  }
+
+  /* ═════ 24-25 · 57,6–62,4 s: los agentes ═════ */
+  golpea('#t-ag', 57.6);
+  [58.05, 58.5, 59.25].forEach((t, i) => { tl.fromTo(`#ag${i}`, { opacity: 0, x: i % 2 ? 260 : -260, rotationY: i % 2 ? -46 : 46, transformPerspective: 1400, filter: 'blur(8px)' }, { opacity: 1, x: 0, rotationY: 0, filter: 'blur(0px)', duration: .42, ease: 'expo.out' }, t); });
+  [60, 60.45, 60.9].forEach((t, i) => { tl.to(`#ag${i}`, { borderColor: '#d9c59b', scale: 1.03, duration: .1, ease: 'power2.out' }, t).to(`#ag${i}`, { scale: 1, duration: .24, ease: 'power2.out' }, t + .1); tl.to(`#ag${i} i`, { backgroundColor: '#d9c59b', color: '#0b0b0d', duration: .12 }, t); });
+  dice('#ag-nota', 60.6, .07); saleArriba('#agentes-s', 62.25);
+
+  /* ═════ 26-27 · 62,4–67,2 s: los papeles ═════ */
+  entraAbajo('#papeles-s', 62.4); palabras('#t-pa');
+  { const n = $$('.papel').length; $$('.papel').forEach((p, i) => gsap.set(p, { opacity: i ? Math.max(.08, .34 - (i - 1) * .13) : 1, scale: i ? .82 : 1 }));
+    for (let k = 1; k < n; k++) { const t = 62.4 + k * .6; tl.to('#pa-rollo', { y: -156 * k, duration: .22, ease: 'back.out(1.6)' }, t); for (let i = 0; i < n; i++) { const d = Math.abs(i - k); tl.to(`#pa${i}`, { opacity: d ? Math.max(.08, .34 - (d - 1) * .13) : 1, scale: d ? .82 : 1, duration: .18 }, t); } } }
+  saleIzq('#papeles-s', 67.05);
+
+  /* ═════ 28-30 · 67,2–74,4 s: tu privacidad ═════ */
+  golpea('#t9', 67.2); tl.fromTo('#b4', { clipPath: 'inset(0% 0% 0% 0%)' }, { clipPath: 'inset(0% 0% 0% 100%)', duration: .44, ease: 'power2.inOut' }, 68.85);
+  tl.fromTo('#aviso', { opacity: 0, y: 60 }, { opacity: 1, y: 0, duration: .32, ease: 'expo.out' }, 67.65);
+  tl.fromTo('#candado-s', { clipPath: 'inset(100% 0% 0% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: .2, ease: 'power3.out' }, 69.6);
+  palabras('#t10'); tl.fromTo('#grillete', { y: -66, rotation: -16, svgOrigin: '308 210' }, { y: 0, rotation: 0, duration: .16, ease: 'power4.in' }, 70.64);
+  tl.to('#cuerpo', { keyframes: { y: [0, 14, -5, 0] }, duration: .26, ease: 'none' }, 70.8); tl.fromTo('#fila-chat', { opacity: 0, scale: .9 }, { opacity: 1, scale: 1, duration: .26, ease: 'back.out(1.5)' }, 70);
+  tl.fromTo('#fila-chat span', { opacity: 0, scale: .6 }, { opacity: 1, scale: 1, duration: .24, ease: 'back.out(1.7)' }, 70.82);
+  tl.fromTo('#memoria-s', { clipPath: 'circle(0px at 540px 950px)' }, { clipPath: 'circle(1700px at 540px 950px)', duration: .26, ease: 'power2.in' }, 72);
+  enfoca('#t11', 72.12); tl.fromTo('#ficha', { y: 70, opacity: 0 }, { y: 0, opacity: 1, duration: .3, ease: 'expo.out' }, 72.14); escribe('#ordenes', 72.45, .75);
+  saleArriba('#memoria-s', 74.26);
+
+  /* ═════ 31 · 74,4–76,8 s: los aparatos, con el redoble ═════ */
+  entraAbajo('#aparatos-s', 74.4); palabras('#t12'); tl.fromTo('#tel', { x: 430 }, { x: 0, duration: .5, ease: 'expo.out' }, 74.56);
+  escribe('#lin-pc', 74.9, .7); escribe('#lin-tel', 74.9, .7);
+  tl.fromTo('#pozo', { opacity: 0, clipPath: 'inset(814px 70px 444px 694px round 50px)' }, { opacity: 1, clipPath: 'inset(814px 70px 444px 694px round 50px)', duration: .08 }, 76.28).to('#pozo', { clipPath: 'inset(0px 0px 0px 0px round 0px)', duration: .42, ease: 'power3.in' }, 76.36);
+
+  /* ═════ 32-37 · 76,8–91,2 s: SEGUNDA EXPLOSIÓN, todo lo demás ═════ */
+  golpea('#t-m1', 76.8); for (let i = 0; i < 8; i++) fila(`#muro1 .m${i}`, 77.1 + i * .3); saleIzq('#muro1-s', 81.45);
+  entraDer('#muro2-s', 81.6); palabras('#t-m2'); for (let i = 0; i < 8; i++) { tl.fromTo(`#muro2 .p${i}`, { opacity: 0, scale: .72, rotationY: i % 2 ? 68 : -68, transformPerspective: 1200, transformOrigin: i % 2 ? '0% 50%' : '100% 50%' }, { opacity: 1, scale: 1, rotationY: 0, duration: .4, ease: 'back.out(1.25)' }, 81.9 + i * .3); tl.fromTo(`#muro2 .p${i} i`, { backgroundColor: '#d9c59b', color: '#0b0b0d' }, { backgroundColor: '#1f1f25', color: '#d9c59b', duration: .3 }, 82.2 + i * .3); } saleArriba('#muro2-s', 86.24);
+  entraAbajo('#muro3-s', 86.4); palabras('#t-m3'); fila('#m3-o .m0', 86.7); tl.fromTo('#m3-c', { clipPath: 'circle(0px at 167px 479px)' }, { clipPath: 'circle(1800px at 167px 479px)', duration: .4, ease: 'power2.in' }, 86.86);
+  for (let i = 1; i < 8; i++) fila(`#m3-c .m${i}`, 87.15 + (i - 1) * .3);
+  // Cada opción se enseña a sí misma
+  tl.to('#m3-c .m2 .tx', { scale: 1.2, transformOrigin: '0% 50%', duration: .2, ease: 'back.out(2)' }, 89.4).to('#m3-c .m2 .tx', { scale: 1, duration: .26 }, 90);
+  tl.to('#m3-c .m4', { backgroundColor: '#000000', color: '#ffe500', borderRadius: 30, duration: .1 }, 89.7).to('#m3-c .m4', { backgroundColor: 'rgba(0,0,0,0)', color: '#18181b', duration: .2 }, 90.45);
+  pon(89.55, 1170, 1240); va(89.56, 89.95, 720, 1030, 'power3.out'); tl.to(R, { scale: 2.3, transformOrigin: '6px 6px', duration: .24, ease: 'back.out(1.7)' }, 90).to(R, { scale: 1, duration: .2 }, 90.55); va(90.65, 91, 1190, 1300, 'power2.in');
+  tl.to('#muro3-s', { opacity: 0, filter: 'blur(12px)', duration: .14, ease: 'power2.in' }, 91.05);
+
+  /* ═════ 38 · 91,2–93,6 s: los créditos ═════ */
+  golpea('#t-cr', 91.2); tl.fromTo('#cr-aro', { attr: { 'stroke-dashoffset': 1571 } }, { attr: { 'stroke-dashoffset': 0 }, duration: 1.05, ease: 'power2.inOut' }, 91.35);
+  oculta('#cr-num span'); ve('#cr0', 91.2); for (let i = 1; i < 11; i++) { const t = 91.45 + i * .088; esconde(`#cr${i - 1}`, t); ve(`#cr${i}`, t); } tl.to('#cr10', { scale: 1.12, duration: .09 }, 92.4).to('#cr10', { scale: 1, duration: .24, ease: 'power2.out' }, 92.5);
+  tl.fromTo('#cr-sub', { opacity: 0 }, { opacity: 1, duration: .2 }, 91.5); tl.fromTo('#cr-pie', { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: .3, ease: 'expo.out' }, 92.4);
+
+  /* ═════ 39-42 · 93,6–103,2 s: los planes, uno por compás ═════ */
+  tl.to('#creditos-s', { opacity: 0, filter: 'blur(12px)', duration: .14, ease: 'power2.in' }, 93.47); golpea('#t-pl', 93.6);
+  [['#pl-free', 93.75, 2], ['#pl-ult', 96, 3], ['#pl-max', 98.4, 3]].forEach(([p, t, n], k) => {
+    tl.fromTo(p, { opacity: 0, y: 260, rotationX: -52, transformPerspective: 1500, transformOrigin: '50% 0%' }, { opacity: 1, y: 0, rotationX: 0, duration: .55, ease: 'expo.out' }, t);
+    tl.fromTo(`${p} .precio`, { opacity: 0, scale: .5, transformOrigin: '100% 50%' }, { opacity: 1, scale: 1, duration: .32, ease: 'back.out(1.8)' }, t + .3);
+    for (let i = 0; i < n; i++) tl.fromTo(`${p} .q${i}`, { opacity: 0, x: -46 }, { opacity: 1, x: 0, duration: .24, ease: 'power3.out' }, t + .45 + i * .3);
+    if (k) { tl.to(p, { borderColor: '#d9c59b', duration: .14 }, t); if (k === 1) tl.to(p, { borderColor: 'rgba(255,255,255,.14)', duration: .3 }, 98.4); }
+  });
+  // Con los tres a la vista, cada uno responde a un golpe
+  ['#pl-free', '#pl-ult', '#pl-max'].forEach((p, k) => tl.to(p, { scale: 1.035, duration: .09, ease: 'power2.out' }, 100.8 + k * .6).to(p, { scale: 1, duration: .26, ease: 'power2.out' }, 100.9 + k * .6));
+  saleIzq('#planes-s', 103.05);
+
+  /* ═════ 43 · 103,2–105,6 s: el repaso, a golpe de redoble ═════ */
+  { const cortes = [0, .3, .6, .9, 1.2, 1.35, 1.5, 1.65, 1.8, 1.95, 2.1, 2.25]; cortes.forEach((r, i) => { const t = 103.2 + r; tl.set('#rep', { backgroundPosition: `${-(i % 4) * 1080}px ${-Math.floor(i / 4) * 1920}px` }, t); tl.fromTo('#rep', { scale: 1.09 }, { scale: 1, duration: i < 4 ? .26 : .13, ease: 'power2.out', immediateRender: false }, t); }); }
+
+  /* ═════ 44 · 105,6–111,6 s: el cierre ═════ */
+  const F = 105.6;
+  tl.fromTo('#x-icono', { opacity: 0, scale: .3, rotation: -90 }, { opacity: 1, scale: 1, rotation: 0, duration: .6, ease: 'expo.out' }, F);
+  { const l = letras('#x-marca', 'l'); l.at(-1).classList.add('mas'); tl.fromTo(l, { opacity: 0, filter: 'blur(16px)' }, { opacity: 1, filter: 'blur(0px)', duration: .3, stagger: .04, ease: 'power2.out' }, F + .06); }
+  dice('#x-gratis', F + .65, .06); dice('#x-sin', F + 1.1, .05);
+  tl.fromTo('#x-boton', { opacity: 0, scale: .82 }, { opacity: 1, scale: 1, duration: .34, ease: 'back.out(1.5)' }, F + 1.05);
+  pon(F + 1.3, 1170, 1600); va(F + 1.34, F + 2, 800, 1150, 'power3.out'); clic(F + 2.4, '#x-boton'); va(F + 2.6, F + 3.02, 1190, 1520, 'power2.in');
+  tl.fromTo('#x-nota', { opacity: 0 }, { opacity: 1, duration: .3 }, F + 1.6);
+  tl.set('#x-nota', { opacity: 1 }, F + 5.96);
+
+  /* ═════ El golpe de cada explosión: fogonazo y onda ═════ */
+  for (const [t, y, f] of [[28.8, 0, .7], [76.8, 0, .55], [F, -300, .5]]) { tl.fromTo('#fogonazo', { opacity: f }, { opacity: 0, duration: .34, ease: 'power2.out', immediateRender: false }, t); tl.fromTo('#anillo', { opacity: .95, scale: .25, y }, { opacity: 0, scale: 5.2, y, duration: .85, ease: 'power2.out', immediateRender: false }, t); }
   window.__timelines = window.__timelines || {}; window.__timelines['main'] = tl;
 })();
 </script>
