@@ -256,7 +256,7 @@
   .pieza { position: absolute; width: 410px; height: 212px; border-radius: 36px; background: var(--panel); border: 2px solid var(--raya); }
   .pieza i { position: absolute; left: 24px; top: 22px; width: 68px; height: 68px; border-radius: 20px; }
   .pieza i .ico { font-size: 40px; }
-  .pieza b { position: absolute; left: 26px; right: 14px; bottom: 18px; font-size: 40px; line-height: 1.1; letter-spacing: -.025em; color: #fff; }
+  .pieza b { position: absolute; left: 26px; right: 14px; bottom: 18px; font-size: 38px; line-height: 1.1; letter-spacing: -.025em; color: #fff; }
 
   /* ── Créditos ── */
   #cr-num { left: 0; width: 1080px; top: 760px; height: 200px; text-align: center; }
@@ -577,7 +577,7 @@ y corto</div></div>
   <section id="muro3" class="clip esc negra" data-start="86.23" data-duration="5.47" data-track-index="1"><div class="s" id="muro3-s"><div class="a lleno" id="m3-o" style="background:#0b0b0d"><h2 class="tit" id="t-m3">A tu manera</h2><div class="fila-m m0" style="top:430px"><i><svg class="ico"><use href="#i-tema"/></svg></i><span class="tx">Claro u oscuro</span></div></div><div class="a lleno claro-m" id="m3-c"><h2 class="tit oscuro">A tu manera</h2><div class="fila-m m0" style="top:430px"><i><svg class="ico"><use href="#i-tema"/></svg></i><span class="tx">Claro u oscuro</span></div><div class="fila-m m1" style="top:542px"><i>ñ</i><span class="tx">Español e inglés</span></div><div class="fila-m m2" style="top:654px"><i>Aa</i><span class="tx">Tamaño del texto</span></div><div class="fila-m m3" style="top:766px"><i style="font-family:Lexend,sans-serif;font-weight:700">Ab</i><span class="tx" style="font-family:Lexend,sans-serif">Letra para dislexia</span></div><div class="fila-m m4" style="top:878px"><i><svg class="ico"><use href="#i-contraste"/></svg></i><span class="tx">Alto contraste</span></div><div class="fila-m m5" style="top:990px"><i><svg class="ico"><use href="#i-cursor"/></svg></i><span class="tx">Cursor grande</span></div><div class="fila-m m6" style="top:1102px"><i><svg class="ico"><use href="#i-lineas"/></svg></i><span class="tx">Vista compacta</span></div><div class="fila-m m7" style="top:1214px"><i><svg class="ico"><use href="#i-ojo"/></svg></i><span class="tx">Borrado automático</span></div></div></div></section>
 
   <!-- 91,2–93,6 s: créditos -->
-  <section id="creditos" class="clip esc negra" data-start="91.2" data-duration="2.72" data-track-index="0"><div class="s" id="creditos-s">
+  <section id="creditos" class="clip esc negra" data-start="91.03" data-duration="2.89" data-track-index="0"><div class="s" id="creditos-s">
     <h2 class="tit" id="t-cr">Créditos|cada 4 horas</h2>
     <svg class="a" style="left:260px;top:590px" width="560" height="560" viewBox="0 0 560 560" aria-hidden="true"><circle cx="280" cy="280" r="250" fill="none" stroke="#1f1f25" stroke-width="36"/><circle id="cr-aro" cx="280" cy="280" r="250" fill="none" stroke="#d9c59b" stroke-width="36" stroke-linecap="round" stroke-dasharray="1571 1571" transform="rotate(-90 280 280)"/></svg>
     <div id="cr-num" class="a" data-layout-ignore><span id="cr0">0</span><span id="cr1">50</span><span id="cr2">100</span><span id="cr3">150</span><span id="cr4">200</span><span id="cr5">250</span><span id="cr6">300</span><span id="cr7">350</span><span id="cr8">400</span><span id="cr9">450</span><span id="cr10">500</span></div>
@@ -829,7 +829,7 @@ y corto</div></div>
 
   /* ═════ 23 · 55,2–57,6 s: archivos, o buscar en internet cuando esté publicado ═════ */
   if ($('#archivos')) {
-    palabras('#t-arc'); [0, 1, 2].forEach(i => tl.fromTo(`#ar${i}`, { opacity: 0, y: -260, rotation: [-14, 6, 13][i] }, { opacity: 1, y: 0, rotation: 0, duration: .36, ease: 'back.out(1.5)' }, 55.35 + i * .15));
+    palabras('#t-arc'); [0, 1, 2].forEach(i => tl.fromTo(`#ar${i}`, { opacity: 0, y: 260, rotation: [-14, 6, 13][i] }, { opacity: 1, y: 0, rotation: 0, duration: .36, ease: 'back.out(1.5)' }, 55.35 + i * .15));
     tl.fromTo('#b-arc', { opacity: 0, x: 120 }, { opacity: 1, x: 0, duration: .28, ease: 'power3.out' }, 55.85); dice('#r-arc', 56.1, .05);
   }
   if ($('#internet')) {
@@ -875,11 +875,11 @@ y corto</div></div>
   tl.to('#m3-c .m4', { backgroundColor: '#000000', color: '#ffe500', borderRadius: 30, duration: .1 }, 89.7).to('#m3-c .m4', { backgroundColor: 'rgba(0,0,0,0)', color: '#18181b', duration: .2 }, 90.45); tl.to('#m3-c .m4 i', { backgroundColor: '#ffe500', color: '#000000', duration: .1 }, 89.7).to('#m3-c .m4 i', { backgroundColor: '#ffffff', color: '#18181b', duration: .2 }, 90.45);
   pon(89.55, 1170, 1240); va(89.56, 89.95, 720, 1030, 'power3.out'); tl.to(R, { scale: 2.3, transformOrigin: '6px 6px', duration: .24, ease: 'back.out(1.7)' }, 90).to(R, { scale: 1, duration: .2 }, 90.55); va(90.65, 91, 1190, 1300, 'power2.in');
   // Los créditos se abren desde su propio círculo
-  tl.fromTo('#creditos-s', { clipPath: 'circle(0px at 540px 870px)' }, { clipPath: 'circle(1500px at 540px 870px)', duration: .4, ease: 'power2.in' }, 91.2);
+  tl.fromTo('#creditos-s', { clipPath: 'circle(0px at 540px 870px)' }, { clipPath: 'circle(1500px at 540px 870px)', duration: .46, ease: 'power2.inOut' }, 91.05);
 
   /* ═════ 38 · 91,2–93,6 s: los créditos ═════ */
   palabras('#t-cr'); tl.fromTo('#cr-aro', { attr: { 'stroke-dashoffset': 1571 } }, { attr: { 'stroke-dashoffset': 0 }, duration: 1.05, ease: 'power2.inOut' }, 91.35);
-  oculta('#cr-num span'); ve('#cr0', 91.2); for (let i = 1; i < 11; i++) { const t = 91.45 + i * .088; esconde(`#cr${i - 1}`, t); ve(`#cr${i}`, t); } tl.to('#cr10', { scale: 1.12, duration: .09 }, 92.4).to('#cr10', { scale: 1, duration: .24, ease: 'power2.out' }, 92.5);
+  oculta('#cr-num span'); ve('#cr0', 91); for (let i = 1; i < 11; i++) { const t = 91.45 + i * .088; esconde(`#cr${i - 1}`, t); ve(`#cr${i}`, t); } tl.to('#cr10', { scale: 1.12, duration: .09 }, 92.4).to('#cr10', { scale: 1, duration: .24, ease: 'power2.out' }, 92.5);
   tl.fromTo('#cr-sub', { opacity: 0 }, { opacity: 1, duration: .2 }, 91.5); tl.fromTo('#cr-pie', { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: .3, ease: 'expo.out' }, 92.1);
 
   /* ═════ 39-42 · 93,6–103,2 s: los planes, uno por compás ═════ */
