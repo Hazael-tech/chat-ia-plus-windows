@@ -59,10 +59,14 @@ def gota(n, d=.9, brillo=1.0):
     for k in range(1, 11):
         if f * k < 11000: x += np.sin(2 * np.pi * f * k * (1 + .00035 * k * k) * t) * np.exp(-t * (3.0 + 2.2 * k / brillo)) / k ** .95
     return x * forma(len(t), .0025, .06) * .6
-def voz(n, d=.34):
+def voz(n, d=.34, cae=.3):
     # La que canta la melodía: dos sierras un poco desafinadas que se cierran rápido
     t = t_(d); x = np.stack([sierra(hz(n), d, -7, 8000, 24) + .6 * sierra(hz(n), d, 4, 8000, 24), sierra(hz(n), d, 7, 8000, 24) + .6 * sierra(hz(n), d, -4, 8000, 24)], 1)
-    m = np.exp(-t / .07)[:, None]; return (filtra(x, "lowpass", 5200) * m + filtra(x, "lowpass", 2100) * (1 - m)) * (forma(len(t), .004, .1) * np.exp(-t / .3))[:, None] * .5
+    m = np.exp(-t / .07)[:, None]; return (filtra(x, "lowpass", 5200) * m + filtra(x, "lowpass", 2100) * (1 - m)) * (forma(len(t), .004, .1) * np.exp(-t / cae))[:, None] * .5
+def choque(d=1.6, cae=.3):
+    # El platillo que marca los momentos grandes: es lo primero que se oye en un teléfono
+    t = t_(d); x = np.stack([filtra(ruido(d), "bandpass", [2800, 12500]) for _ in (0, 1)], 1)
+    return x * (np.exp(-t / cae) * .8 + np.exp(-t / .03) * .6)[:, None] * forma(len(t), .001, .2)[:, None] * .34
 def colchon(notas, d, corte, sube=.16, baja=.3):
     izq, der = np.zeros(int(d * SR)), np.zeros(int(d * SR))
     for n in notas:
@@ -125,6 +129,16 @@ for c, m in {13: ((0, 76), (3, 79), (6, 81), (8, 79), (11, 76), (14, 74)), 14: (
     for paso, n in m: t = 2.0 * c + paso * .125; pon(melodia, voz(n), t, .62); pon(gotas, gota(n, 1.0, 1.5), t, .55); pon(gotas, gota(n + 12, .7, 1.2), t, .24, .3)
 # La lista de «Y además»: una nota más alta por cada cosa que aparece
 for j, n in enumerate((72, 77, 81, 84, 88, 91)): t = 40.0 + j * .5; pon(melodia, voz(n, .42), t, .6 + .03 * j); pon(gotas, gota(n + 12, .9, 1.3), t, .34, (-.25, .25)[j % 2])
+# Los golpes grandes: acorde brillante y platillo. Los tres del medio, más cortos y con palmada
+for t, g in ((8.0, .62), (26.0, .5), (46.0, .72)):
+    pon(brillos, choque(), t, 1.0)
+    for n in en(t)[0]: pon(melodia, voz(n + 12, 1.5, .55), t, g * .62)
+for t in (35.0, 36.5, 38.0):
+    pon(brillos, choque(.7, .12), t, .8); pon(tambor, palma(), t, 1.0)
+    for n in en(t)[0]: pon(melodia, voz(n + 12, .55, .2), t, .42)
+for t in (35.75, 37.25, 38.75):
+    pon(tambor, palma(), t, .7)
+    for n in en(t)[0]: pon(melodia, voz(n + 12, .3, .12), t, .3)
 # El cierre: un acorde largo y unas gotas que se apagan
 pon(colch, colchon([48] + A["C"][0] + [79], 5.4, 3000, .012, 2.6), 46.0, 1.15); pon(graves, bajo(36, 2.4), 46.0, .95)
 for j, n in enumerate((84, 79, 76, 74, 72, 79, 76, 72, 67)): pon(gotas, gota(n, 1.8, 1.2), 46.5 + j * .375, .56 * .87 ** j, (-.35, .35)[j % 2])
@@ -143,8 +157,17 @@ for b in BOMBOS: i = int(b * SR); d = reloj[i:i + SR // 2] - b; aire[i:i + SR //
 aire = aire[:, None]
 graves = estante(filtra(graves, "highpass", 45), 105, -5.0, -1)
 tambor = estante(tambor, 90, -3.5, -1)
-musica = tambor * .9 + brillos * .82 + graves * .56 * aire + gotas * .92 * (.5 + .5 * aire) + melodia * .8 * (.6 + .4 * aire) + colch * .6 * aire + cortos * .74 * (.5 + .5 * aire) + lejos * .4 * (.4 + .6 * aire)
+musica = tambor * .9 + brillos * .82 + graves * .56 * aire + gotas * .92 * (.5 + .5 * aire) + melodia * .95 * (.6 + .4 * aire) + colch * .6 * aire + cortos * .74 * (.5 + .5 * aire) + lejos * .4 * (.4 + .6 * aire)
 musica = estante(estante(filtra(musica, "highpass", 38), 130, -2.5, -1), 3200, 2.5, 1)
+# Cuánto pesa cada parte, medido como lo oiría un teléfono: la página es lo más fuerte, después la lista y los golpes
+movil = lambda x: filtra(filtra(x, "highpass", 450), "lowpass", 12000)
+db = lambda x: 20 * np.log10(np.sqrt(np.mean(x ** 2)) + 1e-9)
+oido = movil(musica.mean(1)); parte = lambda a, b: db(oido[int(a * SR):int(b * SR)]); base = parte(10, 15.5)
+PARTES = [(0, 6, -.5), (6, 8, -9), (8, 10, .5), (10, 16, 0), (16, 22, .5), (22, 26, 1.5), (26, 35, 3.5), (35, 39.5, 2.5), (39.5, 43.5, 3), (43.5, 46, 2.5), (46, 51, 2)]
+curva = np.zeros(N + COLA)
+for a, b, quiero in PARTES: cambio = float(np.clip(quiero - (parte(a, min(b, a + 2) if a == 46 else b) - base), -7, 7)); curva[int(a * SR):(N + COLA if b == 51 else int(b * SR))] = cambio; print(f"parte {a:>4}-{b:<4} se ajusta {cambio:+.1f} dB")
+k = int(.03 * SR); curva = np.convolve(np.pad(curva, (k, k), mode="edge"), np.ones(k) / k, "same")[k:-k]
+musica *= 10 ** (curva / 20)[:, None]
 # Un hueco de silencio antes de los tres momentos grandes: lo que viene después pesa el doble
 for a, b in ((7.62, 7.99), (25.78, 25.99), (45.8, 45.99)): i, j = int(a * SR), int(b * SR); musica[i:j] *= np.linspace(1, .12, j - i)[:, None]
 musica = np.tanh(musica / np.abs(musica[:N]).max() * 2.0) / np.tanh(2.0)
@@ -156,8 +179,9 @@ def lee(nombre):
     return x / m, i
 HAY = {n: lee(n) for n in ("click", "click-soft", "key-press", "typing", "pop", "riser", "impact-bass-1", "impact-bass-2", "whoosh", "whoosh-short", "whoosh-cinematic")}
 def tono(x, r): i = np.arange(0, len(x) - 1, r); b = i.astype(int); f = (i - b)[:, None]; return x[b] * (1 - f) + x[b + 1] * f
-fx = pista()
+fx = pista(); lista = []
 def suena(nombre, t, g=.5, r=1.0, corta=None, al_pico=False):
+    lista.append((nombre, t))
     x, i = HAY[nombre]; i = int(np.argmax(np.abs(x).max(1))) if al_pico else i; x = tono(x, r) if r != 1 else x; i = int(i / r)
     if corta: x = x[:i + int(corta * SR)] * forma(len(x[:i + int(corta * SR)]), .001, .06)[:, None]
     pon(fx, x, t + 1 / 30 - i / SR, g)
@@ -199,10 +223,11 @@ mezcla = np.tanh(mezcla * 1.25) / np.tanh(1.25); mezcla *= .93 / np.abs(mezcla).
 wavfile.write(sys.argv[2], SR, (mezcla * 32767).astype(np.int16))
 
 # ── Lo que se puede medir sin oírlo ──
-db = lambda x: 20 * np.log10(np.sqrt(np.mean(x ** 2)) + 1e-9); mono = mezcla.mean(1); solo = musica[:N].mean(1) * .6
-movil = lambda x: filtra(filtra(x, "highpass", 450), "lowpass", 12000)
+mono = mezcla.mean(1); solo = musica[:N].mean(1) * .6
 bandas = [filtra(mono, "lowpass", 120, 4), filtra(mono, "bandpass", [120, 400], 4), filtra(mono, "bandpass", [400, 2500], 4), filtra(mono, "highpass", 2500, 4)]
 print(f"duración {len(mezcla) / SR:.2f} s  pico {np.abs(mezcla).max():.3f}  media {db(mono):.1f} dB  en un teléfono {db(movil(mono)):.1f} dB  ancho (lados/centro) {db(mezcla[:, 0] - mezcla[:, 1]) - db(mezcla.sum(1)):.1f} dB")
 tel, tel_m, tel_f = movil(mono), movil(solo), movil(fx.mean(1) * .62)
 print("seg   total  música  <120  120-400  400-2500  >2500 | teléfono: total  música  efectos")
+def compara(t): i = int((t + 1 / 30) * SR); j = i + int(.045 * SR); return db(tel_f[i:j]) - db(tel_m[i:j])
+print("efectos sobre la música, en un teléfono (dB): " + "  ".join(f"{n}@{t:g} {compara(t):+.0f}" for n, t in lista))
 for s in range(int(DUR)): i, j = s * SR, (s + 1) * SR; print(f"{s:2d}  {db(mono[i:j]):6.1f} {db(solo[i:j]):6.1f} " + " ".join(f"{db(b[i:j]):7.1f}" for b in bandas) + f" | {db(tel[i:j]):7.1f} {db(tel_m[i:j]):7.1f} {db(tel_f[i:j]):7.1f}")
