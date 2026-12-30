@@ -1,0 +1,77 @@
+# Fabrica el tráiler de Chat IA+ con HyperFrames (gratuito y abierto). Solo vive en la rama «trailer», que se borra al terminar.
+name: trailer
+on:
+  push:
+    branches: [trailer]
+permissions:
+  contents: write
+concurrency:
+  group: trailer
+  cancel-in-progress: true
+jobs:
+  video:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      HYPERFRAMES_NO_TELEMETRY: "1"
+      DO_NOT_TRACK: "1"
+      HF: hyperframes@0.10.82
+      EFECTOS: https://raw.githubusercontent.com/heygen-com/hyperframes/main/skills/media-use/audio/assets/sfx
+    steps:
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Montar el proyecto
+        run: |
+          set -euxo pipefail
+          git clone --quiet --depth 1 --branch trailer "https://github.com/$GITHUB_REPOSITORY" rama
+          mkdir -p p/assets/fonts sfx sale
+          cp rama/index.html p/index.html
+          cp rama/icono.png p/assets/icono.png
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg python3-numpy python3-scipy > /dev/null
+          npm pack --silent @fontsource-variable/bodoni-moda
+          mkdir letra && tar -xzf fontsource-variable-bodoni-moda-*.tgz -C letra
+          ls letra/package/files | tee sale/letras.txt
+          cp "$(ls letra/package/files/bodoni-moda-latin-full-normal.woff2 letra/package/files/bodoni-moda-latin-standard-normal.woff2 letra/package/files/bodoni-moda-latin-opsz-normal.woff2 letra/package/files/bodoni-moda-latin-wght-normal.woff2 2>/dev/null | head -1)" p/assets/fonts/bodoni-moda.woff2
+          for f in click click-soft key-press typing pop riser impact-bass-1 impact-bass-2 whoosh whoosh-short whoosh-cinematic; do
+            curl -fsSL "$EFECTOS/$f.mp3" -o "sfx/$f.mp3"
+            ffmpeg -y -loglevel error -i "sfx/$f.mp3" -ar 48000 -ac 2 -c:a pcm_s16le "sfx/$f.wav"
+          done
+          python3 rama/musica.py sfx mezcla-cruda.wav | tee sale/sonido.txt
+          ffmpeg -y -hide_banner -i mezcla-cruda.wav -af loudnorm=I=-14:TP=-1.2:LRA=11:print_format=summary -ar 48000 -c:a pcm_s16le p/assets/mezcla.wav 2>&1 | tail -14 >> sale/sonido.txt
+          ffmpeg -y -loglevel error -i p/assets/mezcla.wav -lavfi showspectrumpic=s=1400x520:legend=1:scale=log:fscale=log -frames:v 1 sale/sonido.png
+      - name: Revisar
+        working-directory: p
+        run: |
+          set +e
+          npx -y $HF doctor --json > ../sale/doctor.json 2>&1
+          npx -y $HF browser ensure > ../sale/navegador.txt 2>&1
+          npx -y $HF lint > ../sale/lint.txt 2>&1
+          npx -y $HF check --json > ../sale/check.json 2> ../sale/check-error.txt
+          exit 0
+      - name: Fabricar
+        working-directory: p
+        run: |
+          set -o pipefail
+          npx -y $HF render --quality ${{ contains(github.event.head_commit.message, 'FINAL') && 'delivery' || 'looks' }} -o ../crudo.mp4 2>&1 | tee ../sale/fabricar.txt | tail -40
+      - name: Hojas para revisar y copias para compartir
+        run: |
+          set -euxo pipefail
+          ffprobe -v error -show_entries format=duration,size,bit_rate:stream=codec_name,width,height,r_frame_rate,pix_fmt,channels -of default=nw=1 crudo.mp4 | tee sale/ficha.txt
+          # Una hoja cada 4,5 segundos: 15 cuadros por hoja, tres por segundo y pico
+          for h in 0 1 2 3 4 5 6 7 8 9; do
+            ffmpeg -y -loglevel error -ss "$(python3 -c "print($h*4.5)")" -t 4.5 -i crudo.mp4 -vf "fps=10/3,scale=300:-2,drawtext=text='%{pts\:flt\:$(python3 -c "print($h*4.5)")}':x=6:y=6:fontsize=22:fontcolor=white:box=1:boxcolor=black@0.7,tile=5x3:padding=4" -frames:v 1 -q:v 4 "sale/hoja-$h.jpg"
+          done
+          ffmpeg -y -loglevel error -i crudo.mp4 -c:v libx264 -preset slow -crf 18 -profile:v high -pix_fmt yuv420p -c:a aac -b:a 192k -movflags +faststart sale/Chat-IA-Plus-trailer.mp4
+          ffmpeg -y -loglevel error -i crudo.mp4 -vf scale=720:-2 -c:v libx264 -preset slow -crf 25 -maxrate 2300k -bufsize 4600k -pix_fmt yuv420p -c:a aac -b:a 128k -movflags +faststart sale/Chat-IA-Plus-trailer-WhatsApp.mp4
+          ls -l sale
+      - name: Guardar en la rama trailer-salida
+        if: always()
+        run: |
+          set -eux
+          mkdir -p fuera && cd fuera && git init -q -b trailer-salida
+          mkdir "v${{ github.run_number }}" && cp -r ../sale/. "v${{ github.run_number }}/"
+          git config user.name "github-actions[bot]" && git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A && git commit -q -m "Trailer, prueba ${{ github.run_number }}"
+          git push -q --force "https://x-access-token:${{ github.token }}@github.com/$GITHUB_REPOSITORY" trailer-salida
