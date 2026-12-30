@@ -1,0 +1,997 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1920, height=1080">
+<title>Chat IA+ · tráiler horizontal</title>
+<!-- Versión completa, horizontal. 111,6 s, 1080×1920, 30 fps, sin sonido: la canción (100 golpes por minuto) se une después en el PC. Los cambios caen en sus golpes. Todo va centrado en x=540. Guion en GUION.md. -->
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+<style>
+  @font-face { font-family: 'Bodoni Moda'; src: url('assets/fonts/bodoni-moda.woff2') format('woff2'); font-weight: 400 900; font-style: normal; }
+  :root { --negro: #0b0b0d; --panel: #141417; --panel2: #1f1f25; --raya: rgba(255,255,255,.14); --blanco: #ececf1; --gris: #a8a8b3; --champan: #d9c59b; --tinta: #18181b; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1080px; height: 1920px; overflow: hidden; background: #0b0b0d; }
+  #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; font-family: Inter, sans-serif; color: var(--blanco); }
+  .esc, .s, .lleno { position: absolute; inset: 0; }
+  .esc { overflow: hidden; }
+  .esc.negra { background: var(--negro); }
+  .a { position: absolute; }
+  svg { display: block; overflow: visible; }
+  .ico { width: 1em; height: 1em; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+
+  /* Bodoni con el dibujo de letra pequeña (opsz 18): los trazos finos aguantan en un teléfono y después de comprimir */
+  .tit, .marca, #n-se { font-family: 'Bodoni Moda', serif; font-variation-settings: 'opsz' 18; }
+  .tit { position: absolute; left: 60px; width: 960px; top: 276px; text-align: center; font-weight: 500; font-size: 112px; line-height: 1.04; letter-spacing: -.028em; color: #fff; }
+  .tit .p { display: inline-block; }
+  .tit.oscuro { color: var(--tinta); }
+  .c { opacity: 0; }
+  .marca { font-weight: 500; letter-spacing: -.03em; color: #fff; white-space: nowrap; }
+  .marca .mas { font-family: Inter, sans-serif; font-weight: 500; font-size: .8em; color: var(--champan); position: relative; top: -.06em; margin-left: .02em; }
+  .l { display: inline-block; white-space: pre; }
+
+  /* La caja de mensajes de la app */
+  .comp { position: absolute; left: 130px; width: 820px; height: 300px; border-radius: 44px; background: var(--panel); border: 2px solid rgba(255,255,255,.42); padding: 38px 40px; }
+  .comp .texto { font-size: 52px; line-height: 1.34; color: var(--blanco); position: relative; white-space: nowrap; }
+  .comp .marca-agua { position: absolute; left: 0; top: 0; color: #85858f; }
+  .comp .abajo { position: absolute; left: 40px; right: 40px; bottom: 32px; height: 56px; display: flex; align-items: center; gap: 28px; font-size: 32px; color: var(--blanco); white-space: nowrap; }
+  .comp .abajo .ico { font-size: 48px; flex: none; }
+  .comp .abajo .der { margin-left: auto; display: flex; align-items: center; gap: 38px; }
+  .comp .abajo em { font-style: normal; color: var(--gris); }
+  .flechita { display: inline-block; width: 0; height: 0; border: 8px solid transparent; border-top: 9px solid var(--gris); border-bottom: 0; margin-left: 12px; vertical-align: middle; }
+  .burbuja { position: absolute; right: 130px; background: var(--panel2); border-radius: 42px 42px 12px 42px; padding: 28px 40px; font-size: 50px; line-height: 1.32; color: var(--blanco); white-space: nowrap; }
+  .resp { position: absolute; left: 130px; width: 820px; font-size: 64px; line-height: 1.32; letter-spacing: -.012em; color: var(--blanco); }
+  .resp .p, .dicho .p { display: inline-block; }
+
+  /* ── 1 y 2 · El escritorio y la calculadora ── */
+  .azul { background: linear-gradient(168deg, #14386f 0%, #2a68ab 46%, #74aedd 100%); }
+  .tareas { left: 0; right: 0; bottom: 0; height: 104px; background: rgba(240,245,251,.93); display: flex; align-items: center; justify-content: center; gap: 30px; }
+  .tareas i { display: block; width: 54px; height: 54px; border-radius: 13px; }
+  #calc, #velo { left: 160px; top: 600px; width: 760px; height: 704px; border-radius: 24px; }
+  #calc { background: #f3f3f3; color: #1b1b1b; box-shadow: 0 44px 96px rgba(6,20,46,.42); overflow: hidden; }
+  #velo { background: rgba(8,18,40,.46); }
+  #calc .cab { position: absolute; left: 32px; top: 16px; font-size: 27px; color: #4b4b52; }
+  #calc .modo { position: absolute; left: 32px; top: 60px; font-size: 38px; font-weight: 700; display: flex; gap: 22px; align-items: center; }
+  #calc .modo i { width: 32px; height: 22px; border-top: 4px solid #1b1b1b; border-bottom: 4px solid #1b1b1b; position: relative; }
+  #calc .modo i::after { content: ''; position: absolute; left: 0; right: 0; top: 5px; height: 4px; background: #1b1b1b; }
+  .expr, .num { position: absolute; right: 34px; text-align: right; white-space: nowrap; }
+  .expr { top: 100px; font-size: 38px; color: #5f5f68; }
+  .num { top: 140px; font-size: 116px; line-height: 1.1; font-weight: 700; letter-spacing: -.03em; }
+  .teclas { position: absolute; left: 12px; top: 276px; width: 736px; display: grid; grid-template-columns: repeat(4, 1fr); grid-auto-rows: 78px; gap: 6px; }
+  .k { border-radius: 10px; background: #fff; display: flex; align-items: center; justify-content: center; font-size: 40px; box-shadow: 0 1.5px 0 #dadade; }
+  .k.op { background: #f9f9fa; color: #3a3a40; }
+  #k-igual { background: #0a5fb4; color: #fff; box-shadow: none; }
+  #marco { left: 0; top: 0; width: 199px; height: 98px; border: 8px solid var(--champan); border-radius: 20px; box-shadow: 0 0 0 3px rgba(11,11,13,.55); }
+  #panel { left: 120px; top: 744px; width: 840px; height: 430px; border-radius: 32px; background: var(--negro); border: 2px solid rgba(255,255,255,.22); box-shadow: 0 40px 90px rgba(4,12,28,.6); }
+  #panel .q { position: absolute; left: 42px; right: 42px; top: 36px; display: flex; justify-content: space-between; font-size: 32px; color: var(--champan); }
+  #panel .q span { color: var(--gris); font-size: 30px; }
+  #panel h3 { position: absolute; left: 42px; top: 102px; font-size: 45px; font-weight: 700; letter-spacing: -.018em; color: #fff; white-space: nowrap; }
+  #panel p { position: absolute; left: 42px; top: 174px; font-size: 37px; color: var(--gris); }
+  .bot { position: absolute; display: flex; align-items: center; justify-content: center; border-radius: 24px; font-size: 38px; font-weight: 700; white-space: nowrap; }
+  .bot.solido { background: var(--blanco); color: #0b0b0d; }
+  .bot.linea { border: 2px solid rgba(255,255,255,.26); color: #fff; }
+  #gran { transform-origin: 432px 930px; }
+  #gran-expr { left: 0; width: 1080px; top: 540px; text-align: center; font-size: 76px; font-weight: 700; color: #6b6b76; }
+  #gran-num { left: 0; width: 1080px; top: 620px; text-align: center; font-size: 520px; line-height: 1; font-weight: 900; letter-spacing: -.055em; color: #0b0b0d; }
+
+  /* ── 3 · El nombre ── */
+  #n-se { left: 0; width: 1080px; top: 640px; text-align: center; font-size: 86px; color: var(--gris); }
+  #n-marca { left: 0; width: 1080px; top: 738px; text-align: center; font-size: 206px; line-height: 1.16; }
+  #n-lema { left: 0; width: 1080px; top: 1024px; text-align: center; font-size: 52px; color: var(--blanco); }
+
+  /* ── 5 · La foto y la voz ── */
+  #f-foto { transform-origin: 0 0; }
+  .hoja { transform-origin: 0 0; }
+  .persiana { left: 0; right: 0; height: 50%; background: #050506; }
+  #onda { left: 90px; top: 916px; width: 900px; height: 400px; display: flex; align-items: center; justify-content: space-between; }
+  #onda i { display: block; width: 14px; height: 400px; border-radius: 7px; background: var(--champan); }
+  .dicho { font-size: 53px; line-height: 1.34; letter-spacing: -.01em; white-space: nowrap; color: var(--blanco); }
+  #escuchando { left: 0; width: 1080px; top: 812px; text-align: center; font-size: 36px; color: var(--gris); }
+  #mic-on { border-radius: 50%; background: var(--champan); }
+
+  /* ── 6 · Code ── */
+  #sw { left: 316px; top: 584px; width: 448px; height: 88px; border-radius: 26px; background: var(--panel); border: 2px solid var(--raya); font-size: 36px; font-weight: 700; }
+  #sw span { position: absolute; top: 5px; bottom: 5px; width: 217px; display: flex; align-items: center; justify-content: center; border-radius: 20px; }
+  #c-panel { left: 130px; top: 838px; width: 820px; height: 640px; border-radius: 34px; background: var(--panel); border: 2px solid var(--raya); overflow: hidden; }
+  #c-cab { position: absolute; left: 0; right: 0; top: 0; height: 96px; background: var(--panel); border-bottom: 2px solid var(--raya); z-index: 2; }
+  #c-cab b { position: absolute; left: 36px; top: 26px; font-size: 35px; }
+  #c-seg { position: absolute; right: 18px; top: 14px; width: 410px; height: 66px; border-radius: 19px; background: #0b0b0d; font-size: 32px; font-weight: 700; color: var(--gris); }
+  #c-seg span { position: absolute; top: 0; bottom: 0; display: flex; align-items: center; justify-content: center; z-index: 1; }
+  #c-pill { position: absolute; left: 5px; top: 5px; width: 164px; height: 56px; border-radius: 15px; background: #2c2c34; }
+  #c-lineas { position: absolute; left: 36px; top: 116px; font-family: 'JetBrains Mono', monospace; font-size: 28px; line-height: 43px; white-space: pre; color: #dcdce2; }
+  #c-lineas div { height: 43px; }
+  #c-lineas .g { color: var(--champan); }
+  #c-lineas .h { color: #8d8d98; }
+  #sitio { background: #f4ead9; color: #1d2a44; }
+  #sitio h1 { position: absolute; left: 84px; top: 330px; font-family: 'League Gothic', 'Oswald', sans-serif; font-weight: 400; font-size: 262px; line-height: .86; text-transform: uppercase; letter-spacing: -.005em; }
+  #sitio h1 em { font-style: normal; color: #a3262a; }
+  #sitio nav { position: absolute; left: 88px; right: 88px; top: 150px; display: flex; gap: 46px; font-size: 33px; font-weight: 700; }
+  #sitio nav b { margin-right: auto; color: #a3262a; }
+  #s-linea { left: 90px; top: 846px; font-size: 52px; }
+  #s-boton { left: 88px; top: 950px; width: 500px; height: 130px; border-radius: 20px; background: #a3262a; color: #fff; font-size: 46px; font-weight: 700; display: flex; align-items: center; justify-content: center; }
+  #s-poste { left: 830px; top: 330px; width: 118px; height: 820px; border-radius: 59px; overflow: hidden; border: 10px solid #1d2a44; background: #fff; }
+  #s-rayas { left: -40px; right: -40px; top: -400px; bottom: -400px; background: repeating-linear-gradient(-32deg, #fff 0 46px, #a3262a 46px 92px, #fff 92px 138px, #26457e 138px 184px); }
+  #s-ok { left: 88px; top: 1120px; width: 640px; height: 134px; border-radius: 24px; background: #fff; color: #1d2a44; box-shadow: 0 24px 60px rgba(60,36,14,.28); display: flex; align-items: center; gap: 28px; padding: 0 34px; font-size: 48px; font-weight: 700; }
+  #s-ok i { width: 74px; height: 74px; border-radius: 50%; background: #2f8a57; color: #fff; display: flex; align-items: center; justify-content: center; font-size: 46px; }
+
+  /* ── 7 · Las carpetas ── */
+  .claro { background: linear-gradient(180deg, #eef3f8 0%, #d5e0eb 100%); }
+  #carpeta { left: 90px; top: 598px; width: 900px; height: 900px; border-radius: 28px; background: #fff; box-shadow: 0 40px 90px rgba(30,50,80,.24); }
+  #carpeta .cab { position: absolute; left: 38px; top: 24px; display: flex; align-items: center; gap: 18px; font-size: 40px; font-weight: 700; color: var(--tinta); }
+  #carpeta .raya { position: absolute; left: 0; right: 0; top: 98px; height: 2px; background: #e4e9ef; }
+  .ff { left: 0; top: 0; width: 240px; height: 254px; }
+  .ff svg { width: 240px; height: 208px; border-radius: 18px; box-shadow: 0 10px 24px rgba(30,45,70,.2); overflow: hidden; }
+  .ff p { margin-top: 8px; text-align: center; font-size: 29px; color: #3b3b44; letter-spacing: -.02em; }
+  #perm { left: 100px; top: 616px; width: 880px; height: 760px; border-radius: 32px; background: var(--negro); border: 2px solid rgba(255,255,255,.22); box-shadow: 0 50px 110px rgba(12,22,40,.6); overflow: hidden; }
+  #perm h3 { position: absolute; left: 40px; top: 38px; font-size: 42px; letter-spacing: -.02em; color: #fff; white-space: nowrap; }
+  #perm .en { position: absolute; left: 40px; top: 102px; font-size: 35px; color: var(--gris); }
+  #perm .fila { position: absolute; left: 40px; right: 40px; height: 88px; display: flex; align-items: center; gap: 20px; border: 2px solid var(--raya); border-radius: 20px; padding: 0 22px; font-size: 32px; letter-spacing: -.02em; color: #dcdce2; white-space: nowrap; background: var(--panel); }
+  #perm .fila b { color: #fff; }
+  #perm .fila i { flex: none; width: 40px; height: 40px; border-radius: 10px; background: var(--champan); color: #0b0b0d; display: flex; align-items: center; justify-content: center; font-size: 30px; }
+  #perm .pie { position: absolute; left: 0; right: 0; bottom: 0; height: 176px; border-top: 2px solid var(--raya); background: var(--negro); }
+  #perm .pie p { position: absolute; left: 40px; top: 30px; width: 270px; font-size: 29px; line-height: 1.3; color: var(--gris); }
+
+  /* ── 8 · Tres golpes ── */
+  #b4 { top: 640px; font-size: 62px; padding: 40px 48px; }
+  #aviso { left: 130px; top: 900px; width: 820px; border-radius: 36px; border: 2px solid var(--raya); background: var(--panel); padding: 42px 44px; display: flex; gap: 36px; align-items: center; font-size: 54px; line-height: 1.26; color: var(--blanco); }
+  #aviso .ico { font-size: 104px; flex: none; color: var(--champan); }
+  #fila-chat { left: 120px; top: 1180px; width: 840px; height: 150px; border-radius: 34px; background: var(--negro); color: #fff; display: flex; align-items: center; padding: 0 42px; font-size: 50px; font-weight: 700; }
+  #fila-chat span { margin-left: auto; font-size: 36px; font-weight: 400; color: var(--champan); border: 2px solid rgba(217,197,155,.6); border-radius: 18px; padding: 8px 22px; }
+  #ficha { left: 110px; top: 630px; width: 860px; height: 500px; border-radius: 40px; background: #fff; color: var(--tinta); box-shadow: 0 34px 80px rgba(24,24,27,.16); }
+  #ficha p { position: absolute; left: 50px; top: 46px; font-size: 40px; color: #55555f; }
+  #ficha div { position: absolute; left: 44px; right: 44px; top: 124px; bottom: 44px; border: 3px solid #cfcfd6; border-radius: 28px; padding: 34px 38px; font-size: 82px; line-height: 1.24; font-weight: 700; letter-spacing: -.02em; white-space: pre-line; }
+
+  /* ── 9 · Y además ── */
+  #ad-o { background: var(--negro); }
+  #ad-c { background: var(--blanco); color: var(--tinta); }
+  .fila-ad { position: absolute; left: 130px; width: 860px; height: 116px; display: flex; align-items: center; gap: 36px; font-size: 64px; font-weight: 700; letter-spacing: -.025em; white-space: nowrap; }
+  .fila-ad i { flex: none; width: 112px; height: 112px; border-radius: 30px; display: flex; align-items: center; justify-content: center; font-style: normal; font-size: 66px; line-height: 1; background: var(--panel2); color: var(--champan); }
+  .fila-ad i .ico { font-size: 66px; }
+  #ad-c .fila-ad i { background: #fff; color: var(--tinta); box-shadow: 0 8px 24px rgba(24,24,27,.1); }
+  #ad-c .f5 i { background: var(--champan); box-shadow: none; }
+
+  /* ── 10 · Teléfono y PC ── */
+  #lap { left: 60px; top: 610px; width: 800px; }
+  #lap .pant { position: relative; height: 540px; border-radius: 28px; border: 16px solid #0a0a0d; background: var(--negro); overflow: hidden; box-shadow: 0 40px 90px rgba(4,14,34,.5); }
+  #lap .base { height: 30px; margin: 0 -34px; border-radius: 6px 6px 26px 26px; background: linear-gradient(180deg, #d5dbe4, #9ea8b6); }
+  #lap .lado { position: absolute; left: 0; top: 0; bottom: 0; width: 214px; background: var(--panel); padding: 28px 20px; font-size: 29px; font-weight: 700; }
+  #lap .lado span { display: block; margin-top: 34px; font-weight: 400; color: var(--gris); }
+  #lap .lado em { display: block; font-style: normal; font-weight: 400; margin-top: 14px; border-radius: 12px; background: #25252c; padding: 10px 14px; white-space: nowrap; }
+  .mini-b { position: absolute; background: var(--panel2); border-radius: 22px 22px 8px 22px; padding: 16px 24px; }
+  #tel { left: 680px; top: 800px; width: 344px; height: 690px; border-radius: 64px; border: 14px solid #0a0a0d; background: var(--negro); overflow: hidden; box-shadow: 0 0 0 3px #3a3f4b, 0 50px 100px rgba(4,14,34,.6); }
+  #tel .cab { position: absolute; left: 0; right: 0; top: 32px; text-align: center; font-size: 31px; font-weight: 700; }
+  #tel .caja { position: absolute; left: 20px; right: 20px; bottom: 32px; height: 88px; border-radius: 30px; border: 2px solid rgba(255,255,255,.4); background: var(--panel); }
+
+  /* ── 11 · Cierre ── */
+  #x-icono { left: 400px; top: 320px; width: 280px; height: 280px; mix-blend-mode: screen; filter: brightness(1.5) contrast(1.08); }
+  #x-marca { left: 0; width: 1080px; top: 588px; text-align: center; font-size: 206px; line-height: 1.16; }
+  #x-gratis { left: 60px; width: 960px; top: 868px; text-align: center; font-size: 53px; font-weight: 700; letter-spacing: -.02em; color: #fff; }
+  #x-sin { left: 60px; width: 960px; top: 948px; text-align: center; font-size: 45px; color: var(--gris); }
+  #x-boton { left: 125px; top: 1046px; width: 830px; height: 148px; border-radius: 36px; font-size: 53px; letter-spacing: -.015em; }
+  #x-nota { left: 60px; width: 960px; top: 1232px; text-align: center; font-size: 33px; color: var(--gris); }
+
+  /* ── Los dos ratones ── */
+  .puntero { left: 0; top: 0; width: 78px; height: 105px; filter: drop-shadow(0 8px 10px rgba(0,0,0,.4)); }
+  .puntero svg { width: 78px; height: 105px; }
+  .puntero b { position: absolute; left: 54px; top: 82px; padding: 5px 18px 7px; border-radius: 17px; font-size: 38px; line-height: 1.2; }
+  #raton-ia b { background: #0b0b0d; color: var(--champan); }
+  #raton-i b { background: #fff; color: #0b0b0d; }
+
+  /* ═════ VERSIÓN COMPLETA ═════ */
+  /* El fondo negro viaja con la escena: así, cuando una empuja a la otra, se ven las dos */
+  .esc.negra { background: none; }
+  .esc.negra > .s { background: var(--negro); }
+  .chip { position: absolute; left: 440px; width: 200px; top: 178px; height: 66px; border-radius: 33px; border: 2px solid rgba(217,197,155,.75); color: var(--champan); font-size: 36px; font-weight: 700; display: flex; align-items: center; justify-content: center; }
+  .chip.oscuro { border-color: rgba(24,24,27,.4); color: var(--tinta); }
+
+  /* ── Mind Spark ── */
+  #ms-estrella { left: 390px; top: 540px; width: 300px; height: 300px; }
+  .ms-aro { left: 340px; top: 490px; width: 400px; height: 400px; border-radius: 50%; border: 5px solid var(--champan); }
+  #ms-nombre { left: 0; width: 1080px; top: 886px; text-align: center; font-size: 178px; line-height: 1.16; }
+  #ms-lema { left: 0; width: 1080px; top: 1120px; text-align: center; font-size: 56px; color: var(--blanco); }
+  #ms-panel { left: 110px; top: 590px; width: 860px; height: 776px; border-radius: 42px; background: var(--panel); border: 2px solid var(--raya); overflow: hidden; }
+  #ms-panel .cab { position: absolute; left: 106px; top: 30px; font-size: 36px; color: var(--gris); }
+  .ms-fila { position: absolute; left: 18px; width: 820px; height: 126px; border-radius: 28px; padding: 0 30px; display: flex; align-items: center; }
+  .ms-fila b { font-size: 48px; letter-spacing: -.02em; color: #fff; }
+  .ms-fila small { display: block; font-size: 34px; color: var(--gris); margin-top: 2px; }
+  .ms-fila em { margin-left: auto; font-style: normal; font-size: 33px; font-weight: 700; color: var(--champan); border: 2px solid rgba(217,197,155,.55); border-radius: 16px; padding: 7px 20px; }
+  #ms-sel { left: 18px; top: 98px; width: 820px; height: 126px; border-radius: 28px; background: rgba(217,197,155,.13); border: 3px solid var(--champan); }
+  #comp-ms .abajo { font-size: 31px; gap: 24px; }
+  #comp-ms .abajo .der { gap: 30px; }
+  #ms-etq { display: inline-grid; }
+  #ms-etq i { grid-area: 1 / 1; font-style: normal; }
+  #t-ms { line-height: 1.12; top: 262px; }
+
+  /* ── El esfuerzo ── */
+  #ef { left: 120px; top: 578px; width: 840px; height: 104px; border-radius: 32px; background: var(--panel); border: 2px solid var(--raya); font-size: 41px; font-weight: 700; }
+  #ef span { position: absolute; top: 0; bottom: 0; width: 207px; display: flex; align-items: center; justify-content: center; color: #8f8f9a; z-index: 1; }
+  #ef-pill { position: absolute; left: 4px; top: 5px; width: 207px; height: 90px; border-radius: 27px; background: var(--champan); }
+  .ef-desc { left: 0; width: 1080px; top: 704px; text-align: center; font-size: 42px; color: var(--blanco); }
+  #ef-luz { left: -260px; top: 420px; width: 1600px; height: 1600px; background: radial-gradient(closest-side, rgba(217,197,155,.42), rgba(217,197,155,0)); }
+  #code #b3 { top: 780px !important; }
+  #code #c-panel { top: 906px; height: 572px; }
+  .ef-txt { left: 40px; right: 40px; font-size: 45px; line-height: 1.36; color: var(--blanco); }
+  .ef-pto { left: 40px; right: 40px; height: 66px; display: flex; align-items: center; gap: 22px; font-size: 42px; color: var(--blanco); }
+  .ef-pto i { flex: none; width: 50px; height: 50px; border-radius: 50%; background: rgba(217,197,155,.2); color: var(--champan); font-style: normal; font-size: 30px; font-weight: 700; display: flex; align-items: center; justify-content: center; }
+
+  /* ── Comandos ── */
+  #cmd { left: 100px; top: 596px; width: 880px; height: 560px; border-radius: 36px; background: var(--panel); border: 2px solid rgba(255,255,255,.2); }
+  #cmd h3 { position: absolute; left: 46px; right: 46px; top: 38px; font-size: 46px; line-height: 1.2; letter-spacing: -.02em; color: #fff; }
+  #cmd .orden { position: absolute; left: 46px; right: 46px; top: 176px; height: 116px; border-radius: 22px; background: #050506; border: 2px solid var(--raya); font-family: 'JetBrains Mono', monospace; font-size: 54px; color: var(--champan); display: flex; align-items: center; padding-left: 38px; }
+  #cmd p { position: absolute; left: 46px; top: 318px; font-size: 36px; color: var(--gris); }
+  #cmd-ok { left: 100px; top: 1184px; width: 880px; height: 176px; border-radius: 36px; background: #10231a; border: 2px solid #2f8a57; display: flex; align-items: center; gap: 34px; padding: 0 42px; }
+  #cmd-ok i { flex: none; width: 96px; height: 96px; border-radius: 50%; background: #2f8a57; color: #fff; display: flex; align-items: center; justify-content: center; font-size: 60px; }
+  #cmd-ok b { display: block; font-size: 48px; letter-spacing: -.02em; color: #fff; }
+  #cmd-ok span { font-size: 40px; color: #a9dcbd; }
+
+  /* ── Lo que se puede hacer con cada respuesta ── */
+  .accion { top: 1010px; height: 92px; border-radius: 28px; border: 2px solid var(--raya); background: var(--panel); color: var(--blanco); font-size: 38px; display: flex; align-items: center; justify-content: center; }
+
+  /* ── Lee en voz alta ── */
+  #altavoz { left: 445px; top: 985px; width: 190px; height: 190px; border-radius: 50%; background: var(--champan); color: #0b0b0d; display: flex; align-items: center; justify-content: center; font-size: 104px; }
+  #onda2 { left: 70px; top: 930px; width: 940px; height: 300px; }
+  #onda2 i { position: absolute; top: 0; width: 14px; height: 300px; border-radius: 7px; background: var(--champan); }
+
+  /* ── Archivos ── */
+  .arch { top: 596px; width: 262px; height: 300px; border-radius: 32px; background: #fff; color: var(--tinta); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 22px; font-size: 38px; font-weight: 700; letter-spacing: -.02em; }
+  .arch span { width: 128px; height: 128px; border-radius: 30px; display: flex; align-items: center; justify-content: center; font-size: 76px; color: #fff; }
+
+  /* ── Busca en internet ── */
+  #w-tira { left: 110px; top: 776px; width: 860px; height: 180px; border-radius: 40px; background: var(--panel); border: 2px solid var(--raya); display: flex; align-items: center; gap: 34px; padding: 0 36px; }
+  #w-tira i { flex: none; width: 112px; height: 112px; border-radius: 32px; background: rgba(217,197,155,.16); color: var(--champan); display: flex; align-items: center; justify-content: center; font-size: 66px; }
+  #w-tira b { display: block; font-size: 52px; letter-spacing: -.02em; color: #fff; }
+  #w-estado { display: inline-grid; margin-top: 6px; font-size: 40px; color: var(--gris); }
+  #w-estado em { grid-area: 1 / 1; font-style: normal; white-space: nowrap; }
+  #w-resp { left: 130px; top: 1016px; font-size: 80px; line-height: 1.2; font-weight: 700; letter-spacing: -.035em; color: #fff; white-space: nowrap; }
+  #w-resp sup { display: inline-flex; width: 56px; height: 56px; margin-left: 16px; border-radius: 50%; background: var(--champan); color: #0b0b0d; font-size: 34px; letter-spacing: 0; align-items: center; justify-content: center; vertical-align: 26px; }
+  #w-fuentes { left: 130px; top: 1164px; height: 84px; display: flex; align-items: center; gap: 22px; font-size: 44px; color: var(--gris); }
+  #w-fuentes b { font-weight: 400; margin-right: 8px; }
+  #w-fuentes i { width: 76px; height: 76px; border-radius: 50%; border: 2px solid rgba(217,197,155,.55); color: var(--champan); font-style: normal; font-weight: 700; font-size: 38px; display: flex; align-items: center; justify-content: center; }
+  #w-pil { padding: 6px 28px; border-radius: 32px; border: 2px solid rgba(255,255,255,.34); font-weight: 700; }
+
+  /* ── Agentes ── */
+  .agente { left: 110px; width: 860px; height: 190px; border-radius: 40px; background: var(--panel); border: 3px solid var(--raya); display: flex; align-items: center; gap: 36px; padding: 0 36px; }
+  .agente i { flex: none; width: 122px; height: 122px; border-radius: 34px; background: var(--panel2); color: var(--champan); display: flex; align-items: center; justify-content: center; font-size: 72px; }
+  .agente b { display: block; font-size: 56px; letter-spacing: -.02em; color: #fff; }
+  .agente span { font-size: 37px; color: var(--gris); letter-spacing: -.01em; }
+  #ag-nota { left: 0; width: 1080px; top: 1262px; text-align: center; font-size: 44px; color: var(--champan); }
+
+  /* ── Papeles ── */
+  #pa-caja { left: 0; top: 590px; width: 1080px; height: 720px; overflow: hidden; }
+  #pa-marco { left: 110px; top: 872px; width: 860px; height: 156px; border-radius: 42px; border: 3px solid var(--champan); background: rgba(217,197,155,.12); }
+  .papel { position: absolute; left: 0; width: 1080px; height: 156px; display: flex; align-items: center; justify-content: center; font-size: 82px; font-weight: 700; letter-spacing: -.03em; color: #fff; }
+
+  /* ── Las tres pantallas de «todo lo demás» ── */
+  .fila-m { position: absolute; left: 120px; width: 900px; height: 98px; display: flex; align-items: center; gap: 32px; font-size: 53px; font-weight: 700; letter-spacing: -.025em; white-space: nowrap; }
+  .fila-m i, .pieza i { flex: none; width: 94px; height: 94px; border-radius: 27px; display: flex; align-items: center; justify-content: center; font-style: normal; font-size: 54px; line-height: 1; background: var(--panel2); color: var(--champan); }
+  .fila-m i .ico, .pieza i .ico { font-size: 54px; }
+  .claro-m { background: var(--blanco); color: var(--tinta); }
+  .claro-m .fila-m i { background: #fff; color: var(--tinta); box-shadow: 0 8px 24px rgba(24,24,27,.1); }
+  .pieza { position: absolute; width: 410px; height: 212px; border-radius: 36px; background: var(--panel); border: 2px solid var(--raya); }
+  .pieza i { position: absolute; left: 24px; top: 22px; width: 68px; height: 68px; border-radius: 20px; }
+  .pieza i .ico { font-size: 40px; }
+  .pieza b { position: absolute; left: 26px; right: 14px; bottom: 18px; font-size: 38px; line-height: 1.1; letter-spacing: -.025em; color: #fff; }
+
+  /* ── Créditos ── */
+  #cr-num { left: 0; width: 1080px; top: 760px; height: 200px; text-align: center; }
+  #cr-num span { position: absolute; left: 0; width: 1080px; top: 0; font-size: 190px; font-weight: 900; letter-spacing: -.05em; color: #fff; line-height: 1; }
+  #cr-sub { left: 0; width: 1080px; top: 960px; text-align: center; font-size: 50px; color: var(--champan); font-weight: 700; }
+  #cr-pie { left: 0; width: 1080px; top: 1206px; text-align: center; font-size: 44px; color: var(--blanco); }
+
+  /* ── Los planes ── */
+  .plan { left: 100px; width: 880px; border-radius: 40px; background: var(--panel); border: 3px solid var(--raya); }
+  .plan h3 { position: absolute; left: 42px; top: 30px; font-size: 62px; letter-spacing: -.03em; color: #fff; }
+  .plan .precio { position: absolute; right: 42px; top: 34px; font-size: 56px; font-weight: 700; letter-spacing: -.03em; color: var(--champan); }
+  .plan .precio small { font-size: 34px; font-weight: 400; color: var(--gris); letter-spacing: 0; }
+  .plan p { position: absolute; left: 42px; right: 30px; display: flex; align-items: center; gap: 20px; font-size: 41px; letter-spacing: -.015em; color: var(--blanco); white-space: nowrap; }
+  .plan p i { flex: none; width: 44px; height: 44px; border-radius: 50%; background: rgba(217,197,155,.18); color: var(--champan); display: flex; align-items: center; justify-content: center; font-size: 30px; }
+  .plan p b { font-weight: 700; color: #fff; }
+  #pl-max { background: linear-gradient(135deg, #1d1a13 0%, #141417 62%); }
+
+  /* ── El golpe de cada explosión ── */
+  #fogonazo { background: #fff3d6; opacity: 0; }
+  #anillo { left: 340px; top: 760px; width: 400px; height: 400px; border-radius: 50%; border: 9px solid #ffeec4; opacity: 0; }
+
+  /* ── El repaso ── */
+  #rep { left: 0; top: 0; width: 1080px; height: 1920px; background-color: #0b0b0d; background-image: url('assets/repaso.jpg'); background-size: 4320px 5760px; }
+  #x-nota { font-size: 34px !important; line-height: 1.42; }
+  #destello { opacity: 0; }
+
+  /* ═════ HORIZONTAL, 1920×1080 ═════ El título a la izquierda y lo demás a la derecha: los grupos (.g) los coloca la línea de tiempo */
+  html, body, #root { width: 1920px; height: 1080px; }
+  .g { position: absolute; width: 1080px; height: 1920px; }
+  .tit { left: 110px; width: 900px; top: 420px; text-align: left; font-size: 116px; }
+  .chip { left: 112px; top: 316px; }
+  #t5, #t-m1, #t-m3, #m3-c .tit, #t-pl { top: 480px; }
+  /* Donde hay caja de mensajes, va debajo del título */
+  #t3, #t-web, #t4a, #t4b, #t-lec, #t-arc { top: 224px; }
+  #t-ms { top: 212px; }
+  #comp1, #comp3, #comp-ms, #comp-lec, #comp-arc, #comp-web { left: 110px !important; top: 555px !important; width: 800px; }
+
+  #gran { transform-origin: 852px 600px; }
+  #gran-expr { width: 1920px; top: 210px; }
+  #gran-num { width: 1920px; top: 290px; }
+
+  /* La página de la barbería, rediseñada a lo ancho */
+  #sitio nav { left: 142px; right: 640px; top: 50px; }
+  #sitio h1 { left: 138px; top: 156px; }
+  #s-linea { left: 144px; top: 632px; }
+  #s-boton { left: 142px; top: 724px; }
+  #s-ok { left: 142px; top: 884px; }
+  #s-poste { left: 1180px; top: 130px; height: 820px; }
+
+  #onda2 { transform: scaleX(.9); }
+  #anillo { left: 760px; top: 340px; }
+  #rep { width: 1920px; height: 1080px; background-image: url('assets/repaso-h.jpg'); background-size: 7680px 3240px; }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <symbol id="i-clip" viewBox="0 0 24 24"><path d="M21 11.4 12.4 20a5.4 5.4 0 0 1-7.7-7.7l8.9-8.8a3.6 3.6 0 0 1 5.1 5.1l-8.9 8.9a1.8 1.8 0 0 1-2.6-2.6l8.2-8.1"/></symbol>
+  <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="2.5" width="6" height="11.5" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3.5"/></symbol>
+  <symbol id="i-envia" viewBox="0 0 24 24"><path d="M21 3 10.6 13.4M21 3l-6.4 18-4-7.6L3 9.4z"/></symbol>
+  <symbol id="i-si" viewBox="0 0 24 24"><path d="m5 12.6 4.6 4.6L19.4 7.4" stroke-width="3"/></symbol>
+  <symbol id="i-ojo" viewBox="0 0 24 24"><path d="M4 4l16 16M10 5.2A9.6 9.6 0 0 1 12 5c5 0 8.6 4 9.8 7a13 13 0 0 1-2.6 3.9M6.6 6.7A13.4 13.4 0 0 0 2.2 12c1.2 3 4.8 7 9.8 7a9.7 9.7 0 0 0 4.7-1.2M9.9 9.9a3 3 0 0 0 4.2 4.2"/></symbol>
+  <symbol id="i-cara" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8.2 14.2a4.6 4.6 0 0 0 7.6 0M9 9.2v.8M15 9.2v.8"/></symbol>
+  <symbol id="i-doc" viewBox="0 0 24 24"><path d="M13.5 2.5h-7a2 2 0 0 0-2 2v15a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2v-11zM13.5 2.5v6h6M10 12.5 8 15l2 2.500M14 12.500l2 2.500-2 2.500"/></symbol>
+  <symbol id="i-term" viewBox="0 0 24 24"><path d="m4.500 6.500 5.500 5.500-5.500 5.500M12.500 17.500h7"/></symbol>
+  <symbol id="i-baja" viewBox="0 0 24 24"><path d="M12 3.500v11.500M7.200 10.500 12 15.200l4.800-4.700M4.500 20h15"/></symbol>
+  <symbol id="i-tema" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.800"/><path d="M12 3.200a8.800 8.800 0 0 1 0 17.600z" fill="currentColor"/></symbol>
+  <symbol id="i-buscar" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20.500 20.500-4.300-4.300"/></symbol>
+  <symbol id="i-fijar" viewBox="0 0 24 24"><path d="M12 17v4.500M9 3h6l-1 7 3 3v2H7v-2l3-3z"/></symbol>
+  <symbol id="i-rama" viewBox="0 0 24 24"><circle cx="6" cy="5" r="2.200"/><circle cx="6" cy="19" r="2.200"/><circle cx="18" cy="7" r="2.200"/><path d="M6 7.200v9.600M18 9.200c0 5-7 3.500-11.500 7.800"/></symbol>
+  <symbol id="i-editar" viewBox="0 0 24 24"><path d="M4 20h4.200L19.500 8.700a2.300 2.300 0 0 0-4.200-4.200L4 15.800zM13.500 6.300l4.200 4.200"/></symbol>
+  <symbol id="i-copia" viewBox="0 0 24 24"><rect x="8.500" y="8.500" width="12" height="12" rx="2.500"/><path d="M15.500 8.500V6A2.500 2.500 0 0 0 13 3.500H6A2.500 2.500 0 0 0 3.500 6v7A2.500 2.500 0 0 0 6 15.500h2.500"/></symbol>
+  <symbol id="i-guarda" viewBox="0 0 24 24"><path d="M5 3.500h11.500L20 7v13.500H4V4.500a1 1 0 0 1 1-1zM8 3.500V9h7.500V3.500M8 20.500v-6.500h8v6.500"/></symbol>
+  <symbol id="i-nube" viewBox="0 0 24 24"><path d="M7 18.500a4.500 4.500 0 0 1-.500-9 6 6 0 0 1 11.600 1.600 3.800 3.800 0 0 1-.600 7.400M12 20.500V13M9.300 15.300 12 12.600l2.700 2.700"/></symbol>
+  <symbol id="i-rayo" viewBox="0 0 24 24"><path d="M13 2.500 4 14h7l-1 7.500L19 10h-7z"/></symbol>
+  <symbol id="i-foco" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.200"/><path d="M4 8V5.500A1.500 1.500 0 0 1 5.500 4H8M16 4h2.500A1.500 1.500 0 0 1 20 5.500V8M20 16v2.500a1.500 1.500 0 0 1-1.500 1.500H16M8 20H5.500A1.500 1.500 0 0 1 4 18.500V16"/></symbol>
+  <symbol id="i-pantalla" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12.500" rx="2"/><path d="M12 16.500V20M8 20.500h8M10.500 7.800v5l4-2.500z"/></symbol>
+  <symbol id="i-barras" viewBox="0 0 24 24"><path d="M5 20v-8M12 20V4M19 20v-5M3 20.500h18"/></symbol>
+  <symbol id="i-num" viewBox="0 0 24 24"><path d="M5 9h15M4 15h15M10 4 8 20M16 4l-2 16"/></symbol>
+  <symbol id="i-aviso" viewBox="0 0 24 24"><path d="M6 16.500v-5.500a6 6 0 0 1 12 0v5.500l1.600 2H4.400zM10 21a2 2 0 0 0 4 0"/></symbol>
+  <symbol id="i-llave" viewBox="0 0 24 24"><circle cx="8" cy="15.500" r="4.200"/><path d="m11.200 12.300 8.300-8.300M15.800 7.700l2.700 2.700"/></symbol>
+  <symbol id="i-ventana" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2.500"/><path d="M3 9h18M6.300 6.500h.200M9 6.500h.200"/></symbol>
+  <symbol id="i-contraste" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3.500"/><path d="M12 4v16h4.500a3.500 3.500 0 0 0 3.500-3.500v-9A3.500 3.500 0 0 0 16.500 4z" fill="currentColor"/></symbol>
+  <symbol id="i-cursor" viewBox="0 0 24 24"><path d="M6 3v15.500l4.200-3.500 2.600 6 3.100-1.400-2.600-5.800 5.700-.500z"/></symbol>
+  <symbol id="i-lineas" viewBox="0 0 24 24"><path d="M4 5.500h16M4 9.800h16M4 14.200h16M4 18.500h16"/></symbol>
+  <symbol id="i-altavoz" viewBox="0 0 24 24"><path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500zM15.500 9a4.200 4.200 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/></symbol>
+  <symbol id="i-texto" viewBox="0 0 24 24"><path d="M13.500 2.500h-7a2 2 0 0 0-2 2v15a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2v-11zM13.500 2.500v6h6M8 13h8M8 17h5.500"/></symbol>
+  <symbol id="i-tabla" viewBox="0 0 24 24"><rect x="3.500" y="4" width="17" height="16" rx="2"/><path d="M3.500 9.300h17M3.500 14.700h17M9.500 4v16"/></symbol>
+  <symbol id="i-balanza" viewBox="0 0 24 24"><path d="M12 4v16M7.500 20.500h9M5 7h14M5 7l-2.700 6.500a3 3 0 0 0 5.400 0zM19 7l-2.700 6.500a3 3 0 0 0 5.400 0z"/></symbol>
+  <symbol id="i-rehacer" viewBox="0 0 24 24"><path d="M20 11.500a8 8 0 1 0-2.300 6M20 5v6.500h-6.500"/></symbol>
+  <linearGradient id="oro" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff6dd"/><stop offset=".5" stop-color="#d9c59b"/><stop offset="1" stop-color="#a88b52"/></linearGradient>
+</defs></svg>
+
+<div id="root" data-composition-id="main" data-start="0" data-duration="111.6" data-width="1920" data-height="1080">
+
+  <!-- mesa -->
+  <section id="mesa" class="clip esc" data-start="0" data-duration="7.25" data-track-index="0"><div class="s">
+    <div class="a lleno azul"></div>
+    <svg class="a" style="left:0;top:0" width="1080" height="1920" viewBox="0 0 1080 1920" aria-hidden="true" data-layout-ignore>
+      <path d="M-40 1240C220 1020 420 1360 700 1180S1010 900 1140 960V1960H-40Z" fill="#ffffff" opacity=".07"/>
+      <path d="M-40 1460C260 1300 470 1580 760 1420S1020 1210 1140 1260V1960H-40Z" fill="#ffffff" opacity=".09"/>
+      <path d="M-40 1660C240 1560 520 1760 800 1640S1040 1500 1140 1530V1960H-40Z" fill="#ffffff" opacity=".12"/>
+    </svg>
+    <div class="a tareas" data-layout-ignore><i style="background:#2a68ab"></i><i style="background:#8fa3b8"></i><i style="background:#e0a83e"></i><i style="background:#4d9b6b"></i><i style="background:#1b1b20"></i></div>
+    <h2 class="tit" id="t1">Este ratón|lo mueve una IA</h2>
+    <h2 class="tit" id="t2">Pero antes|te pide permiso</h2>
+    <div id="calc" class="a" data-layout-ignore>
+      <div class="cab">Calculadora</div>
+      <div class="modo"><i></i>Estándar</div>
+      <div class="expr" id="e1">48 ×</div>
+      <div class="num" id="v0">0</div><div class="num" id="v4">4</div><div class="num" id="v48">48</div><div class="num" id="v1">1</div><div class="num" id="v16">16</div>
+      <div class="teclas">
+        <div class="k op">%</div><div class="k op">C</div><div class="k op">⌫</div><div class="k op">÷</div>
+        <div class="k">7</div><div class="k" id="k-8">8</div><div class="k">9</div><div class="k op" id="k-por">×</div>
+        <div class="k" id="k-4">4</div><div class="k">5</div><div class="k" id="k-6">6</div><div class="k op">−</div>
+        <div class="k" id="k-1">1</div><div class="k">2</div><div class="k">3</div><div class="k op">+</div>
+        <div class="k">±</div><div class="k">0</div><div class="k">,</div><div class="k" id="k-igual">=</div>
+      </div>
+    </div>
+    <div id="velo" class="a"></div>
+    <div id="marco" class="a"></div>
+    <div id="panel" class="a">
+      <div class="q">Code quiere:<span>Paso 8 de 30 como mucho</span></div>
+      <h3>Hacer clic en «Es igual a» (botón)</h3>
+      <p>Para: Ver el resultado</p>
+      <div class="bot" style="left:42px;bottom:40px;height:96px;color:#ff8f8a">Parar (Esc)</div>
+      <div class="bot linea" style="right:290px;bottom:40px;width:132px;height:96px">No</div>
+      <div class="bot solido" id="permitir" style="right:40px;bottom:40px;width:230px;height:96px">Permitir</div>
+    </div>
+    <div id="claridad" class="a lleno" style="background:#f3f3f3"></div>
+    <div id="gran" class="a lleno"><div id="gran-expr" class="a">48 × 16 =</div><div id="gran-num" class="a">768</div></div>
+    <div id="tapa" class="a lleno" style="background:#0b0b0d"></div>
+  </div></section>
+
+  <!-- nombre -->
+  <section id="nombre" class="clip esc negra" data-start="7.2" data-duration="2.45" data-track-index="1"><div class="s" id="nombre-s">
+    <div id="n-se" class="a">Se llama</div>
+    <div id="n-marca" class="a marca">Chat IA+</div>
+    <div id="n-lema" class="a">Escribe, aprende y programa</div>
+  </div></section>
+
+  <!-- 9,6–19,2 s: Mind Spark, los cinco -->
+  <section id="cerebro" class="clip esc negra" data-start="9.6" data-duration="9.92" data-track-index="0"><div class="s" id="cerebro-s">
+    <div id="ms-aro1" class="a ms-aro"></div><div id="ms-aro2" class="a ms-aro"></div>
+    <div id="ms-nombre" class="a marca">Mind Spark</div><div id="ms-lema" class="a">Cinco modelos. Tú eliges.</div>
+    <h2 class="tit" id="t-ms">Elige tu|Mind Spark</h2>
+    <div id="ms-panel" class="a"><div class="cab">Modelo</div><div id="ms-sel" class="a"></div><div class="ms-fila" id="ms-f0" style="top:98px"><div><b>Mind Spark</b><small>Para el día a día</small></div><em>Gratis</em></div><div class="ms-fila" id="ms-f1" style="top:230px"><div><b>Mind Spark 2 Fast</b><small>Respuestas directas</small></div><em>Ultimate</em></div><div class="ms-fila" id="ms-f2" style="top:362px"><div><b>Mind Spark 2</b><small>Con agentes especializados</small></div><em>Ultimate</em></div><div class="ms-fila" id="ms-f3" style="top:494px"><div><b>Mind Spark 3 Fast</b><small>Respuestas directas</small></div><em>MAX</em></div><div class="ms-fila" id="ms-f4" style="top:626px"><div><b>Mind Spark 3</b><small>Con agentes especializados</small></div><em>MAX</em></div></div>
+    <svg id="ms-estrella" class="a" viewBox="0 0 200 200" aria-hidden="true"><path d="M100 0C108 62 138 92 200 100 138 108 108 138 100 200 92 138 62 108 0 100 62 92 92 62 100 0Z" fill="url(#oro)"/></svg>
+    <div class="comp" id="comp-ms" style="top:1440px" data-layout-ignore><div class="texto"><span class="marca-agua">¿En qué trabajamos hoy?</span></div><div class="abajo"><svg class="ico"><use href="#i-clip"/></svg><span><span id="ms-etq"><i id="ms-e1">Mind Spark</i><i id="ms-e2">Mind Spark 3</i></span><i class="flechita"></i></span><span id="ms-esf"><em>Esfuerzo</em> Medio<i class="flechita"></i></span><span class="der"><svg class="ico"><use href="#i-mic"/></svg><svg class="ico"><use href="#i-envia"/></svg></span></div></div>
+  </div></section>
+
+  <!-- code -->
+  <section id="code" class="clip esc negra" data-start="19.03" data-duration="15.02" data-track-index="1">
+    <div class="s" id="code-s">
+      <div id="ef-luz" class="a" data-layout-ignore></div><div class="chip" id="chip-code">Code</div>
+      <h2 class="tit" id="t6">Tú eliges|el esfuerzo</h2>
+      <h2 class="tit" id="t7">Y mírala|funcionando</h2>
+      
+      <div id="ef" class="a"><div id="ef-pill"></div><span id="ef0" style="left:4px">Bajo</span><span id="ef1" style="left:213px">Medio</span><span id="ef2" style="left:422px">Alto</span><span id="ef3" style="left:631px">Extra</span></div>
+      <div class="a ef-desc" id="efd0">Respuestas breves</div><div class="a ef-desc" id="efd1">Para el día a día</div><div class="a ef-desc" id="efd2">Más largas y razonadas</div><div class="a ef-desc" id="efd3">Para trabajos complejos</div>
+      <div class="burbuja" id="b3" style="top:698px;font-size:46px;padding:26px 38px">Hazme la página de mi barbería</div>
+      <div id="c-panel" class="a">
+        <div id="c-cab"><b>Tu página</b><div id="c-seg"><i id="c-pill"></i><span id="c-cod" style="left:5px;width:164px;color:#fff">Código</span><span id="c-vis" style="left:172px;width:233px">Vista previa</span></div></div>
+        <div id="c-lineas" data-layout-ignore></div>
+        <div class="a ef-txt" id="ef-a" style="top:44px">Pon el nombre, los servicios y un botón para reservar.</div>
+        <div class="a ef-pto" id="ef-p0" style="top:198px"><i>1</i>Portada con el nombre</div><div class="a ef-pto" id="ef-p1" style="top:272px"><i>2</i>Servicios y precios</div><div class="a ef-pto" id="ef-p2" style="top:346px"><i>3</i>Botón de reservas</div>
+      </div>
+      <div id="sitio" class="a lleno">
+        <div class="s" id="sitio-in">
+          <nav><b>El Corte</b><span>Servicios</span><span>Galería</span><span>Contacto</span></nav>
+          <h1>Barbería<br><em>El Corte</em></h1>
+          <div id="s-linea" class="a">Cortes, barba y cejas</div>
+          <div id="s-boton" class="a">Reserva tu cita</div>
+          <div id="s-poste" class="a"><div id="s-rayas" class="a"></div></div>
+          <div id="s-ok" class="a"><i><svg class="ico"><use href="#i-si"/></svg></i>¡Cita reservada!</div>
+          <svg class="a" style="left:0;top:1310px" width="1080" height="640" viewBox="0 0 1080 640" aria-hidden="true">
+            <rect width="1080" height="640" fill="#1d2a44"/>
+            <g transform="translate(300 300) rotate(-24)" fill="none" stroke="#f4ead9" stroke-width="22" stroke-linecap="round"><g id="tij-a"><path d="M0 0 310-46"/><circle cx="-104" cy="52" r="56"/><path d="M-58 24 0 0"/></g><g id="tij-b"><path d="M0 0 310 46"/><circle cx="-104" cy="-52" r="56"/><path d="M-58-24 0 0"/></g><circle r="9" fill="#a3262a" stroke="none"/></g>
+            <g transform="translate(700 120)"><rect width="300" height="58" rx="14" fill="#d9a441"/><g fill="#d9a441"><rect x="6" y="50" width="14" height="110" rx="6"/><rect x="34" y="50" width="14" height="110" rx="6"/><rect x="62" y="50" width="14" height="110" rx="6"/><rect x="90" y="50" width="14" height="110" rx="6"/><rect x="118" y="50" width="14" height="110" rx="6"/><rect x="146" y="50" width="14" height="110" rx="6"/><rect x="174" y="50" width="14" height="110" rx="6"/><rect x="202" y="50" width="14" height="110" rx="6"/><rect x="230" y="50" width="14" height="110" rx="6"/><rect x="258" y="50" width="14" height="110" rx="6"/></g></g>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- orden -->
+  <section id="orden" class="clip esc" data-start="33.6" data-duration="4.85" data-track-index="0"><div class="s" id="orden-s">
+    <div class="a lleno claro"></div>
+    <div class="chip oscuro">Code</div><h2 class="tit oscuro" id="t8">Ordena|tus carpetas</h2>
+    <div id="carpeta" class="a"><div class="raya"></div>
+      <div class="cab" data-layout-ignore><svg width="60" height="49" viewBox="0 0 56 46" aria-hidden="true"><path d="M2 8a6 6 0 0 1 6-6h13l6 7h21a6 6 0 0 1 6 6v23a6 6 0 0 1-6 6H8a6 6 0 0 1-6-6z" fill="#efb83f"/><path d="M2 17h52v21a6 6 0 0 1-6 6H8a6 6 0 0 1-6-6z" fill="#ffd169"/></svg><span>Fotos</span><span id="ruta">› 2026</span></div>
+    </div>
+    <div id="fotos" class="a lleno" data-layout-ignore></div>
+    <div id="perm" class="a">
+      <h3>Code quiere hacer 10 cambios en tu PC</h3>
+      <div class="en">En la carpeta «Fotos»</div>
+      <div class="fila" style="top:170px"><i><svg class="ico"><use href="#i-si"/></svg></i><span>Crear la carpeta <b>2026</b></span></div>
+      <div class="fila" style="top:272px"><i><svg class="ico"><use href="#i-si"/></svg></i><span>Mover <b>IMG_3380.jpg</b> a <b>2026/IMG_3380.jpg</b></span></div>
+      <div class="fila" style="top:374px"><i><svg class="ico"><use href="#i-si"/></svg></i><span>Mover <b>IMG_3381.jpg</b> a <b>2026/IMG_3381.jpg</b></span></div>
+      <div class="fila" style="top:476px"><i><svg class="ico"><use href="#i-si"/></svg></i><span>Mover <b>IMG_3382.jpg</b> a <b>2026/IMG_3382.jpg</b></span></div>
+      <div class="pie"><p>Después lo puedes deshacer desde la conversación.</p><div class="bot linea" style="right:290px;top:38px;width:244px;height:100px;font-size:35px">No permitir</div><div class="bot solido" id="permitir10" style="right:36px;top:38px;width:238px;height:100px;font-size:37px">Permitir 10</div></div>
+    </div>
+  </div></section>
+
+  <!-- 38,4–40,8 s: comandos, con permiso -->
+  <section id="terminal" class="clip esc negra" data-start="38.4" data-duration="2.72" data-track-index="1"><div class="s" id="terminal-s">
+    <div class="chip">Code</div><h2 class="tit" id="t-cmd">Ejecuta|comandos</h2>
+    <div id="cmd" class="a"><h3>Code quiere ejecutar este comando en tu PC</h3><div class="orden">npm test</div><p>Code dice que es para: probar la página</p><div class="bot linea" style="right:310px;bottom:42px;width:270px;height:106px">No permitir</div><div class="bot solido" id="ejecutar" style="right:44px;bottom:42px;width:244px;height:106px">Ejecutar</div></div>
+    <div id="cmd-ok" class="a"><i><svg class="ico"><use href="#i-si"/></svg></i><div><b>Ejecutado: npm test</b><span>3 pruebas, ningún fallo</span></div></div>
+  </div></section>
+
+  <!-- charla -->
+  <section id="charla" class="clip esc negra" data-start="40.63" data-duration="5.02" data-track-index="0"><div class="s" id="charla-s">
+    <h2 class="tit" id="t3">Pregúntale|lo que sea</h2>
+    <div class="comp" id="comp1" style="top:620px">
+      <div class="texto"><span class="marca-agua" id="agua1">¿En qué trabajamos hoy?</span><span id="escrito1">¿Por qué el cielo es azul?</span></div>
+      <div class="abajo"><svg class="ico"><use href="#i-clip"/></svg><span>Mind Spark<i class="flechita"></i></span><span><em>Esfuerzo</em> Medio<i class="flechita"></i></span><span class="der"><svg class="ico"><use href="#i-mic"/></svg><svg class="ico" id="envia1"><use href="#i-envia"/></svg></span></div>
+    </div>
+    <div class="burbuja" id="b1" style="top:606px">¿Por qué el cielo es azul?</div>
+    <div class="resp" id="r1" style="top:786px">Porque el aire esparce la luz azul.</div>
+    <div class="a accion" id="ac0" style="left:130px;width:196px">Copiar</div><div class="a accion" id="ac1" style="left:346px;width:244px">Regenerar</div><div class="a accion" id="ac2" style="left:610px;width:340px">Profundizar más</div>
+    <div class="burbuja q" id="q1" style="top:606px">Corrige mi carta</div>
+    <div class="burbuja q" id="q2" style="top:744px">Ideas para mi negocio</div>
+    <div class="burbuja q" id="q3" style="top:882px">Explícame las fracciones</div>
+    <div class="burbuja q" id="q4" style="top:1020px">Hazme un horario</div>
+    <div class="burbuja q" id="q5" style="top:1158px">Escribe un poema</div>
+  </div></section>
+
+  <!-- retrato -->
+  <section id="retrato" class="clip esc negra" data-start="45.6" data-duration="5.12" data-track-index="1"><div class="s" id="retrato-s">
+    <div class="comp" id="comp3" style="top:1440px" data-layout-ignore>
+      <div class="texto"><span class="marca-agua">¿En qué trabajamos hoy?</span></div>
+      <div class="abajo"><svg class="ico"><use href="#i-clip"/></svg><span>Mind Spark<i class="flechita"></i></span><span><em>Esfuerzo</em> Medio<i class="flechita"></i></span><span class="der"><svg class="ico"><use href="#i-mic"/></svg><svg class="ico"><use href="#i-envia"/></svg></span></div>
+    </div>
+    <div id="f-foto" class="a lleno">
+      <svg width="1080" height="1920" viewBox="0 0 1080 1920" aria-hidden="true">
+        <defs><linearGradient id="pared" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fbeccf"/><stop offset="1" stop-color="#e9c58c"/></linearGradient>
+        <linearGradient id="cielo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9fd0ea"/><stop offset="1" stop-color="#e3f3f8"/></linearGradient>
+        <linearGradient id="barro" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#9c4d2c"/><stop offset=".45" stop-color="#cf7a4e"/><stop offset="1" stop-color="#a4532f"/></linearGradient></defs>
+        <rect width="1080" height="1920" fill="url(#pared)"/>
+        <path d="M430 520 1080 760V1500L430 1290Z" fill="#fff6df" opacity=".55"/>
+        <g><rect x="-60" y="560" width="470" height="800" rx="10" fill="#fffaf0"/><rect x="-60" y="592" width="432" height="736" fill="url(#cielo)"/><path d="M-60 1180C60 1100 150 1190 250 1140S352 1110 372 1120V1328H-60Z" fill="#8dbb84"/><rect x="150" y="592" width="22" height="736" fill="#fffaf0"/><rect x="-60" y="930" width="432" height="22" fill="#fffaf0"/></g>
+        <rect y="1530" width="1080" height="390" fill="#b87b48"/><rect y="1530" width="1080" height="26" fill="#d79f68"/>
+        <ellipse cx="570" cy="1552" rx="260" ry="26" fill="#7b4a26" opacity=".45"/>
+        <g id="hojas" transform="translate(560 1262)"></g>
+        <path d="M394 1258H726L688 1546H432Z" fill="url(#barro)"/><rect x="368" y="1216" width="384" height="74" rx="16" fill="url(#barro)"/><rect x="368" y="1276" width="384" height="14" fill="#7d3a1f" opacity=".45"/>
+      </svg>
+      <svg id="visor" class="a" style="left:0;top:0" width="1080" height="1920" viewBox="0 0 1080 1920" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round" aria-hidden="true"><path d="M120 760V690a30 30 0 0 1 30-30h70M860 660h70a30 30 0 0 1 30 30v70M960 1440v70a30 30 0 0 1-30 30h-70M220 1540h-70a30 30 0 0 1-30-30v-70"/></svg>
+    </div>
+    <div id="destello" class="a lleno" style="background:#fff"></div>
+    <div id="per-a" class="a persiana" style="top:0"></div><div id="per-b" class="a persiana" style="bottom:0"></div>
+    <h2 class="tit" id="t4a" style="color:#3b2412">Mándale|una foto</h2>
+    <h2 class="tit" id="t4b">Mándale|una foto</h2>
+    <div class="burbuja" id="b2" style="top:1012px">¿Por qué se pone amarilla?</div>
+    <div class="resp" id="r2" style="top:1172px">Le sobra agua. Deja secar la tierra.</div>
+  </div></section>
+
+  <!-- voz -->
+  <section id="voz" class="clip esc negra" data-start="50.23" data-duration="2.89" data-track-index="0"><div class="s" id="voz-s">
+    <h2 class="tit" id="t5">Háblale</h2>
+    <div class="comp" id="comp2" style="top:476px">
+      <div id="dicho" class="dicho">¿Qué cocino con dos huevos?</div>
+      <div class="abajo"><svg class="ico"><use href="#i-clip"/></svg><span>Mind Spark<i class="flechita"></i></span><span class="der"><span style="position:relative;display:block;width:48px;height:48px"><span id="mic-on" class="a" style="left:-24px;top:-24px;width:96px;height:96px"></span><svg class="ico a" id="mic-a" style="left:0;top:0"><use href="#i-mic"/></svg></span><svg class="ico"><use href="#i-envia"/></svg></span></div>
+    </div>
+    <div id="escuchando" class="a">Escuchando… (toca para detener)</div>
+    <div id="onda" class="a"></div>
+  </div></section>
+
+  <!-- 52,8–55,2 s: contesta en voz alta -->
+  <section id="lectura" class="clip esc negra" data-start="52.63" data-duration="2.89" data-track-index="1"><div class="s" id="lectura-s">
+    <h2 class="tit" id="t-lec">Y te contesta|en voz alta</h2>
+    <div class="resp" id="lec-texto" style="top:640px;text-align:center">Una tortilla con queso. Lista en cinco minutos.</div>
+    <div id="onda2" class="a"></div><div id="altavoz" class="a"><svg class="ico"><use href="#i-altavoz"/></svg></div>
+    <div class="comp" id="comp-lec" style="top:1440px" data-layout-ignore><div class="texto"><span class="marca-agua">¿En qué trabajamos hoy?</span></div><div class="abajo"><svg class="ico"><use href="#i-clip"/></svg><span>Mind Spark<i class="flechita"></i></span><span><em>Esfuerzo</em> Medio<i class="flechita"></i></span><span class="der"><svg class="ico"><use href="#i-mic"/></svg><svg class="ico"><use href="#i-envia"/></svg></span></div></div>
+  </div></section>
+
+  <!-- 55,2–57,6 s: archivos -->
+  <section id="archivos" class="clip esc negra" data-start="55.03" data-duration="2.89" data-track-index="0"><div class="s" id="archivos-s">
+    <h2 class="tit" id="t-arc">Lee tus|archivos</h2>
+    <div class="a arch" id="ar0" style="left:112px"><span style="background:#5b7fb5"><svg class="ico"><use href="#i-texto"/></svg></span>notas.txt</div><div class="a arch" id="ar1" style="left:409px"><span style="background:#2f8a57"><svg class="ico"><use href="#i-tabla"/></svg></span>ventas.csv</div><div class="a arch" id="ar2" style="left:706px"><span style="background:#b07a2c"><svg class="ico"><use href="#i-doc"/></svg></span>app.py</div>
+    <div class="burbuja" id="b-arc" style="top:950px">¿Cuál fue mi mejor mes?</div>
+    <div class="resp" id="r-arc" style="top:1124px">Enero, con 320 ventas.</div>
+    <div class="comp" id="comp-arc" style="top:1440px" data-layout-ignore><div class="texto"><span class="marca-agua">¿En qué trabajamos hoy?</span></div><div class="abajo"><svg class="ico"><use href="#i-clip"/></svg><span>Mind Spark<i class="flechita"></i></span><span><em>Esfuerzo</em> Medio<i class="flechita"></i></span><span class="der"><svg class="ico"><use href="#i-mic"/></svg><svg class="ico"><use href="#i-envia"/></svg></span></div></div>
+  </div></section>
+
+  <!-- 57,6–62,4 s: los tres agentes -->
+  <section id="agentes" class="clip esc negra" data-start="57.43" data-duration="5.29" data-track-index="1"><div class="s" id="agentes-s">
+    <h2 class="tit" id="t-ag">Agentes|especializados</h2>
+    <div class="a agente" id="ag0" style="top:600px"><i><svg class="ico"><use href="#i-buscar"/></svg></i><div><b>Investigación</b><span>Separa lo seguro de lo discutido</span></div></div><div class="a agente" id="ag1" style="top:814px"><i><svg class="ico"><use href="#i-term"/></svg></i><div><b>Programación</b><span>Escribe y depura código</span></div></div><div class="a agente" id="ag2" style="top:1028px"><i><svg class="ico"><use href="#i-balanza"/></svg></i><div><b>Análisis</b><span>Compara opciones</span></div></div>
+    <div id="ag-nota" class="a">Intervienen solos cuando hacen falta</div>
+  </div></section>
+
+  <!-- 62,4–67,2 s: los papeles -->
+  <section id="papeles" class="clip esc negra" data-start="62.23" data-duration="5.29" data-track-index="0"><div class="s" id="papeles-s">
+    <h2 class="tit" id="t-pa">Elige|su papel</h2>
+    <div id="pa-marco" class="a"></div><div id="pa-caja" class="a" data-layout-ignore><div class="s" id="pa-rollo"><div class="papel" id="pa0" style="top:282px">Programador</div><div class="papel" id="pa1" style="top:438px">Tutor de idiomas</div><div class="papel" id="pa2" style="top:594px">Escritor</div><div class="papel" id="pa3" style="top:750px">Chef</div><div class="papel" id="pa4" style="top:906px">Científico</div><div class="papel" id="pa5" style="top:1062px">Traductor</div><div class="papel" id="pa6" style="top:1218px">Comediante</div></div></div>
+  </div></section>
+
+  <!-- oculto -->
+  <section id="oculto" class="clip esc negra" data-start="67.03" data-duration="2.82" data-track-index="1"><div class="s" id="oculto-s">
+    <h2 class="tit" id="t9">Modo|incógnito</h2>
+    <div class="burbuja" id="b4">Te cuento un secreto</div>
+    <div id="aviso" class="a"><svg class="ico"><use href="#i-ojo"/></svg><span>Esta conversación no se guarda</span></div>
+  </div></section>
+
+  <!-- candado -->
+  <section id="candado" class="clip esc" data-start="69.6" data-duration="2.75" data-track-index="0"><div class="s" id="candado-s" style="background:#d9c59b">
+    <h2 class="tit oscuro" id="t10">Chats con|contraseña</h2>
+    <svg class="a" style="left:304px;top:596px" width="472" height="531" viewBox="0 0 400 450" aria-hidden="true"><path id="grillete" d="M92 210V142a108 108 0 0 1 216 0v68" fill="none" stroke="#18181b" stroke-width="46" stroke-linecap="round"/><g id="cuerpo"><rect x="34" y="196" width="332" height="246" rx="44" fill="#18181b"/><circle cx="200" cy="300" r="32" fill="#d9c59b"/><rect x="186" y="312" width="28" height="70" rx="14" fill="#d9c59b"/></g></svg>
+    <div id="fila-chat" class="a">Regalo de mamá<span>Protegido</span></div>
+  </div></section>
+
+  <!-- memoria -->
+  <section id="memoria" class="clip esc" data-start="72" data-duration="2.72" data-track-index="1"><div class="s" id="memoria-s" style="background:#ececf1">
+    <h2 class="tit oscuro" id="t11">Recuerda|tus gustos</h2>
+    <div id="ficha" class="a"><p>Instrucciones permanentes</p><div id="ordenes">Háblame claro
+y corto</div></div>
+  </div></section>
+
+  <!-- aparatos -->
+  <section id="aparatos" class="clip esc" data-start="74.23" data-duration="2.62" data-track-index="0"><div class="s" id="aparatos-s">
+    <div class="a lleno azul"></div>
+    <svg class="a" style="left:0;top:0" width="1080" height="1920" viewBox="0 0 1080 1920" aria-hidden="true" data-layout-ignore><path d="M-40 1240C220 1020 420 1360 700 1180S1010 900 1140 960V1960H-40Z" fill="#ffffff" opacity=".07"/><path d="M-40 1460C260 1300 470 1580 760 1420S1020 1210 1140 1260V1960H-40Z" fill="#ffffff" opacity=".1"/></svg>
+    <h2 class="tit" id="t12">En tu teléfono|y en tu PC</h2>
+    <div id="lap" class="a"><div class="pant">
+      <div class="lado">Chat IA+<span>Hoy</span><em>Mi negocio</em></div>
+      <div class="mini-b" style="right:32px;top:38px;font-size:34px">¿Por dónde íbamos?</div>
+      <div class="a" id="lin-pc" style="left:244px;top:160px;width:320px;font-size:38px;line-height:1.35">Seguimos donde lo dejaste.</div>
+    </div><div class="base"></div></div>
+    <div id="tel" class="a">
+      <div class="cab">Chat IA+</div>
+      <div class="mini-b" style="right:16px;top:100px;font-size:28px;letter-spacing:-.02em;padding:14px 16px;white-space:nowrap">¿Por dónde íbamos?</div>
+      <div class="a" id="lin-tel" style="left:22px;top:196px;width:276px;font-size:39px;line-height:1.32">Seguimos donde lo dejaste.</div>
+      <div class="caja"></div>
+    </div>
+    <div id="pozo" class="a lleno" style="background:#0b0b0d"></div>
+  </div></section>
+
+  <!-- 76,8–81,6 s: tus chats -->
+  <section id="muro1" class="clip esc negra" data-start="76.8" data-duration="5.12" data-track-index="1"><div class="s" id="muro1-s"><h2 class="tit" id="t-m1">Tus chats</h2><div class="fila-m m0" style="top:430px"><i><svg class="ico"><use href="#i-buscar"/></svg></i><span class="tx">Busca en tus chats</span></div><div class="fila-m m1" style="top:542px"><i><svg class="ico"><use href="#i-fijar"/></svg></i><span class="tx">Fija lo importante</span></div><div class="fila-m m2" style="top:654px"><i><svg class="ico"><use href="#i-rama"/></svg></i><span class="tx">Ramifica conversaciones</span></div><div class="fila-m m3" style="top:766px"><i><svg class="ico"><use href="#i-editar"/></svg></i><span class="tx">Edita y reenvía</span></div><div class="fila-m m4" style="top:878px"><i><svg class="ico"><use href="#i-copia"/></svg></i><span class="tx">Duplica un chat</span></div><div class="fila-m m5" style="top:990px"><i><svg class="ico"><use href="#i-guarda"/></svg></i><span class="tx">Guarda tus borradores</span></div><div class="fila-m m6" style="top:1102px"><i><svg class="ico"><use href="#i-baja"/></svg></i><span class="tx">Exporta a PDF y TXT</span></div><div class="fila-m m7" style="top:1214px"><i><svg class="ico"><use href="#i-nube"/></svg></i><span class="tx">Copia de seguridad</span></div></div></section>
+
+  <!-- 81,6–86,4 s: herramientas -->
+  <section id="muro2" class="clip esc negra" data-start="81.43" data-duration="5.29" data-track-index="0"><div class="s" id="muro2-s"><h2 class="tit" id="t-m2">Tus|herramientas</h2><div class="pieza p0" style="left:120px;top:436px"><i><svg class="ico"><use href="#i-rayo"/></svg></i><b>Atajos, como /traducir</b></div><div class="pieza p1" style="left:550px;top:436px"><i><svg class="ico"><use href="#i-foco"/></svg></i><b>Modo enfoque</b></div><div class="pieza p2" style="left:120px;top:662px"><i><svg class="ico"><use href="#i-pantalla"/></svg></i><b>Modo presentación</b></div><div class="pieza p3" style="left:550px;top:662px"><i><svg class="ico"><use href="#i-barras"/></svg></i><b>Tus estadísticas</b></div><div class="pieza p4" style="left:120px;top:888px"><i><svg class="ico"><use href="#i-num"/></svg></i><b>Contador de tokens</b></div><div class="pieza p5" style="left:550px;top:888px"><i><svg class="ico"><use href="#i-aviso"/></svg></i><b>Avisos al terminar</b></div><div class="pieza p6" style="left:120px;top:1114px"><i><svg class="ico"><use href="#i-llave"/></svg></i><b>Tu clave de API</b></div><div class="pieza p7" style="left:550px;top:1114px"><i><svg class="ico"><use href="#i-ventana"/></svg></i><b>App para Windows</b></div></div></section>
+
+  <!-- 86,4–91,2 s: a tu manera. La primera cambia el tema de verdad -->
+  <section id="muro3" class="clip esc negra" data-start="86.23" data-duration="5.47" data-track-index="1"><div class="s" id="muro3-s"><div class="a lleno" id="m3-o" style="background:#0b0b0d"><h2 class="tit" id="t-m3">A tu manera</h2><div class="fila-m m0" style="top:430px"><i><svg class="ico"><use href="#i-tema"/></svg></i><span class="tx">Claro u oscuro</span></div></div><div class="a lleno claro-m" id="m3-c"><h2 class="tit oscuro">A tu manera</h2><div class="fila-m m0" style="top:430px"><i><svg class="ico"><use href="#i-tema"/></svg></i><span class="tx">Claro u oscuro</span></div><div class="fila-m m1" style="top:542px"><i>ñ</i><span class="tx">Español e inglés</span></div><div class="fila-m m2" style="top:654px"><i>Aa</i><span class="tx">Tamaño del texto</span></div><div class="fila-m m3" style="top:766px"><i style="font-family:Lexend,sans-serif;font-weight:700">Ab</i><span class="tx" style="font-family:Lexend,sans-serif">Letra para dislexia</span></div><div class="fila-m m4" style="top:878px"><i><svg class="ico"><use href="#i-contraste"/></svg></i><span class="tx">Alto contraste</span></div><div class="fila-m m5" style="top:990px"><i><svg class="ico"><use href="#i-cursor"/></svg></i><span class="tx">Cursor grande</span></div><div class="fila-m m6" style="top:1102px"><i><svg class="ico"><use href="#i-lineas"/></svg></i><span class="tx">Vista compacta</span></div><div class="fila-m m7" style="top:1214px"><i><svg class="ico"><use href="#i-ojo"/></svg></i><span class="tx">Borrado automático</span></div></div></div></section>
+
+  <!-- 91,2–93,6 s: créditos -->
+  <section id="creditos" class="clip esc negra" data-start="91.03" data-duration="2.89" data-track-index="0"><div class="s" id="creditos-s">
+    <h2 class="tit" id="t-cr">Créditos|cada 4 horas</h2>
+    <svg class="a" style="left:260px;top:590px" width="560" height="560" viewBox="0 0 560 560" aria-hidden="true"><circle cx="280" cy="280" r="250" fill="none" stroke="#1f1f25" stroke-width="36"/><circle id="cr-aro" cx="280" cy="280" r="250" fill="none" stroke="#d9c59b" stroke-width="36" stroke-linecap="round" stroke-dasharray="1571 1571" transform="rotate(-90 280 280)"/></svg>
+    <div id="cr-num" class="a" data-layout-ignore><span id="cr0">0</span><span id="cr1">50</span><span id="cr2">100</span><span id="cr3">150</span><span id="cr4">200</span><span id="cr5">250</span><span id="cr6">300</span><span id="cr7">350</span><span id="cr8">400</span><span id="cr9">450</span><span id="cr10">500</span></div>
+    <div id="cr-sub" class="a">gratis</div><div id="cr-pie" class="a">Ultimate 2,000 · MAX 5,000</div>
+  </div></section>
+
+  <!-- 93,6–103,2 s: los tres planes, con las palabras y los precios de la app -->
+  <section id="planes" class="clip esc negra" data-start="93.43" data-duration="9.82" data-track-index="1"><div class="s" id="planes-s">
+    <h2 class="tit" id="t-pl">Elige tu plan</h2>
+    <div class="a plan" id="pl-free" style="top:436px;height:252px"><h3>Chat IA+</h3><div class="precio">Gratis</div><p class="q0" style="top:113px"><i><svg class="ico"><use href="#i-si"/></svg></i><span><b>500 créditos</b> cada 4 horas</span></p><p class="q1" style="top:173px"><i><svg class="ico"><use href="#i-si"/></svg></i><span>Mind Spark</span></p></div><div class="a plan" id="pl-ult" style="top:712px;height:318px"><h3>Ultimate</h3><div class="precio">$8<small>/mes</small></div><p class="q0" style="top:113px"><i><svg class="ico"><use href="#i-si"/></svg></i><span><b>2,000 créditos</b> cada 4 horas</span></p><p class="q1" style="top:173px"><i><svg class="ico"><use href="#i-si"/></svg></i><span>Mind Spark 2 y 2 Fast</span></p><p class="q2" style="top:233px"><i><svg class="ico"><use href="#i-si"/></svg></i><span>Code, agentes y tu clave de API</span></p></div><div class="a plan" id="pl-max" style="top:1054px;height:318px"><h3>MAX</h3><div class="precio">$19<small>/mes</small></div><p class="q0" style="top:113px"><i><svg class="ico"><use href="#i-si"/></svg></i><span><b>5,000 créditos</b> cada 4 horas</span></p><p class="q1" style="top:173px"><i><svg class="ico"><use href="#i-si"/></svg></i><span>Mind Spark 3 y 3 Fast</span></p><p class="q2" style="top:233px"><i><svg class="ico"><use href="#i-si"/></svg></i><span>Más Code y mensajes más largos</span></p></div>
+  </div></section>
+
+  <!-- 103,2–105,6 s: repaso a golpe de redoble -->
+  <section id="repaso" class="clip esc negra" data-start="103.2" data-duration="2.45" data-track-index="0"><div class="s"><div id="rep" class="a" data-layout-ignore></div></div></section>
+
+  <!-- fin -->
+  <section id="fin" class="clip esc negra" data-start="105.6" data-duration="6" data-track-index="1"><div class="s">
+    <img id="x-icono" class="a" src="assets/icono.png" alt="">
+    <div id="x-marca" class="a marca">Chat IA+</div>
+    <div id="x-gratis" class="a">Gratis: 500 créditos cada 4 horas</div>
+    <div id="x-sin" class="a">Sin tarjeta y sin anuncios</div>
+    <div id="x-boton" class="bot solido">chat-ia-plus.onrender.com</div>
+    <div id="x-nota" class="a">Mind Spark 2 y 3, agentes y Code: Ultimate y MAX.<br>Usar el PC: app para Windows.</div>
+  </div></section>
+
+  <!-- Los dos ratones -->
+  <div id="raton" class="clip esc" data-start="0" data-duration="111.6" data-track-index="2" style="z-index:50" data-layout-ignore>
+    <div id="fogonazo" class="a lleno"></div><div id="anillo" class="a"></div>
+    <div id="raton-ia" class="a puntero"><svg viewBox="0 0 74 100" aria-hidden="true"><path d="M5 5v76l18-16 13 31 16-7-13-30 25-2z" fill="#d9c59b" stroke="#101014" stroke-width="6" stroke-linejoin="round"/></svg><b>IA</b></div>
+    <div id="raton-i" class="a puntero"><svg viewBox="0 0 74 100" aria-hidden="true"><path d="M5 5v76l18-16 13 31 16-7-13-30 25-2z" fill="#fff" stroke="#101014" stroke-width="6" stroke-linejoin="round"/></svg><b id="tu">Tú</b></div>
+  </div>
+
+</div>
+
+<script>
+const VERSION = {"corta":false,"horizontal":true};
+const encoge = t => t;
+(() => {
+  const { corta: CORTA, horizontal: H } = VERSION, ANCHO = H ? 1920 : 1080, ALTO = H ? 1080 : 1920;
+  const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)], base = gsap.timeline({ paused: true });
+  // Todos los tiempos de abajo son los de la versión larga. En la de 85 segundos cada uno va a su sitio nuevo (mapa.js), y lo que dura mucho se encoge con su tramo
+  const T = t => (CORTA ? encoge(t) : t), con = (v, t) => (CORTA && v.duration > .3 ? { ...v, duration: Math.max(.3, T(t + v.duration) - T(t)) } : v);
+  const tl = { to: (q, v, t) => (base.to(q, con(v, t), T(t)), tl), fromTo: (q, a, v, t) => (base.fromTo(q, a, con(v, t), T(t)), tl), set: (q, v, t) => (base.set(q, v, T(t)), tl) };
+  let semilla = 20261229; const azar = () => { semilla = (semilla * 1664525 + 1013904223) >>> 0; return semilla / 4294967296; };
+  /* Versión completa, 111,6 s. Los tiempos salen de la canción: 100 golpes por minuto, 0,6 s cada uno, 2,4 s el compás. La caja del dembow cae a 0,45 · 0,9 · 1,65 · 2,1 s de cada compás.
+     Compases: 0 calculadora · 1-2 permiso · 3 nombre · 4-7 Mind Spark · 8-11 el esfuerzo sube con la música · 12 PRIMERA EXPLOSIÓN, la página · 14 carpetas · 16 comandos · 17-18 preguntar · 19-20 foto · 21 voz · 22 voz alta ·
+     23 archivos (o internet) · 24-25 agentes · 26-27 papeles · 28 incógnito · 29 contraseña · 30 memoria · 31 aparatos, redoble · 32 SEGUNDA EXPLOSIÓN, tus chats · 34 herramientas · 36 a tu manera · 38 créditos · 39-42 los planes · 43 repaso, redoble · 44 cierre */
+
+  /* ── Letras y palabras ── */
+  const trozo = (texto, clase) => { const s = document.createElement('span'); s.className = clase; s.textContent = texto; return s; };
+  function palabras(sel) { const el = $(sel), r = []; el.textContent.trim().split('|').forEach((l, i) => { if (!i) el.textContent = ''; if (i) el.append(document.createElement('br')); l.split(' ').forEach((w, j) => { if (j) el.append(' '); const s = trozo(w, 'p'); el.append(s); r.push(s); }); }); return r; }
+  function letras(sel, clase = 'c') { const el = $(sel), t = el.textContent, r = []; el.textContent = ''; for (const c of t) { const s = trozo(c, clase); el.append(s); r.push(s); } return r; }
+  const escribe = (sel, t, dura) => letras(sel).forEach((s, i, l) => tl.set(s, { opacity: 1 }, t + dura * i / l.length));
+  const dice = (sel, t, paso) => tl.fromTo(palabras(sel), { opacity: 0, filter: 'blur(6px)' }, { opacity: 1, filter: 'blur(0px)', duration: .16, stagger: paso, ease: 'power1.out' }, t);
+  const ve = (sel, t) => tl.set(sel, { opacity: 1 }, t), esconde = (sel, t) => tl.set(sel, { opacity: 0 }, t), oculta = sel => gsap.set(sel, { opacity: 0 });
+
+  /* ── Entradas y salidas ── */
+  const enfoca = (sel, t) => tl.fromTo(palabras(sel), { opacity: 0, filter: 'blur(12px)' }, { opacity: 1, filter: 'blur(0px)', duration: .2, stagger: .07, ease: 'power2.out' }, t);
+  const barre = (sel, t) => { palabras(sel); tl.fromTo(sel, { clipPath: 'inset(-8% 100% -20% 0%)' }, { clipPath: 'inset(-8% 0% -20% 0%)', duration: .42, ease: 'power3.out' }, t); };
+  const golpea = (sel, t) => { palabras(sel); tl.fromTo(sel, { opacity: 0, scale: 1.16 }, { opacity: 1, scale: 1, duration: .3, ease: 'expo.out' }, t); };
+  const sube = (sel, t) => { const p = palabras(sel); tl.fromTo(p, { opacity: 0, yPercent: 70 }, { opacity: 1, yPercent: 0, duration: .4, stagger: .06, ease: 'expo.out' }, t); };
+  const sale = (sel, t) => tl.to(sel, { opacity: 0, filter: 'blur(10px)', duration: .15, ease: 'power2.in' }, t);
+  const salta = (sel, t, desde = '50% 50%') => tl.fromTo(sel, { opacity: 0, scale: .6, transformOrigin: desde }, { opacity: 1, scale: 1, duration: .3, ease: 'back.out(1.6)' }, t);
+  // Una escena empuja a la otra: las dos se mueven a la vez y el golpe cae en lo más rápido del viaje
+  const empuja = (fuera, dentro, t, eje = 'x') => { const a = eje === 'x' ? ANCHO : ALTO, m = { duration: .44, ease: 'power3.inOut' }, n = T(t) - .16; base.to(fuera, { [eje]: -a, filter: 'blur(8px)', ...m }, n); base.fromTo(dentro, { [eje]: a, filter: 'blur(8px)' }, { [eje]: 0, filter: 'blur(0px)', ...m }, n); };
+  // Cuando la lista ya está entera, una luz recorre sus iconos al ritmo
+  const ola = (sel, n, t, paso, reposo = '#1f1f25', tinta = '#d9c59b') => { for (let i = 0; i < n; i++) tl.to(`${sel}${i} i`, { backgroundColor: '#d9c59b', color: '#0b0b0d', scale: 1.1, duration: .08, ease: 'power2.out' }, t + i * paso).to(`${sel}${i} i`, { backgroundColor: reposo, color: tinta, scale: 1, duration: .32, ease: 'power2.out' }, t + i * paso + .1); };
+  const fila = (sel, t) => { tl.fromTo(`${sel} .tx`, { opacity: 0, x: -60, filter: 'blur(8px)' }, { opacity: 1, x: 0, filter: 'blur(0px)', duration: .22, ease: 'power3.out' }, t); tl.fromTo(`${sel} i`, { opacity: 0, scale: .4 }, { opacity: 1, scale: 1, duration: .28, ease: 'back.out(1.7)' }, t); };
+
+  /* ── En horizontal, el título va a la izquierda y lo demás a la derecha. Cada grupo se mueve entero, y así las cuentas de dentro son las mismas ── */
+  if (H) {
+    const grupo = (dx, dy, ...sel) => { const que = sel.flatMap(s => $$(s)); if (!que.length) return; const g = document.createElement('div'); g.className = 'g'; g.style.left = `${dx}px`; g.style.top = `${dy}px`; que[0].before(g); g.append(...que); };
+    grupo(870, -412, '#calc', '#velo', '#marco', '#panel'); grupo(420, -325, '#n-se', '#n-marca', '#n-lema');
+    grupo(420, -325, '.ms-aro', '#ms-nombre', '#ms-lema'); grupo(870, -438, '#ms-panel'); grupo(420, -325, '#ms-estrella');
+    grupo(870, -488, '#ef-luz'); grupo(870, -488, '#ef', '.ef-desc', '#b3', '#c-panel'); grupo(870, -508, '#carpeta', '#fotos', '#perm'); grupo(870, -438, '#cmd', '#cmd-ok');
+    grupo(870, -370, '#b1', '#r1', '.accion', '#charla .q'); grupo(870, -380, '#b-web', '#w-tira', '#w-resp', '#w-fuentes'); grupo(870, -432, '#b2', '#r2'); grupo(870, -356, '#comp2', '#escuchando', '#onda');
+    grupo(870, -395, '#lec-texto', '#onda2', '#altavoz'); grupo(870, -363, '.arch', '#b-arc', '#r-arc'); grupo(870, -415, '.agente', '#ag-nota'); grupo(870, -410, '#pa-marco', '#pa-caja');
+    grupo(870, -340, '#b4', '#aviso'); grupo(870, -423, '#candado-s > svg', '#fila-chat'); grupo(870, -340, '#ficha'); grupo(870, -510, '#lap', '#tel');
+    grupo(870, -331, '#muro1 .fila-m'); grupo(870, -341, '#muro2 .pieza'); grupo(870, -331, '#m3-o .fila-m'); grupo(870, -331, '#m3-c .fila-m');
+    grupo(870, -385, '#creditos-s > svg', '#cr-num', '#cr-sub', '#cr-pie'); grupo(870, -364, '.plan'); grupo(420, -300, '#x-icono', '#x-marca', '#x-gratis', '#x-sin', '#x-boton', '#x-nota');
+    const pon = (el, a) => Object.entries(a).forEach(([k, v]) => el.setAttribute(k, v));
+    for (const s of $$('#mesa .s > svg, #aparatos-s > svg')) pon(s, { width: 1920, height: 1080, viewBox: '0 860 1080 1060', preserveAspectRatio: 'none' });
+    // La habitación de la planta, más ancha: la pared y la mesa llegan de lado a lado
+    const foto = $('#f-foto > svg'), [pared, mesa, canto] = foto.querySelectorAll(':scope > rect'); for (const s of [foto, $('#visor')]) pon(s, { width: 1920, height: 1080, viewBox: '-790 560 1920 1080' });
+    for (const r of [pared, mesa, canto]) pon(r, { x: -800, width: 2000 }); pon(foto.querySelector(':scope > path'), { d: 'M430 520 1200 804V1538L430 1290Z' });
+    // La página de la barbería: la franja azul de las tijeras pasa a la derecha
+    const franja = $('#sitio-in > svg'); franja.style.left = '1400px'; franja.style.top = '0'; pon(franja, { width: 520, height: 1080, viewBox: '0 0 520 1080' }); pon(franja.querySelector('rect'), { width: 520, height: 1080 });
+    const [tijeras, peine] = franja.querySelectorAll(':scope > g'); pon(tijeras, { transform: 'translate(176 400) rotate(-24) scale(.92)' }); pon(peine, { transform: 'translate(110 720)' });
+  }
+
+  /* ── Los ratones: R es el tuyo (blanco) y IA el suyo (champán). En horizontal van con el grupo de su escena, o a «h» si se les dice ── */
+  const DESP = H ? [[105.6, 420, -300], [86.4, 870, -331], [50.4, 870, -356], [38.4, 870, -438], [33.6, 870, -508], [19.2, 870, -488], [9.6, 870, -438], [0, 870, -412]] : [[0, 0, 0]], D = t => DESP.find(([a]) => t >= a - 1e-6).slice(1), [DX0, DY0] = D(0);
+  const R = '#raton-i', IA = '#raton-ia', va = (t0, t1, x, y, ease = 'power3.inOut', h = null) => { const [dx, dy] = D(t0), [a, b] = H && h ? h : [x + dx, y + dy]; base.to(R, { x: a, y: b, duration: T(t1) - T(t0), ease }, T(t0)); }, pon = (t, x, y) => { const [dx, dy] = D(t); tl.set(R, { x: x + dx, y: y + dy, opacity: 1 }, t); };
+  const hunde = (quien, t) => tl.to(quien, { scale: .86, transformOrigin: '6px 6px', duration: .06, ease: 'power2.out' }, t - .06).to(quien, { scale: 1, duration: .16, ease: 'power2.out' }, t + .03);
+  const clic = (t, boton) => { hunde(R, t); if (boton) tl.to(boton, { scale: .94, duration: .06, ease: 'power2.out' }, t - .04).to(boton, { scale: 1, duration: .18, ease: 'power2.out' }, t + .05); };
+  oculta([R, '#tu']);
+
+  /* ═════ 0 · 0–2,4 s: teclea al compás de la caja ═════ */
+  const K = { '4': [261.75, 1083], '5': [447.25, 1083], '8': [447.25, 999], por: [818.25, 999], '1': [261.75, 1167], '6': [632.75, 1083], igual: [818.25, 1251] };
+  palabras('#t1');
+  const marcoEn = k => ({ x: K[k][0] - 99.5, y: K[k][1] - 49 }), puntaEn = k => ({ x: K[k][0] + 24 + DX0, y: K[k][1] + 12 + DY0 });
+  gsap.set('#marco', marcoEn('5')); gsap.set(IA, puntaEn('5'));
+  const viaje = (k, t0, t1) => { tl.to('#marco', { ...marcoEn(k), duration: t1 - t0, ease: 'power3.inOut' }, t0); tl.to(IA, { ...puntaEn(k), duration: t1 - t0 - .02, ease: 'power3.inOut' }, t0 + .02); };
+  viaje('4', .06, .4); viaje('8', .54, .85); viaje('por', .96, 1.17); viaje('1', 1.28, 1.6); viaje('6', 1.74, 2.05); viaje('igual', 2.16, 2.42);
+  const tecla = (id, t, color, hundida) => tl.to(id, { scale: .92, backgroundColor: hundida, duration: .06, ease: 'power2.out' }, t - .04).to(id, { scale: 1, backgroundColor: color, duration: .2, ease: 'power2.out' }, t + .08);
+  tecla('#k-4', .45, '#ffffff', '#d5dbe3'); tecla('#k-8', .9, '#ffffff', '#d5dbe3'); tecla('#k-por', 1.2, '#f9f9fa', '#d5dbe3'); tecla('#k-1', 1.65, '#ffffff', '#d5dbe3'); tecla('#k-6', 2.1, '#ffffff', '#d5dbe3');
+  for (const t of [.45, .9, 1.2, 1.65, 2.1]) hunde(IA, t);
+  oculta(['#v4', '#v48', '#v1', '#v16', '#e1']);
+  const cambia = (a, b, t) => { esconde(a, t); ve(b, t); };
+  cambia('#v0', '#v4', .45); cambia('#v4', '#v48', .9); ve('#e1', 1.2); cambia('#v48', '#v1', 1.65); cambia('#v1', '#v16', 2.1);
+
+  /* ═════ 1-2 · 2,4–7,2 s: el permiso ═════ */
+  sale('#t1', 2.27); enfoca('#t2', 2.46);
+  tl.fromTo('#velo', { opacity: 0 }, { opacity: 1, duration: .3, ease: 'power1.out' }, 2.44);
+  tl.fromTo('#panel', { y: 1300, opacity: 1 }, { y: 0, duration: .52, ease: 'expo.out' }, 2.4);
+  pon(3.3, 1170, 1620); ve('#tu', 3.3); va(3.32, 4.2, 832, 1100, 'power3.out'); clic(4.8, '#permitir');
+  tl.to('#panel', { y: -120, opacity: 0, scale: .96, duration: .2, ease: 'power3.in' }, 4.86); tl.to('#velo', { opacity: 0, duration: .2 }, 4.88);
+  va(4.92, 5.28, 1180, 1480, 'power2.in'); esconde('#tu', 5.7);
+  tecla('#k-igual', 5.4, '#0a5fb4', '#063f7a'); hunde(IA, 5.4);
+  sale('#t2', 5.24);
+  oculta(['#gran', '#gran-expr', '#tapa']);
+  tl.fromTo('#claridad', { clipPath: `circle(0px at ${820 + DX0}px ${800 + DY0}px)` }, { clipPath: `circle(1900px at ${820 + DX0}px ${800 + DY0}px)`, duration: .5, ease: 'power2.inOut' }, 5.42);
+  ve('#gran', 5.42); esconde(['#v16', '#e1'], 5.42); esconde(IA, 5.6);
+  tl.fromTo('#gran-num', { scale: .23, x: H ? 692 : 242, y: H ? -156 : -74 }, { scale: 1, x: 0, y: 0, duration: .46, ease: 'power3.inOut' }, 5.42);
+  tl.fromTo('#gran-expr', { opacity: 0, filter: 'blur(8px)' }, { opacity: 1, filter: 'blur(0px)', duration: .16 }, 5.84);
+  tl.to('#gran', { scale: 46, duration: .42, ease: 'power3.in' }, 6.76);
+  tl.to('#tapa', { opacity: 1, duration: .1, ease: 'none' }, 7.06);
+
+  /* ═════ 3 · 7,2–9,6 s: el nombre ═════ */
+  { const l = letras('#n-marca', 'l'); l.at(-1).classList.add('mas'); tl.fromTo(l, { opacity: 0, filter: 'blur(18px)', scale: 1.5 }, { opacity: 1, filter: 'blur(0px)', scale: 1, duration: .34, stagger: .035, ease: 'power3.out' }, 7.17); }
+  tl.fromTo('#n-se', { opacity: 0 }, { opacity: 1, duration: .2 }, 7.3); dice('#n-lema', 7.65, .05);
+  tl.to('#nombre-s', { opacity: 0, scale: .94, filter: 'blur(10px)', duration: .16, ease: 'power2.in' }, 9.45);
+
+  /* ═════ 4-7 · 9,6–19,2 s: Mind Spark ═════ */
+  tl.fromTo('#ms-estrella', { scale: 0, rotation: -200, transformOrigin: '50% 50%' }, { scale: 1, rotation: 0, duration: .7, ease: 'expo.out' }, 9.6);
+  oculta(['.ms-aro']); [['#ms-aro1', 9.6], ['#ms-aro2', 10.8]].forEach(([a, t]) => tl.fromTo(a, { opacity: .95, scale: .35 }, { opacity: 0, scale: 3.4, duration: 1.15, ease: 'power2.out', immediateRender: false }, t));
+  { const l = letras('#ms-nombre', 'l'); tl.fromTo(l, { opacity: 0, filter: 'blur(16px)' }, { opacity: 1, filter: 'blur(0px)', duration: .28, stagger: .035, ease: 'power2.out' }, 9.75); }
+  if (CORTA) oculta('#ms-lema'); else dice('#ms-lema', 10.5, .08);
+  tl.to('#ms-estrella', { scale: 1.16, duration: .1, ease: 'power2.out' }, 10.78).to('#ms-estrella', { scale: 1, duration: .24, ease: 'power2.out' }, 10.9);
+  sale('#ms-nombre', 11.78); if (!CORTA) sale('#ms-lema', 11.78);
+  tl.to('#ms-estrella', { x: H ? 90 : -360, y: H ? -158 : -45, scale: .19, rotation: 90, duration: .42, ease: 'power3.inOut' }, 11.72);
+  golpea('#t-ms', 12); tl.fromTo('#ms-panel', { opacity: 0, rotationX: -48, y: 150, transformPerspective: 1500, transformOrigin: '50% 100%' }, { opacity: 1, rotationX: 0, y: 0, duration: .55, ease: 'expo.out' }, 11.96);
+  oculta('#ms-sel'); ve('#ms-sel', 12.6);
+  for (let i = 0; i < 5; i++) { const t = 12.6 + i * .6; tl.fromTo(`#ms-f${i}`, { opacity: 0, x: -70, filter: 'blur(8px)' }, { opacity: 1, x: 0, filter: 'blur(0px)', duration: .24, ease: 'power3.out' }, t); if (i) tl.to('#ms-sel', { y: i * 132, duration: .18, ease: 'power3.out' }, t); }
+  tl.fromTo('#comp-ms', { y: H ? 560 : 520 }, { y: 0, duration: .5, ease: 'expo.out' }, 12.2);
+  tl.to('#ms-sel', { y: 0, duration: .3, ease: 'power3.inOut' }, 15.75); oculta('#ms-e2');
+  pon(15.6, 1170, 1560); va(15.62, 16.5, 640, 1300, 'power3.out'); tl.to('#ms-sel', { y: 4 * 132, duration: .24, ease: 'power3.out' }, 16.3); clic(16.8, '#ms-sel');
+  tl.to('#ms-f4 em', { backgroundColor: '#d9c59b', color: '#0b0b0d', duration: .14 }, 16.82); cambia('#ms-e1', '#ms-e2', 16.86); tl.fromTo('#ms-e2', { color: '#d9c59b' }, { color: '#ececf1', duration: .8 }, 16.88);
+  va(17.25, 18.2, 640, 1692, 'power3.inOut', [612, 807]); clic(18.6, '#ms-esf'); tl.to('#ms-esf', { color: '#d9c59b', duration: .1 }, 18.6);
+  empuja('#cerebro-s', '#code-s', 19.2); va(18.8, 19.15, 1180, 1500, 'power2.in', [470, 1190]);
+
+  /* ═════ 8-11 · 19,2–28,8 s: el esfuerzo. Cada nivel, un compás; el último trae el redoble ═════ */
+  const CODIGO = `<!doctype html>
+<html lang="es">
+<head>
+  <title>Barbería El Corte</title>
+  <style>
+    body { background: #f4ead9 }
+    h1 { font: 262px 'League Gothic' }
+    .boton { background: #a3262a }
+    .poste { animation: girar 2s }
+    #cita { border-radius: 24px }
+  </style>
+</head>
+<body>
+  <nav>Servicios · Galería</nav>
+  <header>
+    <h1>Barbería <em>El Corte</em></h1>
+    <p>Cortes, barba y cejas</p>
+    <a class="boton" href="#cita">
+      Reserva tu cita
+    </a>
+    <div class="poste"></div>
+  </header>
+  <section id="servicios">
+    <article>Corte clásico</article>
+    <article>Barba</article>
+    <article>Cejas</article>
+  </section>
+  <form id="cita">
+    <input name="nombre" required>
+    <input name="hora" type="time">
+    <button>Confirmar</button>
+  </form>
+  <script src="citas.js"><\/script>
+</body>
+</html>`.split('\n');
+  { const caja = $('#c-lineas'), visibles = 10, cuando = i => i < 23 ? 24.15 + i * .15 : 27.6 + (i - 22) * .088;
+    CODIGO.forEach((l, i) => { const d = document.createElement('div'); l.split(/(<\/?!?[a-z0-9]+|\/?>|"[^"]*"|\b[a-z-]+(?==)|\/\*.*?\*\/)/g).forEach(p => { if (!p) return; d.append(trozo(p, /^<|>$/.test(p) ? 'g' : /^"|^[a-z-]+$/.test(p) && l.includes(`${p}=`) ? 'h' : 'n')); }); d.style.opacity = 0; caja.append(d);
+      tl.set(d, { opacity: 1 }, cuando(i)); if (i >= visibles) tl.to(caja, { y: -43 * (i - visibles + 1), duration: i < 23 ? .09 : .05, ease: 'power2.out' }, cuando(i) - .02); }); }
+  palabras('#t6'); oculta(['#t7', '#chip-code', '.ef-desc', '#c-cab']);
+  gsap.set('#ef0', { color: '#0b0b0d' });
+  [19.2, 21.6, 24, 26.4].forEach((t, i) => { if (i) { tl.to('#ef-pill', { x: i * 209, duration: .3, ease: 'back.out(1.5)' }, t); tl.set(`#ef${i - 1}`, { color: '#8f8f9a' }, t + .05); tl.set(`#ef${i}`, { color: '#0b0b0d' }, t + .09); esconde(`#efd${i - 1}`, t); }
+    tl.fromTo(`#efd${i}`, { filter: 'blur(8px)' }, { opacity: 1, filter: 'blur(0px)', duration: .2 }, t + (i ? .06 : .3)); tl.to('#ef-luz', { opacity: [.16, .36, .62, 1][i], scale: [.7, .82, .94, 1.1][i], duration: .5, ease: 'power2.out' }, t); tl.to('#c-panel', { borderColor: ['rgba(255,255,255,.14)', 'rgba(217,197,155,.34)', 'rgba(217,197,155,.62)', 'rgba(217,197,155,1)'][i], duration: .3 }, t + .05); });
+  gsap.set('#ef-luz', { opacity: 0, scale: .6 });
+  tl.fromTo('#b3', { opacity: 0, x: 90 }, { opacity: 1, x: 0, duration: .3, ease: 'power3.out' }, 19.5);
+  tl.fromTo('#c-panel', { opacity: 0, height: 80 }, { opacity: 1, height: 214, duration: .34, ease: 'power3.out' }, 19.8); dice('#ef-a', 19.98, .045);
+  tl.to('#c-panel', { height: 446, duration: .34, ease: 'back.out(1.2)' }, 21.62); [0, 1, 2].forEach(i => tl.fromTo(`#ef-p${i}`, { opacity: 0, x: -50 }, { opacity: 1, x: 0, duration: .24, ease: 'power3.out' }, 21.9 + i * .3));
+  sale(['#ef-a', '#ef-p0', '#ef-p1', '#ef-p2'], 23.86); tl.to('#c-panel', { height: 572, duration: .34, ease: 'back.out(1.2)' }, 24); tl.to('#c-cab', { opacity: 1, duration: .2 }, 24.02);
+  tl.to('#code-s', { scale: 1.06, transformOrigin: '50% 62%', duration: 1.18, ease: 'power2.in' }, 27.6).set('#code-s', { scale: 1 }, 28.8);
+  for (let i = 0; i < 16; i++) tl.set('#c-panel', { x: (i % 2 ? 1 : -1) * (1 + i * .6) }, 27.6 + i * .075); tl.set('#c-panel', { x: 0 }, 28.8);
+
+  /* ═════ 12-13 · 28,8–33,6 s: PRIMERA EXPLOSIÓN, la página ═════ */
+  pon(27.4, 1170, 1420); va(27.42, 28.3, 832, 972, 'power3.out'); clic(28.8, '#c-vis'); va(28.92, 29.3, 1180, 1240, 'power2.in');
+  tl.to('#c-pill', { x: 167, width: 233, duration: .16, ease: 'power3.out' }, 28.8); tl.set('#c-cod', { color: '#a8a8b3' }, 28.83); tl.set('#c-vis', { color: '#ffffff' }, 28.83);
+  sale('#t6', 28.66); tl.to(['#ef', '#efd3', '#b3', '#ef-luz', ...(H ? ['#c-panel'] : [])], { opacity: 0, duration: .12 }, 28.8);
+  // La página nace en el borde de abajo del código. En vertical sube y luego llena la pantalla; en horizontal se abre a media escala junto al título y luego crece
+  const NACE = H ? 'inset(990px 100px 90px 1000px round 34px)' : 'inset(1478px 130px 442px 130px round 34px)', ABRE = H ? 'inset(270px 60px 270px 900px round 34px)' : 'inset(588px 0px 0px 0px round 54px)';
+  tl.fromTo('#sitio', { clipPath: NACE }, { clipPath: ABRE, duration: .56, ease: 'expo.out', immediateRender: false }, 28.8);
+  gsap.set('#sitio', { clipPath: NACE });
+  if (H) tl.fromTo('#sitio-in', { x: 900, y: 470, scale: .5, transformOrigin: '0 0' }, { x: 900, y: 270, scale: .5, duration: .56, ease: 'expo.out' }, 28.8); else tl.fromTo('#sitio-in', { y: 820 }, { y: 500, duration: .56, ease: 'expo.out' }, 28.8);
+  sube('#t7', 28.88); tl.set('#t7', { opacity: 1 }, 28.86); tl.to('#chip-code', { opacity: 1, duration: .16 }, 29);
+  tl.to('#sitio', { clipPath: 'inset(0px 0px 0px 0px round 0px)', duration: .56, ease: 'power3.inOut' }, 30.6).to('#sitio-in', { ...(H ? { x: 0, scale: 1 } : {}), y: 0, duration: .56, ease: 'power3.inOut' }, 30.6); sale('#t7', 30.6);
+  tl.fromTo('#s-rayas', { y: 0 }, { y: 460, duration: 5.3, ease: 'none' }, 28.8);
+  for (const [id, s] of [['#tij-a', 1], ['#tij-b', -1]]) { $(id).setAttribute('transform', `rotate(${-9 * s})`); for (let i = 0; i < 11; i++) tl.to(id, { attr: { transform: `rotate(${(i % 2 ? -9 : 13) * s})` }, duration: .3, ease: 'sine.inOut' }, 30.75 + i * .3); }
+  pon(30.95, 1170, 1560); va(30.98, 31.6, 420, 1026, 'power3.out', [470, 800]); tl.to('#s-boton', { backgroundColor: '#82191d', duration: .12 }, 31.6); clic(31.8, '#s-boton');
+  oculta('#s-ok'); tl.fromTo('#s-ok', { opacity: 0, scale: .7, transformOrigin: '20% 0%' }, { opacity: 1, scale: 1, duration: .34, ease: 'back.out(1.5)', immediateRender: false }, 31.86);
+
+  /* ═════ 14-15 · 33,6–38,4 s: las carpetas ═════ */
+  const NOTAS = [['#9fd3ec', '<rect y="112" width="226" height="84" fill="#3b8fb5"/><path d="M0 160q56-26 113 0t113 0v36H0z" fill="#f2dca6"/><circle cx="170" cy="48" r="26" fill="#ffd35c"/>'], ['#cfe3f2', '<path d="M-10 196 74 58l52 84 34-48 80 102z" fill="#5c7c8c"/><path d="m74 58 20 32-20 14-18-14z" fill="#fff"/>'], ['#f6a05c', '<circle cx="113" cy="124" r="52" fill="#ffe08a"/><path d="M0 128h226v68H0z" fill="#8b3f5e"/>'], ['#1c2747', '<circle cx="164" cy="56" r="30" fill="#f4ecc8"/><circle cx="176" cy="46" r="26" fill="#1c2747"/><g fill="#fff"><circle cx="40" cy="40" r="4"/><circle cx="84" cy="78" r="3"/><circle cx="58" cy="128" r="4"/><circle cx="196" cy="130" r="3"/></g>'], ['#f7d7dd', '<g fill="#d8506c"><circle cx="113" cy="60" r="30"/><circle cx="150" cy="88" r="30"/><circle cx="136" cy="130" r="30"/><circle cx="90" cy="130" r="30"/><circle cx="76" cy="88" r="30"/></g><circle cx="113" cy="100" r="22" fill="#ffd35c"/>'], ['#fbe7c6', '<rect x="48" y="96" width="130" height="64" rx="10" fill="#b8653a"/><path d="M48 96h130v20q-16 16-32 0t-33 0-33 0-32 0z" fill="#fff"/><rect x="108" y="54" width="10" height="42" fill="#d8506c"/><circle cx="113" cy="46" r="9" fill="#ffb02e"/>'], ['#5fa866', '<path d="M0 130h226v66H0z" fill="#4c9156"/><circle cx="113" cy="104" r="40" fill="#fff"/><path d="m113 82 20 15-8 24h-24l-8-24z" fill="#1b1b20"/>'], ['#d9c9ea', '<g fill="#4b3f72"><rect x="20" y="84" width="44" height="112"/><rect x="74" y="44" width="50" height="152"/><rect x="134" y="98" width="36" height="98"/><rect x="178" y="68" width="34" height="128"/></g>'], ['#bfe3c4', '<path d="M46 104 113 48l67 56z" fill="#a3262a"/><rect x="62" y="104" width="102" height="72" fill="#fff6e4"/><rect x="100" y="128" width="28" height="48" fill="#7b4a26"/><path d="M0 176h226v20H0z" fill="#5b9a5f"/>']];
+  { const f = $('#fotos'), revuelto = [[112, 730, -14], [350, 712, 9], [674, 726, -7], [190, 960, 12], [486, 930, -17], [710, 980, 15], [112, 1196, 7], [400, 1196, -10], [676, 1216, 5]];
+    NOTAS.forEach(([fondo, dentro], i) => { const d = document.createElement('div'); d.className = 'a ff'; d.id = `ff${i}`; d.innerHTML = `<svg viewBox="0 0 226 196" aria-hidden="true"><rect width="226" height="196" fill="${fondo}"/>${dentro}</svg><p>IMG_${3380 + i}</p>`; f.append(d);
+      const [x, y, r] = revuelto[i], fx = 128 + (i % 3) * 292, fy = 716 + Math.floor(i / 3) * 258, t = 36.7 + i * .075;
+      tl.fromTo(d, { x, y, rotation: r }, { x: fx, y: fy, rotation: 0, duration: .4, ease: 'back.out(1.35)' }, t); }); }
+  tl.fromTo('#orden-s', { clipPath: `circle(0px at ${H ? '474px 804px' : '424px 1030px'})` }, { clipPath: `circle(2100px at ${H ? '474px 804px' : '424px 1030px'})`, duration: .42, ease: 'power2.in' }, 33.6);
+  barre('#t8', 33.84); va(33.65, 34.1, -140, 1420, 'power2.in', [-140, 1180]);
+  tl.fromTo('#perm', { x: 1010, filter: 'blur(14px)' }, { x: 0, filter: 'blur(0px)', duration: .46, ease: 'expo.out' }, 34.35);
+  pon(35.3, 1170, 1600); ve('#tu', 35.3); va(35.34, 36.1, 850, 1300, 'power3.out'); clic(36.6, '#permitir10'); va(36.74, 37.1, 1190, 1560, 'power2.in');
+  tl.to('#perm', { scale: .9, opacity: 0, duration: .18, ease: 'power3.in' }, 36.66);
+  oculta('#ruta'); tl.to('#ruta', { opacity: 1, duration: .12 }, 37.05);
+
+  /* ═════ 16 · 38,4–40,8 s: comandos ═════ */
+  golpea('#t-cmd', 38.4); tl.fromTo('#cmd', { y: 1100, rotationX: 34, transformPerspective: 1500 }, { y: 0, rotationX: 0, duration: .46, ease: 'expo.out' }, 38.42);
+  pon(38.56, 1170, 1560); va(38.58, 39.04, 850, 1082, 'power3.out'); clic(39.15, '#ejecutar'); va(39.32, 39.7, 1190, 1480, 'power2.in'); esconde('#tu', 39.75);
+  oculta('#cmd-ok'); tl.fromTo('#cmd-ok', { opacity: 0, y: 60, scale: .92 }, { opacity: 1, y: 0, scale: 1, duration: .32, ease: 'back.out(1.5)', immediateRender: false }, 39.3); empuja('#terminal-s', '#charla-s', 40.8);
+
+  /* ═════ 17-18 · 40,8–45,6 s: preguntar ═════ */
+  gsap.set('#comp1', { y: H ? 0 : 820 }); oculta(['#escrito1', '.accion']);
+  palabras('#t3'); tl.fromTo('#b1', { opacity: 0, y: 160, scale: .94 }, { opacity: 1, y: 0, scale: 1, duration: .34, ease: 'power3.out' }, 40.92); dice('#r1', 41.15, .045);
+  tl.to($$('#r1 .p').at(-1), { color: '#d9c59b', duration: .2 }, 41.9);
+  [0, 1, 2].forEach(i => tl.fromTo(`#ac${i}`, { opacity: 0, y: 40, scale: .9 }, { opacity: 1, y: 0, scale: 1, duration: .26, ease: 'back.out(1.6)', immediateRender: false }, 41.85 + i * .15));
+  const QUE = ['#q1', '#q2', '#q3', '#q4', '#q5'];
+  if ($('#internet')) { // el segundo compás enseña «Busca en internet»: solo en la versión para cuando esté publicada
+    oculta(QUE); empuja('#charla-s', '#internet-s', 43.2); palabras('#t-web'); oculta(['#w-e1', '#w-fuentes b']);
+    tl.fromTo('#w-pil', { backgroundColor: 'rgba(217,197,155,0)', color: '#ececf1', borderColor: 'rgba(255,255,255,.34)' }, { backgroundColor: '#d9c59b', color: '#0b0b0d', borderColor: '#d9c59b', duration: .1 }, 43.5); tl.to('#w-pil', { scale: 1.16, duration: .08, ease: 'power2.out' }, 43.48).to('#w-pil', { scale: 1, duration: .22, ease: 'power2.out' }, 43.56);
+    tl.fromTo('#w-tira', { opacity: 0, y: 80, scale: .94 }, { opacity: 1, y: 0, scale: 1, duration: .28, ease: 'back.out(1.4)' }, 43.65); tl.fromTo('#w-tira i', { rotation: -24 }, { rotation: 0, duration: .5, ease: 'back.out(3)' }, 43.65); cambia('#w-e0', '#w-e1', 44.1);
+    tl.fromTo('#w-resp', { opacity: 0, y: 50, filter: 'blur(8px)' }, { opacity: 1, y: 0, filter: 'blur(0px)', duration: .24, ease: 'power3.out' }, 44.1); tl.to('#w-fuentes b', { opacity: 1, duration: .16 }, 44.4); [0, 1, 2].forEach(i => salta(`#w-f${i}`, 44.4 + i * .15));
+  } else if (CORTA) oculta(QUE); else {
+    sale(['#b1', '#r1', '#ac0', '#ac1', '#ac2'], 43.05);
+    QUE.forEach((q, i) => tl.fromTo(q, { opacity: 0, x: 150, scale: .88, transformOrigin: '100% 60%' }, { opacity: 1, x: 0, scale: 1, duration: .3, ease: 'back.out(1.35)' }, 43.2 + i * .3));
+  }
+
+  /* ═════ 19-20 · 45,6–50,4 s: la foto ═════ */
+  { const g = $('#hojas'), NS = 'http://www.w3.org/2000/svg', verde = ['#2f6b41', '#3f8250', '#57995f', '#6faa6c'], amarillo = ['#d8ad2f', '#e6c558', '#c99a2b'];
+    const plan = [[-96, .74, 1], [94, .78, 1], [-74, .98, 0], [73, 1.02, 0], [-52, 1.16, 0], [50, 1.12, 1], [-31, 1.3, 0], [30, 1.34, 0], [-11, 1.42, 1], [11, 1.5, 0], [-62, .66, 1], [62, .7, 0], [0, 1.18, 0]];
+    plan.forEach(([giro, largo, seca], i) => { const color = seca ? amarillo[i % 3] : verde[i % 4], h = document.createElementNS(NS, 'g'), d = document.createElementNS(NS, 'g');
+      h.setAttribute('transform', `translate(${giro * .5} 0) rotate(${giro}) scale(${largo})`); d.setAttribute('class', 'hoja');
+      d.innerHTML = `<path d="M0 8C74-70 92-216 0-388C-92-216-74-70 0 8Z" fill="${color}"/><path d="M0 8C74-70 92-216 0-388Z" fill="#000" opacity=".09"/><path d="M0 0V-350" stroke="#fff" stroke-opacity=".32" stroke-width="5" fill="none"/>${seca ? '<ellipse cx="-20" cy="-250" rx="13" ry="21" fill="#9a6a1d" opacity=".55"/><ellipse cx="22" cy="-150" rx="10" ry="16" fill="#9a6a1d" opacity=".5"/>' : ''}`;
+      h.append(d); g.append(h); });
+    $$('.hoja').forEach((h, i) => tl.fromTo(h, { attr: { transform: `rotate(${i % 2 ? 9 : -9})` } }, { attr: { transform: 'rotate(0)' }, duration: .95, ease: 'elastic.out(1, 0.55)' }, 45.6 + i * .012)); }
+  oculta(['#destello', '#t4b']);
+  tl.fromTo('#per-a', { yPercent: 0 }, { yPercent: -101, duration: .16, ease: 'power3.in' }, 45.6); tl.fromTo('#per-b', { yPercent: 0 }, { yPercent: 101, duration: .16, ease: 'power3.in' }, 45.6);
+  barre('#t4a', 45.74); palabras('#t4b');
+  tl.fromTo('#visor', { opacity: 0, scale: 1.12, transformOrigin: '50% 57%' }, { opacity: 1, scale: 1, duration: .34, ease: 'expo.out' }, 45.9);
+  tl.set('#destello', { opacity: .95 }, 46.8).to('#destello', { opacity: 0, duration: .3, ease: 'power2.out' }, 46.84); esconde('#visor', 46.8);
+  tl.fromTo('#f-foto', { x: 0, y: 0, scale: 1, clipPath: 'inset(0px 0px 0px 0px round 0px)' }, { ...(H ? { x: 1068.5, y: 129.8, scale: .4222, clipPath: 'inset(100px 140px 80px 880px round 90px)' } : { x: 532, y: 304, scale: .4222, clipPath: 'inset(710px 90px 310px 90px round 90px)' }), duration: .56, ease: 'power3.inOut' }, 46.96);
+  tl.fromTo('#comp3', { y: H ? 560 : 520 }, { y: 0, duration: .5, ease: 'expo.out' }, 47.16);
+  // En horizontal la foto pasa por encima del título al encogerse: se apaga antes y vuelve en blanco
+  if (H) { sale('#t4a', 46.9); tl.fromTo('#t4b', { opacity: 0, filter: 'blur(8px)' }, { opacity: 1, filter: 'blur(0px)', duration: .2 }, 47.26); } else cambia('#t4a', '#t4b', 47.26);
+  tl.fromTo('#b2', { opacity: 0, x: 120 }, { opacity: 1, x: 0, duration: .3, ease: 'power3.out' }, 47.42); dice('#r2', 47.7, .055);
+  tl.to($$('#r2 .p')[2], { color: '#d9c59b', duration: .2 }, 48.45);
+  empuja('#retrato-s', '#voz-s', 50.4, 'y');
+
+  /* ═════ 21 · 50,4–52,8 s: háblale ═════ */
+  { const o = $('#onda'), n = 34; for (let i = 0; i < n; i++) { const b = document.createElement('i'); o.append(b); const alto = .2 + .8 * Math.sin(Math.PI * (i + 1) / (n + 1)), k = Array.from({ length: 19 }, () => +(.05 + alto * (.1 + .85 * azar())).toFixed(3)); k[0] = .035; gsap.set(b, { scaleY: .035 }); tl.to(b, { keyframes: { scaleY: k, easeEach: 'sine.inOut' }, duration: 1.8, ease: 'none' }, 50.87); } }
+  oculta(['#mic-on', '#escuchando']);
+  palabras('#t5');
+  pon(50.4, 1160, 1240); va(50.4, 50.78, 812, 728, 'power3.out'); clic(50.85); va(51.05, 51.45, 1170, 1130, 'power2.in');
+  tl.fromTo('#mic-on', { opacity: 0, scale: .4 }, { opacity: 1, scale: 1, duration: .24, ease: 'back.out(1.6)' }, 50.87); tl.set('#mic-a', { color: '#0b0b0d' }, 50.89); ve('#escuchando', 50.89);
+  dice('#dicho', 51.07, .12); empuja('#voz-s', $('#lectura') ? '#lectura-s' : '#archivos-s', 52.8, $('#lectura') ? 'x' : 'y');
+
+  /* ═════ 22 · 52,8–55,2 s: y te contesta en voz alta ═════ */
+  if ($('#lectura')) { palabras('#t-lec');
+  tl.fromTo(palabras('#lec-texto'), { color: '#5d5d68' }, { color: '#ffffff', duration: .12, stagger: .2 }, 53.2);
+  tl.fromTo('#altavoz', { scale: .5 }, { scale: 1, duration: .34, ease: 'back.out(1.8)' }, 52.95);
+  { const o = $('#onda2'); for (let i = 0; i < 30; i++) { const x = 12 + i * 31.2, lejos = Math.abs(x + 70 - 540); if (lejos < 132) continue; const b = document.createElement('i'); b.style.left = `${x}px`; o.append(b); const alto = Math.max(.12, 1.05 - lejos / 520), k = Array.from({ length: 15 }, () => +(.05 + alto * (.12 + .86 * azar())).toFixed(3)); k[0] = .04; gsap.set(b, { scaleY: .04 }); tl.to(b, { keyframes: { scaleY: k, easeEach: 'sine.inOut' }, duration: 1.7, ease: 'none' }, 53.1 + lejos / 2600); } }
+  empuja('#lectura-s', '#archivos-s', 55.2, 'y'); }
+  empuja('#archivos-s', '#agentes-s', 57.6);
+
+  /* ═════ 23 · 55,2–57,6 s: archivos ═════ */
+  {
+    palabras('#t-arc'); [0, 1, 2].forEach(i => tl.fromTo(`#ar${i}`, { opacity: 0, y: 260, rotation: [-14, 6, 13][i] }, { opacity: 1, y: 0, rotation: 0, duration: .36, ease: 'back.out(1.5)' }, 55.35 + i * .15));
+    tl.fromTo('#b-arc', { opacity: 0, x: 120 }, { opacity: 1, x: 0, duration: .28, ease: 'power3.out' }, 55.85); dice('#r-arc', 56.1, .05);
+  }
+
+  /* ═════ 24-25 · 57,6–62,4 s: los agentes ═════ */
+  palabras('#t-ag');
+  [58.05, 58.5, 59.25].forEach((t, i) => { tl.fromTo(`#ag${i}`, { opacity: 0, x: i % 2 ? 260 : -260, rotationY: i % 2 ? -46 : 46, transformPerspective: 1400, filter: 'blur(8px)' }, { opacity: 1, x: 0, rotationY: 0, filter: 'blur(0px)', duration: .42, ease: 'expo.out' }, t); });
+  [60, 60.45, 60.9].forEach((t, i) => { tl.to(`#ag${i}`, { borderColor: '#d9c59b', scale: 1.03, duration: .1, ease: 'power2.out' }, t).to(`#ag${i}`, { scale: 1, duration: .24, ease: 'power2.out' }, t + .1); tl.to(`#ag${i} i`, { backgroundColor: '#d9c59b', color: '#0b0b0d', duration: .12 }, t); });
+  dice('#ag-nota', CORTA ? 58.9 : 60.6, CORTA ? .03 : .07); empuja('#agentes-s', '#papeles-s', 62.4, 'y');
+
+  /* ═════ 26-27 · 62,4–67,2 s: los papeles ═════ */
+  palabras('#t-pa');
+  { const n = $$('.papel').length; $$('.papel').forEach((p, i) => gsap.set(p, { opacity: i ? Math.max(.08, .34 - (i - 1) * .13) : 1, scale: i ? .82 : 1 }));
+    for (let k = 1; k < n; k++) { const t = 62.4 + k * .6; tl.to('#pa-rollo', { y: -156 * k, duration: .22, ease: 'back.out(1.6)' }, t); for (let i = 0; i < n; i++) { const d = Math.abs(i - k); tl.to(`#pa${i}`, { opacity: d ? Math.max(.08, .34 - (d - 1) * .13) : 1, scale: d ? .82 : 1, duration: .18 }, t); } } }
+  empuja('#papeles-s', '#oculto-s', 67.2);
+
+  /* ═════ 28-30 · 67,2–74,4 s: tu privacidad ═════ */
+  palabras('#t9'); tl.fromTo('#b4', { clipPath: 'inset(0% 0% 0% 0%)' }, { clipPath: 'inset(0% 0% 0% 100%)', duration: .44, ease: 'power2.inOut' }, 68.85);
+  tl.fromTo('#aviso', { opacity: 0, y: 60 }, { opacity: 1, y: 0, duration: .32, ease: 'expo.out' }, 67.65);
+  tl.fromTo('#candado-s', { clipPath: 'inset(100% 0% 0% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: .2, ease: 'power3.out' }, 69.6);
+  palabras('#t10'); tl.fromTo('#grillete', { y: -66, rotation: -16, svgOrigin: '308 210' }, { y: 0, rotation: 0, duration: .16, ease: 'power4.in' }, 70.64);
+  tl.to('#cuerpo', { keyframes: { y: [0, 14, -5, 0] }, duration: .26, ease: 'none' }, 70.8); tl.fromTo('#fila-chat', { opacity: 0, scale: .9 }, { opacity: 1, scale: 1, duration: .26, ease: 'back.out(1.5)' }, 70);
+  tl.fromTo('#fila-chat span', { opacity: 0, scale: .6 }, { opacity: 1, scale: 1, duration: .24, ease: 'back.out(1.7)' }, 70.82);
+  tl.fromTo('#memoria-s', { clipPath: `circle(0px at ${H ? '960px 540px' : '540px 950px'})` }, { clipPath: `circle(1700px at ${H ? '960px 540px' : '540px 950px'})`, duration: .26, ease: 'power2.in' }, 72);
+  enfoca('#t11', 72.12); tl.fromTo('#ficha', { y: 70, opacity: 0 }, { y: 0, opacity: 1, duration: .3, ease: 'expo.out' }, 72.14); escribe('#ordenes', 72.45, .75);
+  empuja('#memoria-s', '#aparatos-s', 74.4, 'y');
+
+  /* ═════ 31 · 74,4–76,8 s: los aparatos, con el redoble ═════ */
+  palabras('#t12'); tl.fromTo('#tel', { x: 430 }, { x: 0, duration: .5, ease: 'expo.out' }, 74.56);
+  escribe('#lin-pc', 74.9, .7); escribe('#lin-tel', 74.9, .7);
+  const POZO = H ? 'inset(304px 40px 114px 1564px round 50px)' : 'inset(814px 70px 444px 694px round 50px)'; tl.fromTo('#pozo', { opacity: 0, clipPath: POZO }, { opacity: 1, clipPath: POZO, duration: .08 }, 76.28).to('#pozo', { clipPath: 'inset(0px 0px 0px 0px round 0px)', duration: .42, ease: 'power3.in' }, 76.36);
+
+  /* ═════ 32-37 · 76,8–91,2 s: SEGUNDA EXPLOSIÓN, todo lo demás ═════ */
+  golpea('#t-m1', 76.8); for (let i = 0; i < 8; i++) fila(`#muro1 .m${i}`, 77.1 + i * .3); ola('#muro1 .m', 8, 79.8, .15); empuja('#muro1-s', '#muro2-s', 81.6);
+  palabras('#t-m2'); for (let i = 0; i < 8; i++) { tl.fromTo(`#muro2 .p${i}`, { opacity: 0, scale: .72, rotationY: i % 2 ? 68 : -68, transformPerspective: 1200, transformOrigin: i % 2 ? '0% 50%' : '100% 50%' }, { opacity: 1, scale: 1, rotationY: 0, duration: .4, ease: 'back.out(1.25)' }, 81.9 + i * .3); tl.fromTo(`#muro2 .p${i} i`, { backgroundColor: '#d9c59b', color: '#0b0b0d' }, { backgroundColor: '#1f1f25', color: '#d9c59b', duration: .3 }, 82.2 + i * .3); } ola('#muro2 .p', 8, 84.75, .15); empuja('#muro2-s', '#muro3-s', 86.4, 'y');
+  palabras('#t-m3'); fila('#m3-o .m0', 86.7); tl.fromTo('#m3-c', { clipPath: `circle(0px at ${H ? '1037px 148px' : '167px 479px'})` }, { clipPath: `circle(1800px at ${H ? '1037px 148px' : '167px 479px'})`, duration: .4, ease: 'power2.in' }, 86.86);
+  for (let i = 1; i < 8; i++) fila(`#m3-c .m${i}`, 87.15 + (i - 1) * .3);
+  // Cada opción se enseña a sí misma
+  tl.to('#m3-c .m2 .tx', { scale: 1.2, transformOrigin: '0% 50%', duration: .2, ease: 'back.out(2)' }, 89.4).to('#m3-c .m2 .tx', { scale: 1, duration: .26 }, 90);
+  tl.to('#m3-c .m4', { backgroundColor: '#000000', color: '#ffe500', borderRadius: 30, duration: .1 }, 89.7).to('#m3-c .m4', { backgroundColor: 'rgba(0,0,0,0)', color: '#18181b', duration: .2 }, 90.45); tl.to('#m3-c .m4 i', { backgroundColor: '#ffe500', color: '#000000', duration: .1 }, 89.7).to('#m3-c .m4 i', { backgroundColor: '#ffffff', color: '#18181b', duration: .2 }, 90.45);
+  pon(89.55, 1170, 1240); va(89.56, 89.95, 720, 1030, 'power3.out'); tl.to(R, { scale: 2.3, transformOrigin: '6px 6px', duration: .24, ease: 'back.out(1.7)' }, 90).to(R, { scale: 1, duration: .2 }, 90.55); va(90.65, 91, 1190, 1300, 'power2.in');
+  // Los créditos se abren desde su propio círculo. En la corta se abren así los planes
+  { const donde = H ? '1410px 485px' : '540px 870px'; tl.fromTo($('#creditos') ? '#creditos-s' : '#planes-s', { clipPath: `circle(0px at ${donde})` }, { clipPath: `circle(1700px at ${donde})`, duration: .46, ease: 'power2.inOut' }, 91.05); }
+
+  /* ═════ 38 · 91,2–93,6 s: los créditos ═════ */
+  if ($('#creditos')) { palabras('#t-cr'); tl.fromTo('#cr-aro', { attr: { 'stroke-dashoffset': 1571 } }, { attr: { 'stroke-dashoffset': 0 }, duration: 1.05, ease: 'power2.inOut' }, 91.35);
+  oculta('#cr-num span'); ve('#cr0', 91); for (let i = 1; i < 11; i++) { const t = 91.45 + i * .088; esconde(`#cr${i - 1}`, t); ve(`#cr${i}`, t); } tl.to('#cr10', { scale: 1.12, duration: .09 }, 92.4).to('#cr10', { scale: 1, duration: .24, ease: 'power2.out' }, 92.5);
+  tl.fromTo('#cr-sub', { opacity: 0 }, { opacity: 1, duration: .2 }, 91.5); tl.fromTo('#cr-pie', { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: .3, ease: 'expo.out' }, 92.1);
+  }
+
+  /* ═════ 39-42 · 93,6–103,2 s: los planes, uno por compás ═════ */
+  if ($('#creditos')) empuja('#creditos-s', '#planes-s', 93.6); palabras('#t-pl');
+  [['#pl-free', 93.8, 2], ['#pl-ult', 96, 3], ['#pl-max', 98.4, 3]].forEach(([p, t, n], k) => {
+    tl.fromTo(p, { opacity: 0, y: 260, rotationX: -52, transformPerspective: 1500, transformOrigin: '50% 0%' }, { opacity: 1, y: 0, rotationX: 0, duration: .55, ease: 'expo.out' }, t);
+    tl.fromTo(`${p} .precio`, { opacity: 0, scale: .5, transformOrigin: '100% 50%' }, { opacity: 1, scale: 1, duration: .32, ease: 'back.out(1.8)' }, t + .3);
+    for (let i = 0; i < n; i++) tl.fromTo(`${p} .q${i}`, { opacity: 0, x: -46 }, { opacity: 1, x: 0, duration: .24, ease: 'power3.out' }, t + .45 + i * .3);
+    if (k) { tl.to(p, { borderColor: '#d9c59b', duration: .14 }, t); if (k === 1) tl.to(p, { borderColor: 'rgba(255,255,255,.14)', duration: .3 }, 98.4); }
+  });
+  // Con los tres a la vista, cada uno responde a un golpe
+  ['#pl-free', '#pl-ult', '#pl-max'].forEach((p, k) => tl.to(p, { scale: 1.035, duration: .09, ease: 'power2.out' }, 100.8 + k * .6).to(p, { scale: 1, duration: .26, ease: 'power2.out' }, 100.9 + k * .6));
+  tl.to('#planes-s', { scale: 1.22, filter: 'blur(10px)', duration: .17, ease: 'power3.in' }, 103.03);
+
+  /* ═════ 43 · 103,2–105,6 s: el repaso, a golpe de redoble ═════ */
+  { const cortes = [0, .3, .6, .9, 1.2, 1.35, 1.5, 1.65, 1.8, 1.95, 2.1, 2.25]; cortes.forEach((r, i) => { const t = 103.2 + r; tl.set('#rep', { backgroundPosition: `${-(i % 4) * ANCHO}px ${-Math.floor(i / 4) * ALTO}px` }, t); tl.fromTo('#rep', { scale: 1.09 }, { scale: 1, duration: i < 4 ? .26 : .13, ease: 'power2.out', immediateRender: false }, t); }); }
+
+  /* ═════ 44 · 105,6–111,6 s: el cierre ═════ */
+  const F = 105.6;
+  tl.fromTo('#x-icono', { opacity: 0, scale: .3, rotation: -90 }, { opacity: 1, scale: 1, rotation: 0, duration: .6, ease: 'expo.out' }, F);
+  { const l = letras('#x-marca', 'l'); l.at(-1).classList.add('mas'); tl.fromTo(l, { opacity: 0, filter: 'blur(16px)' }, { opacity: 1, filter: 'blur(0px)', duration: .3, stagger: .04, ease: 'power2.out' }, F + .06); }
+  dice('#x-gratis', F + .65, .06); dice('#x-sin', F + 1.1, .05);
+  tl.fromTo('#x-boton', { opacity: 0, scale: .82 }, { opacity: 1, scale: 1, duration: .34, ease: 'back.out(1.5)' }, F + 1.05);
+  pon(F + 1.3, 1170, 1600); va(F + 1.34, F + 2, 800, 1150, 'power3.out'); clic(F + 2.4, '#x-boton'); va(F + 2.6, F + 3.02, 1190, 1520, 'power2.in');
+  tl.fromTo('#x-nota', { opacity: 0 }, { opacity: 1, duration: .3 }, F + 1.4);
+  // Al pulsar, el botón responde; y con el último golpe de la canción la estrella gira y suelta su onda
+  tl.fromTo('#x-boton', { boxShadow: '0 0 0 0px rgba(217,197,155,.55)' }, { boxShadow: '0 0 0 46px rgba(217,197,155,0)', duration: .6, ease: 'power2.out', immediateRender: false }, F + 2.42);
+  tl.to('#x-icono', { rotation: 90, duration: .8, ease: 'expo.out' }, F + 4.8).to('#x-icono', { scale: 1.2, duration: .1, ease: 'power2.out' }, F + 4.8).to('#x-icono', { scale: 1, duration: .5, ease: 'power2.out' }, F + 4.9);
+  tl.fromTo('#anillo', { opacity: .7, scale: .2, x: 0, y: H ? -380 : -500 }, { opacity: 0, scale: 4.4, y: H ? -380 : -500, duration: 1, ease: 'power2.out', immediateRender: false }, F + 4.8);
+  tl.set('#x-nota', { opacity: 1 }, F + (CORTA ? 5.76 : 5.96));
+
+  /* ═════ El golpe de cada explosión: fogonazo y onda ═════ */
+  for (const [t, y, f, x = 0] of H ? [[28.8, 0, .7, 450], [76.8, 0, .55], [F, -133, .5]] : [[28.8, 0, .7], [76.8, 0, .55], [F, -300, .5]]) { tl.fromTo('#fogonazo', { opacity: f }, { opacity: 0, duration: .34, ease: 'power2.out', immediateRender: false }, t); tl.fromTo('#anillo', { opacity: .95, scale: .25, x, y }, { opacity: 0, scale: 5.2, x, y, duration: .85, ease: 'power2.out', immediateRender: false }, t); }
+  window.__timelines = window.__timelines || {}; window.__timelines['main'] = base;
+})();
+</script>
+</body>
+</html>
