@@ -177,6 +177,9 @@
   #raton-i b { background: #fff; color: #0b0b0d; }
 
   /* ═════ VERSIÓN COMPLETA ═════ */
+  /* El fondo negro viaja con la escena: así, cuando una empuja a la otra, se ven las dos */
+  .esc.negra { background: none; }
+  .esc.negra > .s { background: var(--negro); }
   .chip { position: absolute; left: 440px; width: 200px; top: 178px; height: 66px; border-radius: 33px; border: 2px solid rgba(217,197,155,.75); color: var(--champan); font-size: 36px; font-weight: 700; display: flex; align-items: center; justify-content: center; }
   .chip.oscuro { border-color: rgba(24,24,27,.4); color: var(--tinta); }
 
@@ -194,8 +197,9 @@
   #ms-sel { left: 18px; top: 98px; width: 820px; height: 126px; border-radius: 28px; background: rgba(217,197,155,.13); border: 3px solid var(--champan); }
   #comp-ms .abajo { font-size: 31px; gap: 24px; }
   #comp-ms .abajo .der { gap: 30px; }
-  #ms-etq { position: relative; display: inline-block; width: 184px; height: 40px; }
-  #ms-etq i { position: absolute; left: 0; top: 0; font-style: normal; }
+  #ms-etq { display: inline-grid; }
+  #ms-etq i { grid-area: 1 / 1; font-style: normal; }
+  #t-ms { line-height: 1.12; top: 262px; }
 
   /* ── El esfuerzo ── */
   #ef { left: 120px; top: 578px; width: 840px; height: 104px; border-radius: 32px; background: var(--panel); border: 2px solid var(--raya); font-size: 41px; font-weight: 700; }
@@ -276,7 +280,8 @@
 
   /* ── El repaso ── */
   #rep { left: 0; top: 0; width: 1080px; height: 1920px; background-color: #0b0b0d; background-image: url('assets/repaso.jpg'); background-size: 4320px 5760px; }
-  #x-nota { font-size: 32px !important; line-height: 1.42; }
+  #x-nota { font-size: 34px !important; line-height: 1.42; }
+  #destello { opacity: 0; }
 </style>
 </head>
 <body>
@@ -366,7 +371,7 @@
   </div></section>
 
   <!-- 9,6–19,2 s: Mind Spark, los cinco -->
-  <section id="cerebro" class="clip esc negra" data-start="9.6" data-duration="9.65" data-track-index="0"><div class="s" id="cerebro-s">
+  <section id="cerebro" class="clip esc negra" data-start="9.6" data-duration="9.92" data-track-index="0"><div class="s" id="cerebro-s">
     <div id="ms-aro1" class="a ms-aro"></div><div id="ms-aro2" class="a ms-aro"></div>
     <div id="ms-nombre" class="a marca">Mind Spark</div><div id="ms-lema" class="a">Cinco modelos. Tú eliges.</div>
     <h2 class="tit" id="t-ms">Elige tu|Mind Spark</h2>
@@ -376,7 +381,7 @@
   </div></section>
 
   <!-- code -->
-  <section id="code" class="clip esc negra" data-start="19.2" data-duration="14.85" data-track-index="1">
+  <section id="code" class="clip esc negra" data-start="19.03" data-duration="15.02" data-track-index="1">
     <div class="s" id="code-s">
       <div id="ef-luz" class="a" data-layout-ignore></div><div class="chip" id="chip-code">Code</div>
       <h2 class="tit" id="t6">Tú eliges|el esfuerzo</h2>
@@ -429,14 +434,14 @@
   </div></section>
 
   <!-- 38,4–40,8 s: comandos, con permiso -->
-  <section id="terminal" class="clip esc negra" data-start="38.4" data-duration="2.45" data-track-index="1"><div class="s" id="terminal-s">
+  <section id="terminal" class="clip esc negra" data-start="38.4" data-duration="2.72" data-track-index="1"><div class="s" id="terminal-s">
     <div class="chip">Code</div><h2 class="tit" id="t-cmd">Ejecuta|comandos</h2>
     <div id="cmd" class="a"><h3>Code quiere ejecutar este comando en tu PC</h3><div class="orden">npm test</div><p>Code dice que es para: probar la página</p><div class="bot linea" style="right:310px;bottom:42px;width:270px;height:106px">No permitir</div><div class="bot solido" id="ejecutar" style="right:44px;bottom:42px;width:244px;height:106px">Ejecutar</div></div>
     <div id="cmd-ok" class="a"><i><svg class="ico"><use href="#i-si"/></svg></i><div><b>Ejecutado: npm test</b><span>3 pruebas, ningún fallo</span></div></div>
   </div></section>
 
   <!-- charla -->
-  <section id="charla" class="clip esc negra" data-start="40.8" data-duration="4.85" data-track-index="0"><div class="s">
+  <section id="charla" class="clip esc negra" data-start="40.63" data-duration="5.02" data-track-index="0"><div class="s" id="charla-s">
     <h2 class="tit" id="t3">Pregúntale|lo que sea</h2>
     <div class="comp" id="comp1" style="top:620px">
       <div class="texto"><span class="marca-agua" id="agua1">¿En qué trabajamos hoy?</span><span id="escrito1">¿Por qué el cielo es azul?</span></div>
@@ -453,7 +458,7 @@
   </div></section>
 
   <!-- retrato -->
-  <section id="retrato" class="clip esc negra" data-start="45.6" data-duration="4.85" data-track-index="1"><div class="s" id="retrato-s">
+  <section id="retrato" class="clip esc negra" data-start="45.6" data-duration="5.12" data-track-index="1"><div class="s" id="retrato-s">
     <div class="comp" id="comp3" style="top:1440px" data-layout-ignore>
       <div class="texto"><span class="marca-agua">¿En qué trabajamos hoy?</span></div>
       <div class="abajo"><svg class="ico"><use href="#i-clip"/></svg><span>Mind Spark<i class="flechita"></i></span><span><em>Esfuerzo</em> Medio<i class="flechita"></i></span><span class="der"><svg class="ico"><use href="#i-mic"/></svg><svg class="ico"><use href="#i-envia"/></svg></span></div>
@@ -482,7 +487,7 @@
   </div></section>
 
   <!-- voz -->
-  <section id="voz" class="clip esc negra" data-start="50.4" data-duration="2.45" data-track-index="0"><div class="s" id="voz-s">
+  <section id="voz" class="clip esc negra" data-start="50.23" data-duration="2.89" data-track-index="0"><div class="s" id="voz-s">
     <h2 class="tit" id="t5">Háblale</h2>
     <div class="comp" id="comp2" style="top:476px">
       <div id="dicho" class="dicho">¿Qué cocino con dos huevos?</div>
@@ -493,7 +498,7 @@
   </div></section>
 
   <!-- 52,8–55,2 s: contesta en voz alta -->
-  <section id="lectura" class="clip esc negra" data-start="52.8" data-duration="2.45" data-track-index="1"><div class="s" id="lectura-s">
+  <section id="lectura" class="clip esc negra" data-start="52.63" data-duration="2.89" data-track-index="1"><div class="s" id="lectura-s">
     <h2 class="tit" id="t-lec">Y te contesta|en voz alta</h2>
     <div class="resp" id="lec-texto" style="top:640px;text-align:center">Una tortilla con queso. Lista en cinco minutos.</div>
     <div id="onda2" class="a"></div><div id="altavoz" class="a"><svg class="ico"><use href="#i-altavoz"/></svg></div>
@@ -501,7 +506,7 @@
   </div></section>
 
   <!-- 55,2–57,6 s: archivos -->
-  <section id="archivos" class="clip esc negra" data-start="55.2" data-duration="2.45" data-track-index="0"><div class="s" id="archivos-s">
+  <section id="archivos" class="clip esc negra" data-start="55.03" data-duration="2.89" data-track-index="0"><div class="s" id="archivos-s">
     <h2 class="tit" id="t-arc">Lee tus|archivos</h2>
     <div class="a arch" id="ar0" style="left:112px"><span style="background:#5b7fb5"><svg class="ico"><use href="#i-texto"/></svg></span>notas.txt</div><div class="a arch" id="ar1" style="left:409px"><span style="background:#2f8a57"><svg class="ico"><use href="#i-tabla"/></svg></span>ventas.csv</div><div class="a arch" id="ar2" style="left:706px"><span style="background:#b07a2c"><svg class="ico"><use href="#i-doc"/></svg></span>app.py</div>
     <div class="burbuja" id="b-arc" style="top:950px">¿Cuál fue mi mejor mes?</div>
@@ -510,20 +515,20 @@
   </div></section>
 
   <!-- 57,6–62,4 s: los tres agentes -->
-  <section id="agentes" class="clip esc negra" data-start="57.6" data-duration="4.85" data-track-index="1"><div class="s" id="agentes-s">
+  <section id="agentes" class="clip esc negra" data-start="57.43" data-duration="5.29" data-track-index="1"><div class="s" id="agentes-s">
     <h2 class="tit" id="t-ag">Agentes|especializados</h2>
     <div class="a agente" id="ag0" style="top:600px"><i><svg class="ico"><use href="#i-buscar"/></svg></i><div><b>Investigación</b><span>Separa lo seguro de lo discutido</span></div></div><div class="a agente" id="ag1" style="top:814px"><i><svg class="ico"><use href="#i-term"/></svg></i><div><b>Programación</b><span>Escribe y depura código</span></div></div><div class="a agente" id="ag2" style="top:1028px"><i><svg class="ico"><use href="#i-balanza"/></svg></i><div><b>Análisis</b><span>Compara opciones</span></div></div>
     <div id="ag-nota" class="a">Intervienen solos cuando hacen falta</div>
   </div></section>
 
   <!-- 62,4–67,2 s: los papeles -->
-  <section id="papeles" class="clip esc negra" data-start="62.4" data-duration="4.85" data-track-index="0"><div class="s" id="papeles-s">
+  <section id="papeles" class="clip esc negra" data-start="62.23" data-duration="5.29" data-track-index="0"><div class="s" id="papeles-s">
     <h2 class="tit" id="t-pa">Elige|su papel</h2>
     <div id="pa-marco" class="a"></div><div id="pa-caja" class="a" data-layout-ignore><div class="s" id="pa-rollo"><div class="papel" id="pa0" style="top:282px">Programador</div><div class="papel" id="pa1" style="top:438px">Tutor de idiomas</div><div class="papel" id="pa2" style="top:594px">Escritor</div><div class="papel" id="pa3" style="top:750px">Chef</div><div class="papel" id="pa4" style="top:906px">Científico</div><div class="papel" id="pa5" style="top:1062px">Traductor</div><div class="papel" id="pa6" style="top:1218px">Comediante</div></div></div>
   </div></section>
 
   <!-- oculto -->
-  <section id="oculto" class="clip esc negra" data-start="67.2" data-duration="2.65" data-track-index="1"><div class="s">
+  <section id="oculto" class="clip esc negra" data-start="67.03" data-duration="2.82" data-track-index="1"><div class="s" id="oculto-s">
     <h2 class="tit" id="t9">Modo|incógnito</h2>
     <div class="burbuja" id="b4">Te cuento un secreto</div>
     <div id="aviso" class="a"><svg class="ico"><use href="#i-ojo"/></svg><span>Esta conversación no se guarda</span></div>
@@ -537,14 +542,14 @@
   </div></section>
 
   <!-- memoria -->
-  <section id="memoria" class="clip esc" data-start="72" data-duration="2.45" data-track-index="1"><div class="s" id="memoria-s" style="background:#ececf1">
+  <section id="memoria" class="clip esc" data-start="72" data-duration="2.72" data-track-index="1"><div class="s" id="memoria-s" style="background:#ececf1">
     <h2 class="tit oscuro" id="t11">Recuerda|tus gustos</h2>
     <div id="ficha" class="a"><p>Instrucciones permanentes</p><div id="ordenes">Háblame claro
 y corto</div></div>
   </div></section>
 
   <!-- aparatos -->
-  <section id="aparatos" class="clip esc" data-start="74.4" data-duration="2.45" data-track-index="0"><div class="s" id="aparatos-s">
+  <section id="aparatos" class="clip esc" data-start="74.23" data-duration="2.62" data-track-index="0"><div class="s" id="aparatos-s">
     <div class="a lleno azul"></div>
     <svg class="a" style="left:0;top:0" width="1080" height="1920" viewBox="0 0 1080 1920" aria-hidden="true" data-layout-ignore><path d="M-40 1240C220 1020 420 1360 700 1180S1010 900 1140 960V1960H-40Z" fill="#ffffff" opacity=".07"/><path d="M-40 1460C260 1300 470 1580 760 1420S1020 1210 1140 1260V1960H-40Z" fill="#ffffff" opacity=".1"/></svg>
     <h2 class="tit" id="t12">En tu teléfono|y en tu PC</h2>
@@ -563,16 +568,16 @@ y corto</div></div>
   </div></section>
 
   <!-- 76,8–81,6 s: tus chats -->
-  <section id="muro1" class="clip esc negra" data-start="76.8" data-duration="4.85" data-track-index="1"><div class="s" id="muro1-s"><h2 class="tit" id="t-m1">Tus chats</h2><div class="fila-m m0" style="top:430px"><i><svg class="ico"><use href="#i-buscar"/></svg></i><span class="tx">Busca en tus chats</span></div><div class="fila-m m1" style="top:542px"><i><svg class="ico"><use href="#i-fijar"/></svg></i><span class="tx">Fija lo importante</span></div><div class="fila-m m2" style="top:654px"><i><svg class="ico"><use href="#i-rama"/></svg></i><span class="tx">Ramifica conversaciones</span></div><div class="fila-m m3" style="top:766px"><i><svg class="ico"><use href="#i-editar"/></svg></i><span class="tx">Edita y reenvía</span></div><div class="fila-m m4" style="top:878px"><i><svg class="ico"><use href="#i-copia"/></svg></i><span class="tx">Duplica un chat</span></div><div class="fila-m m5" style="top:990px"><i><svg class="ico"><use href="#i-guarda"/></svg></i><span class="tx">Guarda tus borradores</span></div><div class="fila-m m6" style="top:1102px"><i><svg class="ico"><use href="#i-baja"/></svg></i><span class="tx">PDF, Markdown y TXT</span></div><div class="fila-m m7" style="top:1214px"><i><svg class="ico"><use href="#i-nube"/></svg></i><span class="tx">Copia de seguridad</span></div></div></section>
+  <section id="muro1" class="clip esc negra" data-start="76.8" data-duration="5.12" data-track-index="1"><div class="s" id="muro1-s"><h2 class="tit" id="t-m1">Tus chats</h2><div class="fila-m m0" style="top:430px"><i><svg class="ico"><use href="#i-buscar"/></svg></i><span class="tx">Busca en tus chats</span></div><div class="fila-m m1" style="top:542px"><i><svg class="ico"><use href="#i-fijar"/></svg></i><span class="tx">Fija lo importante</span></div><div class="fila-m m2" style="top:654px"><i><svg class="ico"><use href="#i-rama"/></svg></i><span class="tx">Ramifica conversaciones</span></div><div class="fila-m m3" style="top:766px"><i><svg class="ico"><use href="#i-editar"/></svg></i><span class="tx">Edita y reenvía</span></div><div class="fila-m m4" style="top:878px"><i><svg class="ico"><use href="#i-copia"/></svg></i><span class="tx">Duplica un chat</span></div><div class="fila-m m5" style="top:990px"><i><svg class="ico"><use href="#i-guarda"/></svg></i><span class="tx">Guarda tus borradores</span></div><div class="fila-m m6" style="top:1102px"><i><svg class="ico"><use href="#i-baja"/></svg></i><span class="tx">Exporta a PDF y TXT</span></div><div class="fila-m m7" style="top:1214px"><i><svg class="ico"><use href="#i-nube"/></svg></i><span class="tx">Copia de seguridad</span></div></div></section>
 
   <!-- 81,6–86,4 s: herramientas -->
-  <section id="muro2" class="clip esc negra" data-start="81.6" data-duration="4.85" data-track-index="0"><div class="s" id="muro2-s"><h2 class="tit" id="t-m2">Tus herramientas</h2><div class="pieza p0" style="left:120px;top:436px"><i><svg class="ico"><use href="#i-rayo"/></svg></i><b>Atajos, como /traducir</b></div><div class="pieza p1" style="left:550px;top:436px"><i><svg class="ico"><use href="#i-foco"/></svg></i><b>Modo enfoque</b></div><div class="pieza p2" style="left:120px;top:662px"><i><svg class="ico"><use href="#i-pantalla"/></svg></i><b>Modo presentación</b></div><div class="pieza p3" style="left:550px;top:662px"><i><svg class="ico"><use href="#i-barras"/></svg></i><b>Tus estadísticas</b></div><div class="pieza p4" style="left:120px;top:888px"><i><svg class="ico"><use href="#i-num"/></svg></i><b>Contador de tokens</b></div><div class="pieza p5" style="left:550px;top:888px"><i><svg class="ico"><use href="#i-aviso"/></svg></i><b>Avisos al terminar</b></div><div class="pieza p6" style="left:120px;top:1114px"><i><svg class="ico"><use href="#i-llave"/></svg></i><b>Tu propia clave de API</b></div><div class="pieza p7" style="left:550px;top:1114px"><i><svg class="ico"><use href="#i-ventana"/></svg></i><b>App para Windows</b></div></div></section>
+  <section id="muro2" class="clip esc negra" data-start="81.43" data-duration="5.29" data-track-index="0"><div class="s" id="muro2-s"><h2 class="tit" id="t-m2">Tus herramientas</h2><div class="pieza p0" style="left:120px;top:436px"><i><svg class="ico"><use href="#i-rayo"/></svg></i><b>Atajos, como /traducir</b></div><div class="pieza p1" style="left:550px;top:436px"><i><svg class="ico"><use href="#i-foco"/></svg></i><b>Modo enfoque</b></div><div class="pieza p2" style="left:120px;top:662px"><i><svg class="ico"><use href="#i-pantalla"/></svg></i><b>Modo presentación</b></div><div class="pieza p3" style="left:550px;top:662px"><i><svg class="ico"><use href="#i-barras"/></svg></i><b>Tus estadísticas</b></div><div class="pieza p4" style="left:120px;top:888px"><i><svg class="ico"><use href="#i-num"/></svg></i><b>Contador de tokens</b></div><div class="pieza p5" style="left:550px;top:888px"><i><svg class="ico"><use href="#i-aviso"/></svg></i><b>Avisos al terminar</b></div><div class="pieza p6" style="left:120px;top:1114px"><i><svg class="ico"><use href="#i-llave"/></svg></i><b>Tu clave de API</b></div><div class="pieza p7" style="left:550px;top:1114px"><i><svg class="ico"><use href="#i-ventana"/></svg></i><b>App para Windows</b></div></div></section>
 
   <!-- 86,4–91,2 s: a tu manera. La primera cambia el tema de verdad -->
-  <section id="muro3" class="clip esc negra" data-start="86.4" data-duration="4.85" data-track-index="1"><div class="s" id="muro3-s"><div class="a lleno" id="m3-o" style="background:#0b0b0d"><h2 class="tit" id="t-m3">A tu manera</h2><div class="fila-m m0" style="top:430px"><i><svg class="ico"><use href="#i-tema"/></svg></i><span class="tx">Claro u oscuro</span></div></div><div class="a lleno claro-m" id="m3-c"><h2 class="tit oscuro">A tu manera</h2><div class="fila-m m0" style="top:430px"><i><svg class="ico"><use href="#i-tema"/></svg></i><span class="tx">Claro u oscuro</span></div><div class="fila-m m1" style="top:542px"><i>ñ</i><span class="tx">Español e inglés</span></div><div class="fila-m m2" style="top:654px"><i>Aa</i><span class="tx">Tamaño del texto</span></div><div class="fila-m m3" style="top:766px"><i style="font-family:Lexend,sans-serif;font-weight:700">Ab</i><span class="tx" style="font-family:Lexend,sans-serif">Letra para dislexia</span></div><div class="fila-m m4" style="top:878px"><i><svg class="ico"><use href="#i-contraste"/></svg></i><span class="tx">Alto contraste</span></div><div class="fila-m m5" style="top:990px"><i><svg class="ico"><use href="#i-cursor"/></svg></i><span class="tx">Cursor grande</span></div><div class="fila-m m6" style="top:1102px"><i><svg class="ico"><use href="#i-lineas"/></svg></i><span class="tx">Vista compacta</span></div><div class="fila-m m7" style="top:1214px"><i><svg class="ico"><use href="#i-ojo"/></svg></i><span class="tx">Borrado automático</span></div></div></div></section>
+  <section id="muro3" class="clip esc negra" data-start="86.23" data-duration="5.47" data-track-index="1"><div class="s" id="muro3-s"><div class="a lleno" id="m3-o" style="background:#0b0b0d"><h2 class="tit" id="t-m3">A tu manera</h2><div class="fila-m m0" style="top:430px"><i><svg class="ico"><use href="#i-tema"/></svg></i><span class="tx">Claro u oscuro</span></div></div><div class="a lleno claro-m" id="m3-c"><h2 class="tit oscuro">A tu manera</h2><div class="fila-m m0" style="top:430px"><i><svg class="ico"><use href="#i-tema"/></svg></i><span class="tx">Claro u oscuro</span></div><div class="fila-m m1" style="top:542px"><i>ñ</i><span class="tx">Español e inglés</span></div><div class="fila-m m2" style="top:654px"><i>Aa</i><span class="tx">Tamaño del texto</span></div><div class="fila-m m3" style="top:766px"><i style="font-family:Lexend,sans-serif;font-weight:700">Ab</i><span class="tx" style="font-family:Lexend,sans-serif">Letra para dislexia</span></div><div class="fila-m m4" style="top:878px"><i><svg class="ico"><use href="#i-contraste"/></svg></i><span class="tx">Alto contraste</span></div><div class="fila-m m5" style="top:990px"><i><svg class="ico"><use href="#i-cursor"/></svg></i><span class="tx">Cursor grande</span></div><div class="fila-m m6" style="top:1102px"><i><svg class="ico"><use href="#i-lineas"/></svg></i><span class="tx">Vista compacta</span></div><div class="fila-m m7" style="top:1214px"><i><svg class="ico"><use href="#i-ojo"/></svg></i><span class="tx">Borrado automático</span></div></div></div></section>
 
   <!-- 91,2–93,6 s: créditos -->
-  <section id="creditos" class="clip esc negra" data-start="91.2" data-duration="2.45" data-track-index="0"><div class="s" id="creditos-s">
+  <section id="creditos" class="clip esc negra" data-start="91.2" data-duration="2.72" data-track-index="0"><div class="s" id="creditos-s">
     <h2 class="tit" id="t-cr">Créditos|cada 4 horas</h2>
     <svg class="a" style="left:260px;top:590px" width="560" height="560" viewBox="0 0 560 560" aria-hidden="true"><circle cx="280" cy="280" r="250" fill="none" stroke="#1f1f25" stroke-width="36"/><circle id="cr-aro" cx="280" cy="280" r="250" fill="none" stroke="#d9c59b" stroke-width="36" stroke-linecap="round" stroke-dasharray="1571 1571" transform="rotate(-90 280 280)"/></svg>
     <div id="cr-num" class="a" data-layout-ignore><span id="cr0">0</span><span id="cr1">50</span><span id="cr2">100</span><span id="cr3">150</span><span id="cr4">200</span><span id="cr5">250</span><span id="cr6">300</span><span id="cr7">350</span><span id="cr8">400</span><span id="cr9">450</span><span id="cr10">500</span></div>
@@ -580,7 +585,7 @@ y corto</div></div>
   </div></section>
 
   <!-- 93,6–103,2 s: los tres planes, con las palabras y los precios de la app -->
-  <section id="planes" class="clip esc negra" data-start="93.6" data-duration="9.65" data-track-index="1"><div class="s" id="planes-s">
+  <section id="planes" class="clip esc negra" data-start="93.43" data-duration="9.82" data-track-index="1"><div class="s" id="planes-s">
     <h2 class="tit" id="t-pl">Elige tu plan</h2>
     <div class="a plan" id="pl-free" style="top:436px;height:252px"><h3>Chat IA+</h3><div class="precio">Gratis</div><p class="q0" style="top:113px"><i><svg class="ico"><use href="#i-si"/></svg></i><span><b>500 créditos</b> cada 4 horas</span></p><p class="q1" style="top:173px"><i><svg class="ico"><use href="#i-si"/></svg></i><span>Mind Spark</span></p></div><div class="a plan" id="pl-ult" style="top:712px;height:318px"><h3>Ultimate</h3><div class="precio">$8<small>/mes</small></div><p class="q0" style="top:113px"><i><svg class="ico"><use href="#i-si"/></svg></i><span><b>2,000 créditos</b> cada 4 horas</span></p><p class="q1" style="top:173px"><i><svg class="ico"><use href="#i-si"/></svg></i><span>Mind Spark 2 y 2 Fast</span></p><p class="q2" style="top:233px"><i><svg class="ico"><use href="#i-si"/></svg></i><span>Code, agentes y tu clave de API</span></p></div><div class="a plan" id="pl-max" style="top:1054px;height:318px"><h3>MAX</h3><div class="precio">$19<small>/mes</small></div><p class="q0" style="top:113px"><i><svg class="ico"><use href="#i-si"/></svg></i><span><b>5,000 créditos</b> cada 4 horas</span></p><p class="q1" style="top:173px"><i><svg class="ico"><use href="#i-si"/></svg></i><span>Mind Spark 3 y 3 Fast</span></p><p class="q2" style="top:233px"><i><svg class="ico"><use href="#i-si"/></svg></i><span>Más Code y mensajes más largos</span></p></div>
   </div></section>
@@ -595,7 +600,7 @@ y corto</div></div>
     <div id="x-gratis" class="a">Gratis: 500 créditos cada 4 horas</div>
     <div id="x-sin" class="a">Sin tarjeta y sin anuncios</div>
     <div id="x-boton" class="bot solido">chat-ia-plus.onrender.com</div>
-    <div id="x-nota" class="a">Mind Spark 2 y 3, agentes y Code: planes Ultimate y MAX.<br>El uso del PC, con la app para Windows.</div>
+    <div id="x-nota" class="a">Mind Spark 2 y 3, agentes y Code: Ultimate y MAX.<br>Usar el PC: app para Windows.</div>
   </div></section>
 
   <!-- Los dos ratones -->
@@ -630,8 +635,10 @@ y corto</div></div>
   const sube = (sel, t) => { const p = palabras(sel); tl.fromTo(p, { opacity: 0, yPercent: 70 }, { opacity: 1, yPercent: 0, duration: .4, stagger: .06, ease: 'expo.out' }, t); };
   const sale = (sel, t) => tl.to(sel, { opacity: 0, filter: 'blur(10px)', duration: .15, ease: 'power2.in' }, t);
   const salta = (sel, t, desde = '50% 50%') => tl.fromTo(sel, { opacity: 0, scale: .6, transformOrigin: desde }, { opacity: 1, scale: 1, duration: .3, ease: 'back.out(1.6)' }, t);
-  const entraDer = (sel, t) => tl.fromTo(sel, { x: 760, filter: 'blur(14px)' }, { x: 0, filter: 'blur(0px)', duration: .28, ease: 'power4.out' }, t), saleIzq = (sel, t) => tl.to(sel, { x: -1080, filter: 'blur(14px)', duration: .15, ease: 'power3.in' }, t);
-  const entraAbajo = (sel, t) => tl.fromTo(sel, { y: 1920, filter: 'blur(16px)' }, { y: 0, filter: 'blur(0px)', duration: .34, ease: 'power4.out' }, t), saleArriba = (sel, t) => tl.to(sel, { y: -1920, filter: 'blur(16px)', duration: .16, ease: 'power3.in' }, t);
+  // Una escena empuja a la otra: las dos se mueven a la vez y el golpe cae en lo más rápido del viaje
+  const empuja = (fuera, dentro, t, eje = 'x') => { const a = eje === 'x' ? 1080 : 1920, m = { duration: .44, ease: 'power3.inOut' }; tl.to(fuera, { [eje]: -a, filter: 'blur(8px)', ...m }, t - .16); tl.fromTo(dentro, { [eje]: a, filter: 'blur(8px)' }, { [eje]: 0, filter: 'blur(0px)', ...m }, t - .16); };
+  // Cuando la lista ya está entera, una luz recorre sus iconos al ritmo
+  const ola = (sel, n, t, paso, reposo = '#1f1f25', tinta = '#d9c59b') => { for (let i = 0; i < n; i++) tl.to(`${sel}${i} i`, { backgroundColor: '#d9c59b', color: '#0b0b0d', scale: 1.1, duration: .08, ease: 'power2.out' }, t + i * paso).to(`${sel}${i} i`, { backgroundColor: reposo, color: tinta, scale: 1, duration: .32, ease: 'power2.out' }, t + i * paso + .1); };
   const fila = (sel, t) => { tl.fromTo(`${sel} .tx`, { opacity: 0, x: -60, filter: 'blur(8px)' }, { opacity: 1, x: 0, filter: 'blur(0px)', duration: .22, ease: 'power3.out' }, t); tl.fromTo(`${sel} i`, { opacity: 0, scale: .4 }, { opacity: 1, scale: 1, duration: .28, ease: 'back.out(1.7)' }, t); };
 
   /* ── Los ratones: R es el tuyo (blanco) y IA el suyo (champán) ── */
@@ -692,7 +699,7 @@ y corto</div></div>
   pon(15.6, 1170, 1560); va(15.62, 16.5, 640, 1300, 'power3.out'); tl.to('#ms-sel', { y: 4 * 132, duration: .24, ease: 'power3.out' }, 16.3); clic(16.8, '#ms-sel');
   tl.to('#ms-f4 em', { backgroundColor: '#d9c59b', color: '#0b0b0d', duration: .14 }, 16.82); cambia('#ms-e1', '#ms-e2', 16.86); tl.fromTo('#ms-e2', { color: '#d9c59b' }, { color: '#ececf1', duration: .8 }, 16.88);
   va(17.25, 18.2, 640, 1692, 'power3.inOut'); clic(18.6, '#ms-esf'); tl.to('#ms-esf', { color: '#d9c59b', duration: .1 }, 18.6);
-  tl.to('#cerebro-s', { opacity: 0, scale: 1.05, filter: 'blur(12px)', duration: .16, ease: 'power2.in' }, 19.03); va(18.8, 19.15, 1180, 1500, 'power2.in');
+  empuja('#cerebro-s', '#code-s', 19.2); va(18.8, 19.15, 1180, 1500, 'power2.in');
 
   /* ═════ 8-11 · 19,2–28,8 s: el esfuerzo. Cada nivel, un compás; el último trae el redoble ═════ */
   const CODIGO = `<!doctype html>
@@ -733,7 +740,7 @@ y corto</div></div>
   { const caja = $('#c-lineas'), visibles = 10, cuando = i => i < 23 ? 24.15 + i * .15 : 27.6 + (i - 22) * .088;
     CODIGO.forEach((l, i) => { const d = document.createElement('div'); l.split(/(<\/?!?[a-z0-9]+|\/?>|"[^"]*"|\b[a-z-]+(?==)|\/\*.*?\*\/)/g).forEach(p => { if (!p) return; d.append(trozo(p, /^<|>$/.test(p) ? 'g' : /^"|^[a-z-]+$/.test(p) && l.includes(`${p}=`) ? 'h' : 'n')); }); d.style.opacity = 0; caja.append(d);
       tl.set(d, { opacity: 1 }, cuando(i)); if (i >= visibles) tl.to(caja, { y: -43 * (i - visibles + 1), duration: i < 23 ? .09 : .05, ease: 'power2.out' }, cuando(i) - .02); }); }
-  entraDer('#code-s', 19.2); palabras('#t6'); oculta(['#t7', '#chip-code', '.ef-desc', '#c-cab']);
+  palabras('#t6'); oculta(['#t7', '#chip-code', '.ef-desc', '#c-cab']);
   gsap.set('#ef0', { color: '#0b0b0d' });
   [19.2, 21.6, 24, 26.4].forEach((t, i) => { if (i) { tl.to('#ef-pill', { x: i * 209, duration: .3, ease: 'back.out(1.5)' }, t); tl.set(`#ef${i - 1}`, { color: '#8f8f9a' }, t + .05); tl.set(`#ef${i}`, { color: '#0b0b0d' }, t + .09); esconde(`#efd${i - 1}`, t); }
     tl.fromTo(`#efd${i}`, { filter: 'blur(8px)' }, { opacity: 1, filter: 'blur(0px)', duration: .2 }, t + (i ? .06 : .3)); tl.to('#ef-luz', { opacity: [.16, .36, .62, 1][i], scale: [.7, .82, .94, 1.1][i], duration: .5, ease: 'power2.out' }, t); tl.to('#c-panel', { borderColor: ['rgba(255,255,255,.14)', 'rgba(217,197,155,.34)', 'rgba(217,197,155,.62)', 'rgba(217,197,155,1)'][i], duration: .3 }, t + .05); });
@@ -774,12 +781,12 @@ y corto</div></div>
 
   /* ═════ 16 · 38,4–40,8 s: comandos ═════ */
   golpea('#t-cmd', 38.4); tl.fromTo('#cmd', { y: 1100, rotationX: 34, transformPerspective: 1500 }, { y: 0, rotationX: 0, duration: .46, ease: 'expo.out' }, 38.42);
-  pon(38.66, 1170, 1560); va(38.68, 39.18, 850, 1082, 'power3.out'); clic(39.3, '#ejecutar'); va(39.44, 39.8, 1190, 1480, 'power2.in'); esconde('#tu', 39.85);
-  oculta('#cmd-ok'); tl.fromTo('#cmd-ok', { opacity: 0, y: 60, scale: .92 }, { opacity: 1, y: 0, scale: 1, duration: .32, ease: 'back.out(1.5)', immediateRender: false }, 39.6); saleIzq('#terminal-s', 40.66);
+  pon(38.56, 1170, 1560); va(38.58, 39.04, 850, 1082, 'power3.out'); clic(39.15, '#ejecutar'); va(39.32, 39.7, 1190, 1480, 'power2.in'); esconde('#tu', 39.75);
+  oculta('#cmd-ok'); tl.fromTo('#cmd-ok', { opacity: 0, y: 60, scale: .92 }, { opacity: 1, y: 0, scale: 1, duration: .32, ease: 'back.out(1.5)', immediateRender: false }, 39.3); empuja('#terminal-s', '#charla-s', 40.8);
 
   /* ═════ 17-18 · 40,8–45,6 s: preguntar ═════ */
   gsap.set('#comp1', { y: 820 }); oculta(['#escrito1', '.accion']);
-  golpea('#t3', 40.8); tl.fromTo('#b1', { opacity: 0, y: 160, scale: .94 }, { opacity: 1, y: 0, scale: 1, duration: .34, ease: 'power3.out' }, 40.9); dice('#r1', 41.25, .055);
+  palabras('#t3'); tl.fromTo('#b1', { opacity: 0, y: 160, scale: .94 }, { opacity: 1, y: 0, scale: 1, duration: .34, ease: 'power3.out' }, 40.92); dice('#r1', 41.15, .045);
   tl.to($$('#r1 .p').at(-1), { color: '#d9c59b', duration: .2 }, 41.9);
   [0, 1, 2].forEach(i => tl.fromTo(`#ac${i}`, { opacity: 0, y: 40, scale: .9 }, { opacity: 1, y: 0, scale: 1, duration: .26, ease: 'back.out(1.6)', immediateRender: false }, 41.85 + i * .15));
   sale(['#b1', '#r1', '#ac0', '#ac1', '#ac2'], 43.05);
@@ -803,47 +810,47 @@ y corto</div></div>
   cambia('#t4a', '#t4b', 47.26);
   tl.fromTo('#b2', { opacity: 0, x: 120 }, { opacity: 1, x: 0, duration: .3, ease: 'power3.out' }, 47.42); dice('#r2', 47.7, .055);
   tl.to($$('#r2 .p')[2], { color: '#d9c59b', duration: .2 }, 48.45);
-  tl.to('#retrato-s', { opacity: 0, filter: 'blur(10px)', duration: .13, ease: 'power2.in' }, 50.27);
+  empuja('#retrato-s', '#voz-s', 50.4, 'y');
 
   /* ═════ 21 · 50,4–52,8 s: háblale ═════ */
   { const o = $('#onda'), n = 34; for (let i = 0; i < n; i++) { const b = document.createElement('i'); o.append(b); const alto = .2 + .8 * Math.sin(Math.PI * (i + 1) / (n + 1)), k = Array.from({ length: 19 }, () => +(.05 + alto * (.1 + .85 * azar())).toFixed(3)); k[0] = .035; gsap.set(b, { scaleY: .035 }); tl.to(b, { keyframes: { scaleY: k, easeEach: 'sine.inOut' }, duration: 1.8, ease: 'none' }, 50.87); } }
   oculta(['#mic-on', '#escuchando']);
-  enfoca('#t5', 50.42); tl.fromTo('#comp2', { opacity: 0, scale: .92 }, { opacity: 1, scale: 1, duration: .26, ease: 'power3.out' }, 50.4); tl.fromTo('#onda', { opacity: 0 }, { opacity: 1, duration: .2 }, 50.5);
+  palabras('#t5');
   pon(50.4, 1160, 1240); va(50.4, 50.78, 812, 728, 'power3.out'); clic(50.85); va(51.05, 51.45, 1170, 1130, 'power2.in');
   tl.fromTo('#mic-on', { opacity: 0, scale: .4 }, { opacity: 1, scale: 1, duration: .24, ease: 'back.out(1.6)' }, 50.87); tl.set('#mic-a', { color: '#0b0b0d' }, 50.89); ve('#escuchando', 50.89);
-  dice('#dicho', 51.07, .12); saleIzq('#voz-s', 52.67);
+  dice('#dicho', 51.07, .12); empuja('#voz-s', '#lectura-s', 52.8);
 
   /* ═════ 22 · 52,8–55,2 s: y te contesta en voz alta ═════ */
-  entraDer('#lectura-s', 52.8); palabras('#t-lec');
+  palabras('#t-lec');
   tl.fromTo(palabras('#lec-texto'), { color: '#5d5d68' }, { color: '#ffffff', duration: .12, stagger: .2 }, 53.2);
   tl.fromTo('#altavoz', { scale: .5 }, { scale: 1, duration: .34, ease: 'back.out(1.8)' }, 52.95);
   { const o = $('#onda2'); for (let i = 0; i < 30; i++) { const x = 12 + i * 31.2, lejos = Math.abs(x + 70 - 540); if (lejos < 132) continue; const b = document.createElement('i'); b.style.left = `${x}px`; o.append(b); const alto = Math.max(.12, 1.05 - lejos / 520), k = Array.from({ length: 15 }, () => +(.05 + alto * (.12 + .86 * azar())).toFixed(3)); k[0] = .04; gsap.set(b, { scaleY: .04 }); tl.to(b, { keyframes: { scaleY: k, easeEach: 'sine.inOut' }, duration: 1.7, ease: 'none' }, 53.1 + lejos / 2600); } }
-  saleArriba('#lectura-s', 55.05);
+  { const medio = $('#archivos') ? '#archivos-s' : '#internet-s'; empuja('#lectura-s', medio, 55.2, 'y'); empuja(medio, '#agentes-s', 57.6); }
 
   /* ═════ 23 · 55,2–57,6 s: archivos, o buscar en internet cuando esté publicado ═════ */
   if ($('#archivos')) {
-    entraAbajo('#archivos-s', 55.2); palabras('#t-arc'); [0, 1, 2].forEach(i => tl.fromTo(`#ar${i}`, { opacity: 0, y: -260, rotation: [-14, 6, 13][i] }, { opacity: 1, y: 0, rotation: 0, duration: .36, ease: 'back.out(1.5)' }, 55.4 + i * .15));
-    tl.fromTo('#b-arc', { opacity: 0, x: 120 }, { opacity: 1, x: 0, duration: .28, ease: 'power3.out' }, 56.1); dice('#r-arc', 56.4, .07); tl.to('#archivos-s', { opacity: 0, filter: 'blur(10px)', duration: .13, ease: 'power2.in' }, 57.46);
+    palabras('#t-arc'); [0, 1, 2].forEach(i => tl.fromTo(`#ar${i}`, { opacity: 0, y: -260, rotation: [-14, 6, 13][i] }, { opacity: 1, y: 0, rotation: 0, duration: .36, ease: 'back.out(1.5)' }, 55.35 + i * .15));
+    tl.fromTo('#b-arc', { opacity: 0, x: 120 }, { opacity: 1, x: 0, duration: .28, ease: 'power3.out' }, 55.85); dice('#r-arc', 56.1, .05);
   }
   if ($('#internet')) {
-    entraAbajo('#internet-s', 55.2); palabras('#t-web'); tl.fromTo('#w-pil', { backgroundColor: '#1f1f25', color: '#ececf1' }, { backgroundColor: '#d9c59b', color: '#0b0b0d', duration: .14 }, 55.65); salta('#w-pil', 55.45);
-    [0, 1, 2].forEach(i => tl.fromTo(`#w${i}`, { opacity: 0, x: 130 }, { opacity: 1, x: 0, duration: .28, ease: 'power3.out' }, 55.8 + i * .15)); dice('#r-web', 56.4, .06); tl.to('#internet-s', { opacity: 0, filter: 'blur(10px)', duration: .13, ease: 'power2.in' }, 57.46);
+    palabras('#t-web'); tl.fromTo('#w-pil', { backgroundColor: '#1f1f25', color: '#ececf1' }, { backgroundColor: '#d9c59b', color: '#0b0b0d', duration: .14 }, 55.65); salta('#w-pil', 55.45);
+    [0, 1, 2].forEach(i => tl.fromTo(`#w${i}`, { opacity: 0, x: 130 }, { opacity: 1, x: 0, duration: .28, ease: 'power3.out' }, 55.8 + i * .15)); dice('#r-web', 56.35, .06);
   }
 
   /* ═════ 24-25 · 57,6–62,4 s: los agentes ═════ */
-  golpea('#t-ag', 57.6);
+  palabras('#t-ag');
   [58.05, 58.5, 59.25].forEach((t, i) => { tl.fromTo(`#ag${i}`, { opacity: 0, x: i % 2 ? 260 : -260, rotationY: i % 2 ? -46 : 46, transformPerspective: 1400, filter: 'blur(8px)' }, { opacity: 1, x: 0, rotationY: 0, filter: 'blur(0px)', duration: .42, ease: 'expo.out' }, t); });
   [60, 60.45, 60.9].forEach((t, i) => { tl.to(`#ag${i}`, { borderColor: '#d9c59b', scale: 1.03, duration: .1, ease: 'power2.out' }, t).to(`#ag${i}`, { scale: 1, duration: .24, ease: 'power2.out' }, t + .1); tl.to(`#ag${i} i`, { backgroundColor: '#d9c59b', color: '#0b0b0d', duration: .12 }, t); });
-  dice('#ag-nota', 60.6, .07); saleArriba('#agentes-s', 62.25);
+  dice('#ag-nota', 60.6, .07); empuja('#agentes-s', '#papeles-s', 62.4, 'y');
 
   /* ═════ 26-27 · 62,4–67,2 s: los papeles ═════ */
-  entraAbajo('#papeles-s', 62.4); palabras('#t-pa');
+  palabras('#t-pa');
   { const n = $$('.papel').length; $$('.papel').forEach((p, i) => gsap.set(p, { opacity: i ? Math.max(.08, .34 - (i - 1) * .13) : 1, scale: i ? .82 : 1 }));
     for (let k = 1; k < n; k++) { const t = 62.4 + k * .6; tl.to('#pa-rollo', { y: -156 * k, duration: .22, ease: 'back.out(1.6)' }, t); for (let i = 0; i < n; i++) { const d = Math.abs(i - k); tl.to(`#pa${i}`, { opacity: d ? Math.max(.08, .34 - (d - 1) * .13) : 1, scale: d ? .82 : 1, duration: .18 }, t); } } }
-  saleIzq('#papeles-s', 67.05);
+  empuja('#papeles-s', '#oculto-s', 67.2);
 
   /* ═════ 28-30 · 67,2–74,4 s: tu privacidad ═════ */
-  golpea('#t9', 67.2); tl.fromTo('#b4', { clipPath: 'inset(0% 0% 0% 0%)' }, { clipPath: 'inset(0% 0% 0% 100%)', duration: .44, ease: 'power2.inOut' }, 68.85);
+  palabras('#t9'); tl.fromTo('#b4', { clipPath: 'inset(0% 0% 0% 0%)' }, { clipPath: 'inset(0% 0% 0% 100%)', duration: .44, ease: 'power2.inOut' }, 68.85);
   tl.fromTo('#aviso', { opacity: 0, y: 60 }, { opacity: 1, y: 0, duration: .32, ease: 'expo.out' }, 67.65);
   tl.fromTo('#candado-s', { clipPath: 'inset(100% 0% 0% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: .2, ease: 'power3.out' }, 69.6);
   palabras('#t10'); tl.fromTo('#grillete', { y: -66, rotation: -16, svgOrigin: '308 210' }, { y: 0, rotation: 0, duration: .16, ease: 'power4.in' }, 70.64);
@@ -851,32 +858,33 @@ y corto</div></div>
   tl.fromTo('#fila-chat span', { opacity: 0, scale: .6 }, { opacity: 1, scale: 1, duration: .24, ease: 'back.out(1.7)' }, 70.82);
   tl.fromTo('#memoria-s', { clipPath: 'circle(0px at 540px 950px)' }, { clipPath: 'circle(1700px at 540px 950px)', duration: .26, ease: 'power2.in' }, 72);
   enfoca('#t11', 72.12); tl.fromTo('#ficha', { y: 70, opacity: 0 }, { y: 0, opacity: 1, duration: .3, ease: 'expo.out' }, 72.14); escribe('#ordenes', 72.45, .75);
-  saleArriba('#memoria-s', 74.26);
+  empuja('#memoria-s', '#aparatos-s', 74.4, 'y');
 
   /* ═════ 31 · 74,4–76,8 s: los aparatos, con el redoble ═════ */
-  entraAbajo('#aparatos-s', 74.4); palabras('#t12'); tl.fromTo('#tel', { x: 430 }, { x: 0, duration: .5, ease: 'expo.out' }, 74.56);
+  palabras('#t12'); tl.fromTo('#tel', { x: 430 }, { x: 0, duration: .5, ease: 'expo.out' }, 74.56);
   escribe('#lin-pc', 74.9, .7); escribe('#lin-tel', 74.9, .7);
   tl.fromTo('#pozo', { opacity: 0, clipPath: 'inset(814px 70px 444px 694px round 50px)' }, { opacity: 1, clipPath: 'inset(814px 70px 444px 694px round 50px)', duration: .08 }, 76.28).to('#pozo', { clipPath: 'inset(0px 0px 0px 0px round 0px)', duration: .42, ease: 'power3.in' }, 76.36);
 
   /* ═════ 32-37 · 76,8–91,2 s: SEGUNDA EXPLOSIÓN, todo lo demás ═════ */
-  golpea('#t-m1', 76.8); for (let i = 0; i < 8; i++) fila(`#muro1 .m${i}`, 77.1 + i * .3); saleIzq('#muro1-s', 81.45);
-  entraDer('#muro2-s', 81.6); palabras('#t-m2'); for (let i = 0; i < 8; i++) { tl.fromTo(`#muro2 .p${i}`, { opacity: 0, scale: .72, rotationY: i % 2 ? 68 : -68, transformPerspective: 1200, transformOrigin: i % 2 ? '0% 50%' : '100% 50%' }, { opacity: 1, scale: 1, rotationY: 0, duration: .4, ease: 'back.out(1.25)' }, 81.9 + i * .3); tl.fromTo(`#muro2 .p${i} i`, { backgroundColor: '#d9c59b', color: '#0b0b0d' }, { backgroundColor: '#1f1f25', color: '#d9c59b', duration: .3 }, 82.2 + i * .3); } saleArriba('#muro2-s', 86.24);
-  entraAbajo('#muro3-s', 86.4); palabras('#t-m3'); fila('#m3-o .m0', 86.7); tl.fromTo('#m3-c', { clipPath: 'circle(0px at 167px 479px)' }, { clipPath: 'circle(1800px at 167px 479px)', duration: .4, ease: 'power2.in' }, 86.86);
+  golpea('#t-m1', 76.8); for (let i = 0; i < 8; i++) fila(`#muro1 .m${i}`, 77.1 + i * .3); ola('#muro1 .m', 8, 79.8, .15); empuja('#muro1-s', '#muro2-s', 81.6);
+  palabras('#t-m2'); for (let i = 0; i < 8; i++) { tl.fromTo(`#muro2 .p${i}`, { opacity: 0, scale: .72, rotationY: i % 2 ? 68 : -68, transformPerspective: 1200, transformOrigin: i % 2 ? '0% 50%' : '100% 50%' }, { opacity: 1, scale: 1, rotationY: 0, duration: .4, ease: 'back.out(1.25)' }, 81.9 + i * .3); tl.fromTo(`#muro2 .p${i} i`, { backgroundColor: '#d9c59b', color: '#0b0b0d' }, { backgroundColor: '#1f1f25', color: '#d9c59b', duration: .3 }, 82.2 + i * .3); } ola('#muro2 .p', 8, 84.75, .15); empuja('#muro2-s', '#muro3-s', 86.4, 'y');
+  palabras('#t-m3'); fila('#m3-o .m0', 86.7); tl.fromTo('#m3-c', { clipPath: 'circle(0px at 167px 479px)' }, { clipPath: 'circle(1800px at 167px 479px)', duration: .4, ease: 'power2.in' }, 86.86);
   for (let i = 1; i < 8; i++) fila(`#m3-c .m${i}`, 87.15 + (i - 1) * .3);
   // Cada opción se enseña a sí misma
   tl.to('#m3-c .m2 .tx', { scale: 1.2, transformOrigin: '0% 50%', duration: .2, ease: 'back.out(2)' }, 89.4).to('#m3-c .m2 .tx', { scale: 1, duration: .26 }, 90);
-  tl.to('#m3-c .m4', { backgroundColor: '#000000', color: '#ffe500', borderRadius: 30, duration: .1 }, 89.7).to('#m3-c .m4', { backgroundColor: 'rgba(0,0,0,0)', color: '#18181b', duration: .2 }, 90.45);
+  tl.to('#m3-c .m4', { backgroundColor: '#000000', color: '#ffe500', borderRadius: 30, duration: .1 }, 89.7).to('#m3-c .m4', { backgroundColor: 'rgba(0,0,0,0)', color: '#18181b', duration: .2 }, 90.45); tl.to('#m3-c .m4 i', { backgroundColor: '#ffe500', color: '#000000', duration: .1 }, 89.7).to('#m3-c .m4 i', { backgroundColor: '#ffffff', color: '#18181b', duration: .2 }, 90.45);
   pon(89.55, 1170, 1240); va(89.56, 89.95, 720, 1030, 'power3.out'); tl.to(R, { scale: 2.3, transformOrigin: '6px 6px', duration: .24, ease: 'back.out(1.7)' }, 90).to(R, { scale: 1, duration: .2 }, 90.55); va(90.65, 91, 1190, 1300, 'power2.in');
-  tl.to('#muro3-s', { opacity: 0, filter: 'blur(12px)', duration: .14, ease: 'power2.in' }, 91.05);
+  // Los créditos se abren desde su propio círculo
+  tl.fromTo('#creditos-s', { clipPath: 'circle(0px at 540px 870px)' }, { clipPath: 'circle(1500px at 540px 870px)', duration: .4, ease: 'power2.in' }, 91.2);
 
   /* ═════ 38 · 91,2–93,6 s: los créditos ═════ */
-  golpea('#t-cr', 91.2); tl.fromTo('#cr-aro', { attr: { 'stroke-dashoffset': 1571 } }, { attr: { 'stroke-dashoffset': 0 }, duration: 1.05, ease: 'power2.inOut' }, 91.35);
+  palabras('#t-cr'); tl.fromTo('#cr-aro', { attr: { 'stroke-dashoffset': 1571 } }, { attr: { 'stroke-dashoffset': 0 }, duration: 1.05, ease: 'power2.inOut' }, 91.35);
   oculta('#cr-num span'); ve('#cr0', 91.2); for (let i = 1; i < 11; i++) { const t = 91.45 + i * .088; esconde(`#cr${i - 1}`, t); ve(`#cr${i}`, t); } tl.to('#cr10', { scale: 1.12, duration: .09 }, 92.4).to('#cr10', { scale: 1, duration: .24, ease: 'power2.out' }, 92.5);
-  tl.fromTo('#cr-sub', { opacity: 0 }, { opacity: 1, duration: .2 }, 91.5); tl.fromTo('#cr-pie', { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: .3, ease: 'expo.out' }, 92.4);
+  tl.fromTo('#cr-sub', { opacity: 0 }, { opacity: 1, duration: .2 }, 91.5); tl.fromTo('#cr-pie', { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: .3, ease: 'expo.out' }, 92.1);
 
   /* ═════ 39-42 · 93,6–103,2 s: los planes, uno por compás ═════ */
-  tl.to('#creditos-s', { opacity: 0, filter: 'blur(12px)', duration: .14, ease: 'power2.in' }, 93.47); golpea('#t-pl', 93.6);
-  [['#pl-free', 93.75, 2], ['#pl-ult', 96, 3], ['#pl-max', 98.4, 3]].forEach(([p, t, n], k) => {
+  empuja('#creditos-s', '#planes-s', 93.6); palabras('#t-pl');
+  [['#pl-free', 93.8, 2], ['#pl-ult', 96, 3], ['#pl-max', 98.4, 3]].forEach(([p, t, n], k) => {
     tl.fromTo(p, { opacity: 0, y: 260, rotationX: -52, transformPerspective: 1500, transformOrigin: '50% 0%' }, { opacity: 1, y: 0, rotationX: 0, duration: .55, ease: 'expo.out' }, t);
     tl.fromTo(`${p} .precio`, { opacity: 0, scale: .5, transformOrigin: '100% 50%' }, { opacity: 1, scale: 1, duration: .32, ease: 'back.out(1.8)' }, t + .3);
     for (let i = 0; i < n; i++) tl.fromTo(`${p} .q${i}`, { opacity: 0, x: -46 }, { opacity: 1, x: 0, duration: .24, ease: 'power3.out' }, t + .45 + i * .3);
@@ -884,7 +892,7 @@ y corto</div></div>
   });
   // Con los tres a la vista, cada uno responde a un golpe
   ['#pl-free', '#pl-ult', '#pl-max'].forEach((p, k) => tl.to(p, { scale: 1.035, duration: .09, ease: 'power2.out' }, 100.8 + k * .6).to(p, { scale: 1, duration: .26, ease: 'power2.out' }, 100.9 + k * .6));
-  saleIzq('#planes-s', 103.05);
+  tl.to('#planes-s', { scale: 1.22, filter: 'blur(10px)', duration: .17, ease: 'power3.in' }, 103.03);
 
   /* ═════ 43 · 103,2–105,6 s: el repaso, a golpe de redoble ═════ */
   { const cortes = [0, .3, .6, .9, 1.2, 1.35, 1.5, 1.65, 1.8, 1.95, 2.1, 2.25]; cortes.forEach((r, i) => { const t = 103.2 + r; tl.set('#rep', { backgroundPosition: `${-(i % 4) * 1080}px ${-Math.floor(i / 4) * 1920}px` }, t); tl.fromTo('#rep', { scale: 1.09 }, { scale: 1, duration: i < 4 ? .26 : .13, ease: 'power2.out', immediateRender: false }, t); }); }
@@ -896,7 +904,11 @@ y corto</div></div>
   dice('#x-gratis', F + .65, .06); dice('#x-sin', F + 1.1, .05);
   tl.fromTo('#x-boton', { opacity: 0, scale: .82 }, { opacity: 1, scale: 1, duration: .34, ease: 'back.out(1.5)' }, F + 1.05);
   pon(F + 1.3, 1170, 1600); va(F + 1.34, F + 2, 800, 1150, 'power3.out'); clic(F + 2.4, '#x-boton'); va(F + 2.6, F + 3.02, 1190, 1520, 'power2.in');
-  tl.fromTo('#x-nota', { opacity: 0 }, { opacity: 1, duration: .3 }, F + 1.6);
+  tl.fromTo('#x-nota', { opacity: 0 }, { opacity: 1, duration: .3 }, F + 1.4);
+  // Al pulsar, el botón responde; y con el último golpe de la canción la estrella gira y suelta su onda
+  tl.fromTo('#x-boton', { boxShadow: '0 0 0 0px rgba(217,197,155,.55)' }, { boxShadow: '0 0 0 46px rgba(217,197,155,0)', duration: .6, ease: 'power2.out', immediateRender: false }, F + 2.42);
+  tl.to('#x-icono', { rotation: 90, duration: .8, ease: 'expo.out' }, F + 4.8).to('#x-icono', { scale: 1.2, duration: .1, ease: 'power2.out' }, F + 4.8).to('#x-icono', { scale: 1, duration: .5, ease: 'power2.out' }, F + 4.9);
+  tl.fromTo('#anillo', { opacity: .7, scale: .2, y: -500 }, { opacity: 0, scale: 4.4, y: -500, duration: 1, ease: 'power2.out', immediateRender: false }, F + 4.8);
   tl.set('#x-nota', { opacity: 1 }, F + 5.96);
 
   /* ═════ El golpe de cada explosión: fogonazo y onda ═════ */
