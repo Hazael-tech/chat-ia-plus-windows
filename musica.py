@@ -192,29 +192,29 @@ def cerrojo():
     t = t_(.3); g = lambda d, c: (t >= d) * np.exp(-np.maximum(t - d, 0) / c); n = filtra(ruido(.3), "bandpass", [700, 6500])
     return n * (g(0, .006) + .9 * g(.045, .02)) + np.sin(2 * np.pi * 165 * t) * g(.045, .05) * 1.1 + (np.sin(2 * np.pi * 2130 * t) + .6 * np.sin(2 * np.pi * 3270 * t)) * g(.045, .035) * .12
 # 1 y 2 · la calculadora y el permiso
-for i, t in enumerate((.5, 1.0, 1.5, 2.0, 2.5)): suena("key-press", t, .82, (1.0, 1.08, .92, 1.05, .97)[i])
-suena("whoosh-short", 3.55, .46); suena("click", 6.0, .92); suena("key-press", 6.5, 1.0, .82); suena("whoosh", 6.7, .42, .9); suena("whoosh", 7.86, .58, .8)
+for i, t in enumerate((.5, 1.0, 1.5, 2.0, 2.5)): suena("key-press", t, (1.2, 1.9, 1.2, 1.9, 1.2)[i], (1.0, 1.08, .92, 1.05, .97)[i])
+suena("whoosh-short", 3.55, .46); suena("click", 6.0, 1.0); suena("key-press", 6.5, 1.5, .82); suena("whoosh", 6.7, .42, .9); suena("whoosh", 7.86, .58, .8)
 # 3 y 4 · el nombre, y las preguntas que caen una a una
-suena("impact-bass-1", 8.0, .8); suena("typing", 10.42, .42, 1.0, .8); suena("click", 11.5, .9); suena("whoosh-short", 11.6, .36, 1.1)
+suena("impact-bass-1", 8.0, .55); suena("typing", 10.42, .62, 1.0, .8); suena("click", 11.5, 1.35); suena("whoosh-short", 11.6, .36, 1.1)
 for i in range(4): suena("pop", 14.0 + i * .25, .52, (.92, 1.0, 1.08, 1.17)[i])
 # 5 · la foto y la voz
 pon(fx, obturador(), 16.0 + 1 / 30, .5); pon(fx, obturador(), 17.0 + 1 / 30, .95); suena("whoosh-short", 17.36, .44, .92); suena("pop", 17.66, .5)
-suena("click", 20.42, .86); suena("whoosh", 22.45, .52, 1.05)
+suena("click", 20.42, 1.15); suena("whoosh", 22.45, .52, 1.05)
 # 6 · Code
-suena("typing", 23.14, .38, 1.12, 1.2); suena("typing", 24.36, .38, 1.2, 1.15); suena("riser", 26.0, .36, 1.9, None, True)
-suena("click", 26.0, .95); suena("impact-bass-2", 26.04, .6, 1.0, None, True); suena("whoosh-short", 27.66, .42, .85); suena("click", 28.5, .92); suena("pop", 28.62, .64)
+suena("typing", 23.14, .56, 1.12, 1.2); suena("typing", 24.36, .72, 1.2, 1.15); suena("riser", 26.0, .36, 1.9, None, True)
+suena("click", 26.0, 1.7); suena("impact-bass-2", 26.04, .42, 1.0, None, True); suena("whoosh-short", 27.66, .42, .85); suena("click", 28.5, 1.75); suena("pop", 28.62, .64)
 # 7 · las carpetas
-suena("whoosh", 30.2, .44, 1.1); suena("whoosh-short", 30.8, .42); suena("click", 33.0, .95)
-for i in range(9): suena("key-press", 33.12 + i * .085 + .26, .55, .9 + .05 * i)
+suena("whoosh", 30.2, .44, 1.1); suena("whoosh-short", 30.8, .42); suena("click", 33.0, 1.6)
+for i in range(9): suena("key-press", 33.12 + i * .085 + .26, 1.5, .9 + .05 * i)
 # 8 · tres golpes
-suena("impact-bass-1", 35.0, .4, 1.25, .7); suena("whoosh-short", 36.02, .5, .8); pon(fx, cerrojo(), 37.0, 1.0); suena("whoosh-short", 38.08, .38, 1.2); suena("typing", 38.26, .42, 1.0, .5)
+suena("impact-bass-1", 35.0, .4, 1.25, .7); suena("whoosh-short", 36.02, .5, .8); pon(fx, cerrojo(), 37.0, 1.0); suena("whoosh-short", 38.08, .38, 1.2); suena("typing", 38.26, .55, 1.0, .5)
 # 9 · la lista
 suena("whoosh", 39.5, .48, 1.05)
-for i in range(6): suena("pop", 40.0 + i * .5, .5, .9 + .07 * i)
+for i in range(6): suena("pop", 40.0 + i * .5, (.62, .86)[i % 2], .9 + .07 * i)
 suena("whoosh", 42.86, .5, .95)
 # 10 y 11 · los aparatos y el cierre
-suena("whoosh", 43.5, .52, .92); suena("typing", 44.12, .34, 1.05, .8); suena("riser", 46.0, .32, 2.6, None, True)
-suena("impact-bass-1", 46.0, .85); suena("pop", 47.04, .44); suena("click", 48.0, .92)
+suena("whoosh", 43.5, .52, .92); suena("typing", 44.12, .56, 1.05, .8); suena("riser", 46.0, .32, 2.6, None, True)
+suena("impact-bass-1", 46.0, .6); suena("pop", 47.04, .56); suena("click", 48.0, 1.25)
 
 fin = np.ones(N); a = int(49.3 * SR); fin[a:] = np.cos(np.linspace(0, np.pi / 2, N - a)) ** 1.5
 fx = estante(filtra(fx[:N], "highpass", 45), 110, -3.0, -1)

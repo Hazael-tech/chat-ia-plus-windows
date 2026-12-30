@@ -454,8 +454,8 @@ y corto</div></div>
   sale('#t2', 6.36);
   gsap.set(['#gran', '#gran-expr', '#tapa'], { opacity: 0 });
   tl.fromTo('#claridad', { clipPath: 'circle(0px at 820px 800px)' }, { clipPath: 'circle(1900px at 820px 800px)', duration: .5, ease: 'power2.inOut' }, 6.52);
-  ve('#gran', 6.52); esconde(IA, 6.7);
-  tl.fromTo('#gran-num', { scale: .23, x: 268, y: -72 }, { scale: 1, x: 0, y: 0, duration: .46, ease: 'power3.inOut' }, 6.52);
+  ve('#gran', 6.52); esconde(['#v16', '#e1'], 6.52); esconde(IA, 6.7);
+  tl.fromTo('#gran-num', { scale: .23, x: 242, y: -74 }, { scale: 1, x: 0, y: 0, duration: .46, ease: 'power3.inOut' }, 6.52);
   tl.fromTo('#gran-expr', { opacity: 0, filter: 'blur(8px)' }, { opacity: 1, filter: 'blur(0px)', duration: .16 }, 6.92);
   tl.to('#gran', { scale: 46, duration: .42, ease: 'power3.in' }, 7.6);
   tl.to('#tapa', { opacity: 1, duration: .1, ease: 'none' }, 7.9);
