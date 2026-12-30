@@ -401,13 +401,13 @@
       <h2 class="tit" id="t7">Y mírala|funcionando</h2>
       
       <div id="ef" class="a"><div id="ef-pill"></div><span id="ef0" style="left:4px">Bajo</span><span id="ef1" style="left:213px">Medio</span><span id="ef2" style="left:422px">Alto</span><span id="ef3" style="left:631px">Extra</span></div>
-      <div class="a ef-desc" id="efd0">Respuestas breves</div><div class="a ef-desc" id="efd1">Para el día a día</div><div class="a ef-desc" id="efd2">Más largas y razonadas</div><div class="a ef-desc" id="efd3">Para trabajos complejos</div>
+      <div class="a ef-desc" id="efd0">Respuestas breves</div><div class="a ef-desc" id="efd1">Día a día</div><div class="a ef-desc" id="efd2">Más razonadas</div><div class="a ef-desc" id="efd3">Trabajos complejos</div>
       <div class="burbuja" id="b3" style="top:698px;font-size:46px;padding:26px 38px">Hazme la página de mi barbería</div>
       <div id="c-panel" class="a">
         <div id="c-cab"><b>Tu página</b><div id="c-seg"><i id="c-pill"></i><span id="c-cod" style="left:5px;width:164px;color:#fff">Código</span><span id="c-vis" style="left:172px;width:233px">Vista previa</span></div></div>
         <div id="c-lineas" data-layout-ignore></div>
         <div class="a ef-txt" id="ef-a" style="top:44px">Nombre, servicios y botón de reserva.</div>
-        <div class="a ef-pto" id="ef-p0" style="top:198px"><i>1</i>Portada con el nombre</div><div class="a ef-pto" id="ef-p1" style="top:272px"><i>2</i>Servicios y precios</div><div class="a ef-pto" id="ef-p2" style="top:346px"><i>3</i>Botón de reservas</div>
+        <div class="a ef-pto" id="ef-p0" style="top:198px"><i>1</i>Portada</div><div class="a ef-pto" id="ef-p1" style="top:272px"><i>2</i>Precios</div><div class="a ef-pto" id="ef-p2" style="top:346px"><i>3</i>Reservas</div>
       </div>
       <div id="sitio" class="a lleno">
         <div class="s" id="sitio-in">
@@ -662,7 +662,7 @@ const encoge = t => { const m = TRAMOS.find(([a, z]) => t >= a - 1e-6 && t <= z 
 
   /* ── En horizontal, el título va a la izquierda y lo demás a la derecha. Cada grupo se mueve entero, y así las cuentas de dentro son las mismas ── */
   if (H) {
-    const grupo = (dx, dy, ...sel) => { const que = sel.flatMap(s => $$(s)); if (!que.length) return; const g = document.createElement('div'); g.className = 'g'; g.style.left = `${dx}px`; g.style.top = `${dy}px`; que[0].before(g); g.append(...que); };
+    const grupo = (dx, dy, ...sel) => { const que = sel.flatMap(s => $$(s)); if (!que.length) return; const g = document.createElement('div'); g.className = 'grupo'; g.style.left = `${dx}px`; g.style.top = `${dy}px`; que[0].before(g); g.append(...que); };
     grupo(870, -412, '#calc', '#velo', '#marco', '#panel'); grupo(420, -325, '#n-se', '#n-marca', '#n-lema');
     grupo(420, -325, '.ms-aro', '#ms-nombre', '#ms-lema'); grupo(870, -438, '#ms-panel'); grupo(420, -325, '#ms-estrella');
     grupo(870, -488, '#ef-luz'); grupo(870, -488, '#ef', '.ef-desc', '#b3', '#c-panel'); grupo(870, -508, '#carpeta', '#fotos', '#perm'); grupo(870, -438, '#cmd', '#cmd-ok');

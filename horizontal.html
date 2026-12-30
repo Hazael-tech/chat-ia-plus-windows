@@ -296,9 +296,9 @@
   #x-nota { font-size: 34px !important; line-height: 1.42; }
   #destello { opacity: 0; }
 
-  /* ═════ HORIZONTAL, 1920×1080 ═════ El título a la izquierda y lo demás a la derecha: los grupos (.g) los coloca la línea de tiempo */
+  /* ═════ HORIZONTAL, 1920×1080 ═════ El título a la izquierda y lo demás a la derecha: los grupos (.grupo) los coloca la línea de tiempo */
   html, body, #root { width: 1920px; height: 1080px; }
-  .g { position: absolute; width: 1080px; height: 1920px; }
+  .grupo { position: absolute; width: 1080px; height: 1920px; }
   .tit { left: 110px; width: 900px; top: 420px; text-align: left; font-size: 116px; }
   .chip { left: 112px; top: 316px; }
   #t5, #t-m1, #t-m3, #m3-c .tit, #t-pl { top: 480px; }
@@ -689,7 +689,7 @@ const encoge = t => t;
 
   /* ── En horizontal, el título va a la izquierda y lo demás a la derecha. Cada grupo se mueve entero, y así las cuentas de dentro son las mismas ── */
   if (H) {
-    const grupo = (dx, dy, ...sel) => { const que = sel.flatMap(s => $$(s)); if (!que.length) return; const g = document.createElement('div'); g.className = 'g'; g.style.left = `${dx}px`; g.style.top = `${dy}px`; que[0].before(g); g.append(...que); };
+    const grupo = (dx, dy, ...sel) => { const que = sel.flatMap(s => $$(s)); if (!que.length) return; const g = document.createElement('div'); g.className = 'grupo'; g.style.left = `${dx}px`; g.style.top = `${dy}px`; que[0].before(g); g.append(...que); };
     grupo(870, -412, '#calc', '#velo', '#marco', '#panel'); grupo(420, -325, '#n-se', '#n-marca', '#n-lema');
     grupo(420, -325, '.ms-aro', '#ms-nombre', '#ms-lema'); grupo(870, -438, '#ms-panel'); grupo(420, -325, '#ms-estrella');
     grupo(870, -488, '#ef-luz'); grupo(870, -488, '#ef', '.ef-desc', '#b3', '#c-panel'); grupo(870, -508, '#carpeta', '#fotos', '#perm'); grupo(870, -438, '#cmd', '#cmd-ok');
