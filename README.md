@@ -4,7 +4,7 @@
 
 ## Descargar
 
-**[Descargar el instalador, versión 1.2.0 (102 MB)](https://github.com/Hazael-tech/chat-ia-plus-windows/releases/download/v1.2.0/Chat-IA-Plus-Instalador-1.2.0.exe)**
+**[Descargar el instalador, versión 1.3.0 (102 MB)](https://github.com/Hazael-tech/chat-ia-plus-windows/releases/download/v1.3.0/Chat-IA-Plus-Instalador-1.3.0.exe)**
 
 Para Windows 10 y 11 de 64 bits.
 
@@ -19,13 +19,13 @@ Para quitarla: Configuración de Windows → Aplicaciones → Chat IA+ → Desin
 Descárgalo solo de esta página o del enlace que hay en la web. Para comprobarlo, abre PowerShell en la carpeta de la descarga y escribe:
 
 ```powershell
-Get-FileHash .\Chat-IA-Plus-Instalador-1.2.0.exe
+Get-FileHash .\Chat-IA-Plus-Instalador-1.3.0.exe
 ```
 
 Tiene que salir esto:
 
 ```
-0586FA24BC073134A85F8A3521D5037177D2CA85828474A231069F52FCA0FFA1
+6B7BA1B1844677F4441829DC0B449B5248B75F02CC417BF431A8F21C07CD8944
 ```
 
 ## Code en tu PC
